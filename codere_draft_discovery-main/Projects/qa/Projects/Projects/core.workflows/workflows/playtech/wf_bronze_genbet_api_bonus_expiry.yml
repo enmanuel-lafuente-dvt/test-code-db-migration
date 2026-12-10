@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    wf_bronze_genbet_api_bonus_expiry:
+      name: wf_bronze_genbet_api_bonus_expiry
+      tasks:
+      - task_key: incremental_bronze_iteration
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet_api/bonus_expiry
+          source: WORKSPACE
+        job_cluster_key: small_bonus_expiry
+      job_clusters:
+      - job_cluster_key: small_bonus_expiry
+        new_cluster: ${var.small_cluster_job}
+      tags:
+        BBDD: PLAYTECH
+        Incremental: ''
+        Origen: GENBET API
+      queue:
+        enabled: true
+      parameters:
+      - name: EXECUTION_MODE
+        default: half_hourly
+      - name: EXECUTION_DATE
+        default: ''
+      - name: DAYS_TO_PROCESS
+        default: '0'
+      - name: HOUR_START
+        default: '0'
+      - name: HOUR_END
+        default: '23'

@@ -1,0 +1,67 @@
+resources:
+  jobs:
+    wf_orch_caba_dynamics_config:
+      name: wf_orch_caba_dynamics_config
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 54 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: small_caba_dynamics_config
+        - task_key: stringmapbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/stringmapbase
+            source: WORKSPACE
+          job_cluster_key: small_caba_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonedefinitionbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/timezonedefinitionbase
+            source: WORKSPACE
+          job_cluster_key: small_caba_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonerulebase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/timezonerulebase
+            source: WORKSPACE
+          job_cluster_key: small_caba_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_caba_dynamics_config
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: CABA_MSCRM
+        Origen: CABA
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: CABA_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_caba_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

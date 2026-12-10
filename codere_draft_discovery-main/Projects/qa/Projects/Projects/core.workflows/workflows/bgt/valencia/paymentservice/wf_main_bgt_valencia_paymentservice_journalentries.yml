@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    wf_main_bgt_valencia_paymentservice_journalentries:
+      name: wf_main_bgt_valencia_paymentservice_journalentries
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_bronze_bgt_valencia_paymentservice_journalentries
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_bgt_valencia_paymentservice_journalentries.id}
+        - task_key: wf_silver_bgt_valencia_paymentservice_journalentries
+          depends_on:
+            - task_key: wf_bronze_bgt_valencia_paymentservice_journalentries
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_bgt_valencia_paymentservice_journalentries.id}
+      tags:
+        BBDD: valencia_paymentservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

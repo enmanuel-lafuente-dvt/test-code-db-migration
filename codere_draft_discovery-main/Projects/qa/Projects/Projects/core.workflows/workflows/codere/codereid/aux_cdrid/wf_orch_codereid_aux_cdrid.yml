@@ -1,0 +1,69 @@
+resources:
+  jobs:
+    wf_orch_codereid_aux_cdrid:
+      name: wf_orch_codereid_aux_cdrid
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 36 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: small_codereid_aux_cdrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdridissuedpromotopbsvoucher
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/cdridissuedpromotopbsvoucher
+            source: WORKSPACE
+          job_cluster_key: small_codereid_aux_cdrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: depositdraw
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/depositdraw
+            source: WORKSPACE
+          job_cluster_key: small_codereid_aux_cdrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: taxretentionwithdraw
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/taxretentionwithdraw
+            source: WORKSPACE
+          job_cluster_key: small_codereid_aux_cdrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_codereid_aux_cdrid
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: AUX_CDRID
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: AUX_CDRID
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

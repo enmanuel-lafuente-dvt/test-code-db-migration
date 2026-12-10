@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "dbx_rep_betslots_systems",
+      "target": "qa",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/dbx_rep_betslots_systems",
+        "commit": "98e1222142089b798fa94896e9229cfb0f489531",
+        "bundle_root_path": "notebooks-bundle"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/dbx_rep_betslots_systems/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

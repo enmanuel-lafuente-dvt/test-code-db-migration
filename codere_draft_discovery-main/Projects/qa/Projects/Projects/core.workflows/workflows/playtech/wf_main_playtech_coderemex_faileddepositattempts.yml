@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    wf_main_playtech_coderemex_faileddepositattempts:
+      name: wf_main_playtech_coderemex_faileddepositattempts
+      email_notifications:
+        on_failure:
+        - ${var.email_notifications_failure}
+      tasks:
+      - task_key: wf_bronze_playtech_coderemx_faileddepositattempts
+        run_job_task:
+          job_id: ${resources.jobs.wf_bronze_playtech_coderemx_faileddepositattempts.id}
+      - task_key: wf_silver_playtech_coderemex_faileddepositattempts
+        depends_on:
+        - task_key: wf_bronze_playtech_coderemx_faileddepositattempts
+        run_job_task:
+          job_id: ${resources.jobs.wf_silver_playtech_coderemex_faileddepositattempts.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: FULL LOAD
+        Incremental: ''
+        Origen: CODEREMX
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_INI
+        default: ''
+      - name: DATE_FIN
+        default: ''
+      - name: MODE
+        default: Incremental

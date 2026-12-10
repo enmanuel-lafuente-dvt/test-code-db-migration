@@ -1,0 +1,95 @@
+resources:
+  jobs:
+    wf_main_gold_products_dim_customer:
+      name: wf_main_gold_products_dim_customer
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: TRADERS_SEGMENTS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/trader/segments_traders_online_users
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CABA
+          depends_on:
+            - task_key: TRADERS_SEGMENTS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/online/customers_caba
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CODERE_ID
+          depends_on:
+            - task_key: TRADERS_SEGMENTS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/online/customers_codere_id
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYTECH
+          depends_on:
+            - task_key: TRADERS_SEGMENTS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/online/customers_playtech
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DIM_CUSTOMER
+          depends_on:
+            - task_key: CABA
+            - task_key: CODERE_ID
+            - task_key: PLAYTECH
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/online/dim_customer
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CUSTOMER_HISTORICAL_HALLS
+          depends_on:
+            - task_key: DIM_CUSTOMER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/online/customer_historical_halls
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DIM_CUSTOMER_DATES
+          depends_on:
+            - task_key: DIM_CUSTOMER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/online/dim_customer_dates
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_silver_staging_playtech
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Capa_Origen: Silver_Staging
+        Capa_Destino: gold_products
+        Dominio: Customer
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: DAYS_BACK
+          default: "4"

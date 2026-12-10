@@ -1,0 +1,63 @@
+resources:
+  jobs:
+    wf_gold_products_sportbook_fact_terminal_balances_mex:
+      name: wf_gold_products_sportbook_fact_terminal_balances_mex
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: generate_ranges
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/sportbook/fact_balances/fact_terminal_balances_ranges
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_fact_terminal_balances_mex_r17
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_ranges
+          for_each_task:
+            inputs: "{{tasks.generate_ranges.values.ranges}}"
+            concurrency: 4
+            task:
+              task_key: by_blocks_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/sportbook/fact_balances/fact_terminal_balances
+                base_parameters:
+                  transaction_date_hour: "{{input.transaction_date_hour}}"
+                source: WORKSPACE
+              job_cluster_key: large_gold_products_fact_terminal_balances_mex
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: Register_checkpoint
+          depends_on:
+            - task_key: by_blocks
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/sportbook/fact_balances/register_checkpoint
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_terminal_balances_mex
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_gold_products_fact_terminal_balances_mex
+          new_cluster: "${var.large_cluster_job}"
+        - job_cluster_key: small_gold_products_fact_terminal_balances_mex_r17
+          new_cluster: "${var.small_cluster_job_r17}"
+      tags:
+        BBDD: sportbook
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: COUNTRY
+          default: MEX
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: DST_TABLE_NAME
+          default: fact_terminal_balances_
+        - name: MODE
+          default: Incremental

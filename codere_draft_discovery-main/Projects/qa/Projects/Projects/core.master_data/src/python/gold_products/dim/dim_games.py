@@ -1,0 +1,441 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC ### Includes
+
+# COMMAND ----------
+
+from utils.logs import Log
+from utils import functions_util, functions_delta
+from pyspark.sql import functions as F
+from pyspark.sql.types import (StructType,StructField,LongType,StringType,BooleanType)
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Constant
+
+# COMMAND ----------
+
+# MAGIC %run ../../constants
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Logs configuration
+
+# COMMAND ----------
+
+notebook_name = functions_util.get_notebook_name(dbutils)
+LogFileName = f"{notebook_name}_{TODAY_LOG.strftime('%H%M')}"
+ROOT_PATH= f"{ROOT_PATH_LOGS}/gold_products/dim/{notebook_name}"
+log = Log(ENV, dbutils, ROOT_PATH, TIME_PATH_LOG, LogFileName, stdout=True,  save=True)
+log.info("## START PROCESS ##")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Parameters configuration - Widgets
+
+# COMMAND ----------
+
+# Crear widgets para parametrización
+dbutils.widgets.text("MODE", "Incremental")  # Incremental, Full, ByDate
+dbutils.widgets.text("DATE_INI", "")  # Para modo ByDate
+dbutils.widgets.text("DATE_FIN", "")  # Para modo ByDate
+
+# Obtener valores de los widgets
+MODE = dbutils.widgets.get("MODE")
+DATE_INI = dbutils.widgets.get("DATE_INI")
+DATE_FIN = dbutils.widgets.get("DATE_FIN")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Parameters configuration
+
+# COMMAND ----------
+
+# Origen de los datos 
+MAPPING_GAMES = f"{CATALOG_PREFIX}silver_staging.bgt.mapping_bgt_genbet_games"
+DIM_MARKET =  f"{CATALOG_PREFIX}gold_products.sportbook.dim_group_market"
+SILVER_MARKET = f"{CATALOG_PREFIX}stnd_area.traders.group_market"
+
+
+SPORTS_LEG_TICKETS_VALENCIA = f"{CATALOG_PREFIX}pre_enrch_codata.aadd.bgt_sports_bet_leg_tickets_valencia"
+SPORTS_LEG_TICKETS_VICTORIA = f"{CATALOG_PREFIX}pre_enrch_codata.aadd.bgt_sports_bet_leg_tickets_victoria"
+SPORTS_LEG_TICKETS_MADRID = f"{CATALOG_PREFIX}pre_enrch_codata.aadd.bgt_sports_bet_leg_tickets_madrid"
+SPORTS_LEG_TICKETS_PLAYTECH = f"{CATALOG_PREFIX}pre_enrch_codata.aadd.playtech_sport_bet_leg_tickets_mx"
+
+# Destino de los datos 
+DST_CATALOG= f"{CATALOG_PREFIX}enrch_products"  # Catálogo de destino
+DST_SCHEMA= "sportbook" # Esquema de destino
+DST_TABLE = "dim_games"  # Nombre de tabla destino 
+DST_FULL_TABLE_NAME= f"{DST_CATALOG}.{DST_SCHEMA}.{DST_TABLE}"
+
+LST_KEY = ["id_group_market","cod_type_game","cod_game_bgt","cod_game_genbet"] 
+
+# PARÁMETROS DE CHECKPOINT
+SCHEMA_CHECKPOINT = "config"
+TABLE_NAME_CHECKPOINT = "load_checkpoint"
+PRIMARY_KEY = "dim_games"  # Campo para el checkpoint
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Create Table Checkpoint
+
+# COMMAND ----------
+
+try:
+    log.info(f"CREATE TABLE IF NOT EXISTS CHECKPOINT IN CATALOG: {DST_CATALOG}")
+    functions_delta.create_checkpoint_table_if_not_exists(spark=spark, catalog=DST_CATALOG, schema=SCHEMA_CHECKPOINT)
+    log.info(f"TABLE CHECKPOINT: {TABLE_NAME_CHECKPOINT} IN CATALOG: {DST_CATALOG} HAS BEEN CREATED OR ALREADY EXISTS")
+except Exception as ex:
+    log.error(f"ERROR CREATING TABLE CHECKPOINT: {TABLE_NAME_CHECKPOINT} IN CATALOG {DST_CATALOG} --> {ex}")
+    raise ex
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Create table
+
+# COMMAND ----------
+
+try:
+    log.info(f"START CREATE TABLE FOR {DST_FULL_TABLE_NAME}")
+    tabla = spark.sql(f"""
+        CREATE TABLE IF NOT EXISTS {DST_FULL_TABLE_NAME} (
+                id_game BIGINT GENERATED ALWAYS AS IDENTITY (START WITH 0),
+                id_group_market BIGINT,
+                cod_type_game INT,
+                cod_game_bgt BIGINT,
+                cod_game_genbet BIGINT,
+                txt_name_game STRING,
+                b_bgt BOOLEAN,
+                b_genbet BOOLEAN,
+                hashcode STRING,
+                insert_date TIMESTAMP,
+                update_date TIMESTAMP
+        )
+        USING DELTA
+        CLUSTER BY AUTO
+        TBLPROPERTIES (
+            delta.enableChangeDataFeed = false,
+            delta.autoOptimize.optimizeWrite = true,
+            delta.autoOptimize.autoCompact = true
+        )
+    """) 
+
+    log.info(f"FINISH CREATE TABLE FOR {DST_FULL_TABLE_NAME}")
+
+except Exception as ex:
+    log.error(f"ERROR CREATING TABLE FOR {DST_FULL_TABLE_NAME}  --> {ex}")
+    raise
+
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Get Last Value Checkpoint and Date Range
+
+# COMMAND ----------
+
+try:
+    if MODE == 'Incremental':
+        log.info(f"GET LAST VALUE CHECKPOINT FOR {DST_FULL_TABLE_NAME}")
+        
+        last_checkpoint_value = spark.sql(f"""
+            SELECT IFNULL(MAX(last_data_date), '1900-01-01') AS last_data_date 
+            FROM {DST_CATALOG}.{SCHEMA_CHECKPOINT}.{TABLE_NAME_CHECKPOINT} 
+            WHERE table_name = '{DST_TABLE}' 
+            AND schema_name = '{DST_SCHEMA}'
+        """).first().last_data_date
+        
+        START_DATE = str(last_checkpoint_value)
+        END_DATE = str(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
+        log.info(f"PROCESSING DATA INCREMENTAL FROM {START_DATE} TO {END_DATE}")
+        
+    elif MODE == 'ByDate':
+        log.info(f"MODE = {MODE}")
+
+        DATE_INI_str = dbutils.widgets.get("DATE_INI")
+        DATE_FIN_str = dbutils.widgets.get("DATE_FIN")
+
+        # Validar primero
+        if (DATE_INI_str in ('null', '')) or (DATE_FIN_str in ('null', '')):
+            raise ValueError("TO PROCESS DATA BY MODE 'BYDATE' VALUES NEED TO BE ENTERED")
+
+        # Ajustar hora si solo viene fecha
+        if len(DATE_INI_str) == 10:
+            DATE_INI_str += " 00:00:00"
+        if len(DATE_FIN_str) == 10:
+            DATE_FIN_str += " 23:59:59"
+
+        START_DATE = datetime.strptime(DATE_INI_str, "%Y-%m-%d %H:%M:%S")
+        END_DATE = datetime.strptime(DATE_FIN_str, "%Y-%m-%d %H:%M:%S")
+
+        if START_DATE > END_DATE:
+            raise ValueError("THE START DATE CANNOT BE GREATER THAN THE END DATE.")
+
+        START_DATE = str(START_DATE)
+        END_DATE = str(END_DATE)
+
+        log.info(f"PROCESSING DATA BY DATE FROM {START_DATE} TO {END_DATE}")
+        
+    else:  # Full mode
+        log.info(f"MODE Full: Processing all data")
+        START_DATE = '1900-01-01'
+        
+        END_DATE = spark.sql(f"""
+            SELECT MAX(fecha) as max_date FROM (
+                SELECT MAX(bet_ticket_creation_date) as fecha FROM {SPORTS_LEG_TICKETS_VALENCIA}
+                    UNION ALL
+                SELECT MAX(bet_ticket_creation_date) as fecha FROM {SPORTS_LEG_TICKETS_VICTORIA}
+                    UNION ALL
+                SELECT MAX(bet_ticket_creation_date) as fecha FROM {SPORTS_LEG_TICKETS_MADRID}
+                    UNION ALL 
+                SELECT MAX(bet_ticket_creation_date) as fecha FROM {SPORTS_LEG_TICKETS_PLAYTECH}
+            )
+        """).first().max_date
+        
+        END_DATE = str(END_DATE)
+        log.info(f"PROCESSING DATA FULL TO THE LAST DATE FOUND {END_DATE}")
+    
+except Exception as ex:
+    log.error(f"ERROR GETTING CHECKPOINT OR DATE RANGE --> {ex}")
+    raise ex
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Querying data
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Valencia
+
+# COMMAND ----------
+
+try:
+    log.info("GENERATING DATA QUERY")
+
+    df_valencia  = spark.sql(f"""
+        SELECT DISTINCT
+            market.id_group_market,
+            leg.cod_market_type as cod_type_game,
+            game.idgame_bgt as cod_game_bgt,
+            game.idgame_genbet as cod_game_genbet,
+            leg.game as txt_name_game,
+            CASE WHEN game.idgame_bgt    IS NOT NULL THEN true ELSE false END AS b_bgt,
+            CASE WHEN game.idgame_genbet IS NOT NULL THEN true ELSE false END AS b_genbet
+        FROM {MAPPING_GAMES} AS game
+        INNER JOIN {SPORTS_LEG_TICKETS_VALENCIA} AS leg
+            on (game.idgame_bgt = leg.cod_game)
+        INNER JOIN {SILVER_MARKET} AS tr_gmarket
+            on (tr_gmarket.CodGameTypes = leg.cod_market_type)
+        INNER JOIN {DIM_MARKET} AS market
+            on (market.group_market = tr_gmarket.Grupo_Mercado)
+        where leg.bet_ticket_creation_date >= '{START_DATE}' AND leg.bet_ticket_creation_date < '{END_DATE}'
+    """)
+    log.info(f"FINISHED GENERATING QUERY")
+except Exception as ex:
+    log.error(f"ERROR GENERATING QUERY --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Victoria
+
+# COMMAND ----------
+
+try:
+    log.info("GENERATING DATA QUERY")
+
+    df_victoria = spark.sql(f"""
+        SELECT DISTINCT
+            market.id_group_market,
+            leg.cod_market_type as cod_type_game,
+            game.idgame_bgt as cod_game_bgt,
+            game.idgame_genbet as cod_game_genbet,
+            leg.game as txt_name_game,
+            CASE WHEN game.idgame_bgt    IS NOT NULL THEN true ELSE false END AS b_bgt,
+            CASE WHEN game.idgame_genbet IS NOT NULL THEN true ELSE false END AS b_genbet
+        FROM {MAPPING_GAMES} AS game
+        INNER JOIN {SPORTS_LEG_TICKETS_VICTORIA} AS leg
+            on (game.idgame_bgt = leg.cod_game)
+        INNER JOIN {SILVER_MARKET} AS tr_gmarket
+            on (tr_gmarket.CodGameTypes = leg.cod_market_type)
+        INNER JOIN {DIM_MARKET} AS market
+            on (market.group_market = tr_gmarket.Grupo_Mercado)
+        where leg.bet_ticket_creation_date >= '{START_DATE}' AND leg.bet_ticket_creation_date < '{END_DATE}'
+    """)
+    log.info(f"FINISHED GENERATING QUERY")
+except Exception as ex:
+    log.error(f"ERROR GENERATING QUERY --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Madrid
+
+# COMMAND ----------
+
+try:
+    log.info("GENERATING DATA QUERY")
+
+    df_madrid = spark.sql(f"""
+        SELECT DISTINCT
+            market.id_group_market,
+            leg.cod_market_type as cod_type_game,
+            game.idgame_bgt as cod_game_bgt,
+            game.idgame_genbet as cod_game_genbet,
+            leg.game as txt_name_game,
+            CASE WHEN game.idgame_bgt    IS NOT NULL THEN true ELSE false END AS b_bgt,
+            CASE WHEN game.idgame_genbet IS NOT NULL THEN true ELSE false END AS b_genbet
+        FROM {MAPPING_GAMES} AS game
+        INNER JOIN {SPORTS_LEG_TICKETS_MADRID} AS leg
+            on (game.idgame_bgt = leg.cod_game)
+        INNER JOIN {SILVER_MARKET} AS tr_gmarket
+            on (tr_gmarket.CodGameTypes = leg.cod_market_type)
+        INNER JOIN {DIM_MARKET} AS market
+            on (market.group_market = tr_gmarket.Grupo_Mercado)
+        where leg.bet_ticket_creation_date >= '{START_DATE}' AND leg.bet_ticket_creation_date < '{END_DATE}'
+    """)
+    log.info(f"FINISHED GENERATING QUERY")
+except Exception as ex:
+    log.error(f"ERROR GENERATING QUERY --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ###Playtech
+
+# COMMAND ----------
+
+try:
+    log.info("GENERATING DATA QUERY")
+
+    df_playtech = spark.sql(f"""
+        SELECT DISTINCT
+            market.id_group_market,
+            leg.cod_market_type as cod_type_game,
+            game.idgame_bgt as cod_game_bgt,
+            game.idgame_genbet as cod_game_genbet,
+            leg.game as txt_name_game,
+            CASE WHEN game.idgame_bgt    IS NOT NULL THEN true ELSE false END AS b_bgt,
+            CASE WHEN game.idgame_genbet IS NOT NULL THEN true ELSE false END AS b_genbet
+        FROM {MAPPING_GAMES} AS game
+        INNER JOIN {SPORTS_LEG_TICKETS_PLAYTECH} AS leg
+            on (game.idgame_genbet = leg.cod_game)
+        INNER JOIN {SILVER_MARKET} AS tr_gmarket
+            on (tr_gmarket.CodGameTypes = leg.cod_market_type)
+        INNER JOIN {DIM_MARKET} AS market
+            on (market.group_market = tr_gmarket.Grupo_Mercado)
+        where leg.bet_ticket_creation_date >= '{START_DATE}' AND leg.bet_ticket_creation_date < '{END_DATE}'
+    """)
+    log.info(f"FINISHED GENERATING QUERY")
+except Exception as ex:
+    log.error(f"ERROR GENERATING QUERY --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ##Union 
+
+# COMMAND ----------
+
+try:
+    log.info("JOINING DATAFRAMES")
+    df_games = (df_valencia
+        .union(df_victoria)
+        .union(df_madrid)
+        .union(df_playtech)
+        .distinct()
+    )
+    log.info("PROCESS FINISHED")
+except Exception as ex:
+    log.error(f"ERROR MERGING DATAFRAMES AND ADDING AUDIT COLUMNS --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Create Dataframe and Add Audit Column
+
+# COMMAND ----------
+
+try:
+    log.info("ADDING AUDIT COLUMNS TO MAIN")
+    df_final = functions_delta.add_audit_columns(spark, df_games)
+    log.info("PROCESS FINISHED")
+except Exception as ex:
+    log.error(f"ERROR ADDING AUDIT COLUMNS --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ##Write table
+
+# COMMAND ----------
+
+try:
+    log.info(f"START WRITE VALUES IN TABLE {DST_FULL_TABLE_NAME}")
+    functions_delta.merge_data_uc_schema_evolution_by_key_for_audit_columns(spark, DST_FULL_TABLE_NAME, df_final, LST_KEY)
+    log.info(f"FINISH WRITE VALUES IN TABLE {DST_FULL_TABLE_NAME}")
+except Exception as ex:
+    log.error(f"ERROR IN WRITE DATA IN TABLE --> {ex}")
+    raise
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ##Update Checkpoint
+
+# COMMAND ----------
+
+try:
+    if MODE != 'ByDate':
+        log.info(f"START REGISTER CHECKPOINT LAST VALUES: {DST_FULL_TABLE_NAME}")
+
+        max_checkpoint_date = df_final.agg(F.max("update_date")).first()[0]
+
+        if max_checkpoint_date is not None:
+            functions_delta.register_checkpoint(
+                spark=spark,
+                catalog=DST_CATALOG,
+                schema=SCHEMA_CHECKPOINT,
+                table_name_control=TABLE_NAME_CHECKPOINT,
+                source_name=f"{MAPPING_GAMES},{DIM_MARKET},{SILVER_MARKET},{SPORTS_LEG_TICKETS_VALENCIA},{SPORTS_LEG_TICKETS_VICTORIA},{SPORTS_LEG_TICKETS_MADRID},{SPORTS_LEG_TICKETS_PLAYTECH}",
+                schema_name=DST_SCHEMA,
+                table_name=DST_TABLE,
+                last_id='',
+                last_data_date=max_checkpoint_date,
+                column_name_data_date="update_date",
+                load_type=MODE,
+                type_key="Por columnas bet_ticket_creation_date y update_date"
+            )
+            log.info(f"FINISH REGISTER CHECKPOINT - Last checkpoint date: {max_checkpoint_date}")
+        else:
+            log.info("No records processed or no max_checkpoint_date - Checkpoint not updated")
+    elif MODE == 'ByDate':
+        log.info("Mode ByDate - Checkpoint not updated")
+    else:
+        log.info("No records processed or no max_checkpoint_date - Checkpoint not updated")
+
+except Exception as ex:
+    log.error(f"ERROR UPDATING CHECKPOINT: {ex}")
+    raise ex
+
+# COMMAND ----------
+
+# Cerrar log
+log.info("## PROCESS COMPLETED SUCCESSFULLY ##")
+log.info(f"Processing mode: {MODE}")
+log.info(f"Date range: {START_DATE} TO {END_DATE}")
+log.close()

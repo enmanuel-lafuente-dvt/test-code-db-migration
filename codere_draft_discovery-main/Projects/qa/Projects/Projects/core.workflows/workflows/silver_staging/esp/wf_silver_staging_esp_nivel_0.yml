@@ -1,0 +1,425 @@
+resources:
+  jobs:
+    wf_silver_staging_esp_nivel_0:
+      name: wf_silver_staging_esp_nivel_0
+      schedule:
+        quartz_cron_expression: 0 0 23 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_staging_products_esp_n0}
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+      tasks:
+        - task_key: dim_centrocoste
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_centrocoste
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_cliente
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_cliente
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_comunidadautonoma
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_comunidadautonoma
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_delegacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_delegacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_hueco
+          depends_on:
+            - task_key: dim_comunidadautonoma
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_hueco
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_poblacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_poblacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_sociedad
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_sociedad
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_tipolocal
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_tipolocal
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_interlocutor
+          depends_on:
+            - task_key: dim_tipolocal
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_interlocutor
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_tipomaquina
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_tipomaquina
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_delegacion_disuelta
+          depends_on:
+            - task_key: dim_tipomaquina
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_delegacion_disuelta
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: estados_maquina
+          depends_on:
+            - task_key: dim_sociedad
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/estados_maquina
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fabricante
+          depends_on:
+            - task_key: dim_poblacion
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fabricante
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: local_alquiler
+          depends_on:
+            - task_key: dim_hueco
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/local_alquiler
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: local_vacaciones
+          depends_on:
+            - task_key: fabricante
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/local_vacaciones
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: local_zonarec
+          depends_on:
+            - task_key: estados_maquina
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/local_zonarec
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: canje_de_maquina
+          depends_on:
+            - task_key: local_zonarec
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/canje_de_maquina
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_zonacomercial
+          depends_on:
+            - task_key: canje_de_maquina
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_zonacomercial
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: ids_punto_de_venta
+          depends_on:
+            - task_key: dim_zonacomercial
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/ids_punto_de_venta
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_componente
+          depends_on:
+            - task_key: local_alquiler
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_componente
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: componente_maquina_historico
+          depends_on:
+            - task_key: maquina_componente
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/tablas_maestras/07_componente_maquina_historico
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_contador
+          depends_on:
+            - task_key: dim_interlocutor
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_contador
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_titular_facturacion
+          depends_on:
+            - task_key: maquina_contador
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_titular_facturacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_contadores
+          depends_on:
+            - task_key: local_vacaciones
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_contadores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_contadores
+          depends_on:
+            - task_key: maquina_contadores
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_contadores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: costes_gastos_generales_ccaa
+          depends_on:
+            - task_key: fct_contadores
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/costes_gastos_generales_ccaa
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: modelo_contadores
+          depends_on:
+            - task_key: dim_cliente
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/modelo_contadores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: comercial_captacion_local
+          depends_on:
+            - task_key: modelo_contadores
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/comercial_captacion_local
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: componente_maquina
+          depends_on:
+            - task_key: comercial_captacion_local
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/componente_maquina
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_derecho_oficial
+          depends_on:
+            - task_key: dim_titular_facturacion
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_derecho_oficial
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_valores
+          depends_on:
+            - task_key: componente_maquina
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_valores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: punto_de_venta_crm
+          depends_on:
+            - task_key: dim_delegacion
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/punto_de_venta_crm
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: sociedad
+          depends_on:
+            - task_key: dim_centrocoste
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/sociedad
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: relaciones_local
+          depends_on:
+            - task_key: sociedad
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/relaciones_local
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: regimen_maquina
+          depends_on:
+            - task_key: relaciones_local
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/regimen_maquina
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_version
+          depends_on:
+            - task_key: regimen_maquina
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_version
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: ubicacion
+          depends_on:
+            - task_key: punto_de_venta_crm
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/ubicacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_sociedad
+          depends_on:
+            - task_key: ubicacion
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_sociedad
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_ubicacion
+          depends_on:
+            - task_key: maquina_sociedad
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_ubicacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: ubicacion_almacen
+          depends_on:
+            - task_key: dim_delegacion_disuelta
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/ubicacion_almacen
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_delegacion
+          depends_on:
+            - task_key: ubicacion_almacen
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_delegacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: localinactividad
+          depends_on:
+            - task_key: maquina_delegacion
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/tablas_maestras/06_localinactividad
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n0
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_staging_esp_n0
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Capa: STAGING
+        Nivel: Nivel 0
+        Origen: ESP
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: job_name
+          default: "{{job.name}}"

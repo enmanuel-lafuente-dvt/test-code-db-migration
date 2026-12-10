@@ -1,0 +1,150 @@
+resources:
+  jobs:
+    wf_gold_client_pan:
+      name: wf_gold_client_pan
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 0 0 9 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_gold_client_pan}
+
+      tasks:
+        - task_key: dim_client
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/dim_client_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              env: ${var.env}
+              layer: gold
+              primary_keys: id_club_member
+              target_schema_name: core
+              target_table_name: dim_client_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_promotion
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/fact_promotion_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              env: ${var.env}
+              layer: gold
+              primary_keys: id_promotion
+              source: ""
+              target_schema_name: marketing
+              target_table_name: fact_promotion_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_weekly_status
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/fact_weekly_status_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              checkpoint_key: iso_week_id
+              checkpoint_type: id
+              env: ${var.env}
+              layer: gold
+              primary_keys: iso_week_id,id_club_member
+              source: ""
+              target_schema_name: core
+              target_table_name: fact_weekly_status_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_terminals
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/fact_terminals_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              checkpoint_key: session_date
+              checkpoint_type: date
+              env: ${var.env}
+              layer: gold
+              primary_keys: id_session,session_date
+              source: ""
+              target_schema_name: interactions
+              target_table_name: fact_terminals_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_point_obtention
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/fact_point_obtention_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              checkpoint_key: obtention_date
+              checkpoint_type: date
+              env: ${var.env}
+              layer: gold
+              primary_keys: id_promotion,id_club_member,obtention_date,transaction_datetime
+              source: ""
+              target_schema_name: interactions
+              target_table_name: fact_point_obtention_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_point_redemption
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_client}/pan/fact_point_redemption_pan
+            base_parameters:
+              base_target_catalog_name: gold_client
+              checkpoint_key: redemption_date
+              checkpoint_type: date
+              env: ${var.env}
+              layer: gold
+              primary_keys: id_club_member,redemption_date,transaction_datetime
+              source: ""
+              target_schema_name: interactions
+              target_table_name: fact_point_redemption_pan
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_gold_client_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_gold_client_pan
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: gold_client
+        BBDD: LHF
+        Region: PAN
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

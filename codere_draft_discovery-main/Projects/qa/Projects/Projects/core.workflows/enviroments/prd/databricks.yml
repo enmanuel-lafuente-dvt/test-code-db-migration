@@ -1,0 +1,360 @@
+# This is a Databricks asset bundle definition for core_workflows.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: core.workflows
+  uuid: 70462299-f8db-4c06-9cb9-8be63f020bb9
+
+include:
+  - ../prd/*.yml
+  - ../../workflows/bgt/*.yml
+  - ../../workflows/bgt/*/*/*.yml
+  - ../../workflows/codere/*/*.yml
+  - ../../workflows/codere/*/*/*.yml
+  - ../../workflows/playtech/**.yml
+  - ../../workflows/playtech/*/*.yml
+  - ../../workflows/files_traders/**.yml
+  - ../../workflows/silver_staging/*/*.yml
+  - ../../workflows/gold_products/*/*.yml
+  - ../../workflows/gold_client/*.yml
+  - ../../workflows/ibm/*/*.yml
+  - ../../workflows/siebel/*/*.yml
+  - ../../workflows/bolt/*/*.yml
+  - ../../workflows/pazbibdita/*/*.yml
+  - ../../workflows/wigos/*/*.yml
+
+variables:
+  env:
+    description: Nombre del entorno (dev, qa, pro)
+  run_as:
+    description: Service principal del entorno
+  notebook_base_codere:
+    description: Ruta notebooks core.rep_dyn_online
+  notebook_base_bgt:
+    description: Ruta notebooks core.rep_bgt
+  notebook_base_playtech:
+    description: Ruta notebooks core.rep_playtech_online
+  email_notifications_failure:
+    description: Email de envio de notificacione de Errores
+  email_notifications_failure_rebai:
+    description: Email de envio de notificacione de Errores para el equipo de Rebai
+  schedule_pause_status:
+    description: Variable de sheduler PAUSED or UNPAUSED
+  notebook_base_ibm:
+    description: Ruta de notebooks de dbx_rep_ibm
+  schedule_pause_status_ibm_esp:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de IBM
+  notebook_base_siebel:
+    description: Ruta de notebooks de core.rep_siebel_retail
+  schedule_pause_status_siebel_arg:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Siebel ARG
+  schedule_pause_status_siebel_pan:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Siebel PAN
+  schedule_pause_status_siebel_esp:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Siebel ESP
+  schedule_pause_status_siebel_ury_hru:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Siebel URY HRU
+  schedule_pause_status_siebel_ury_car:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Siebel URY Carrasco
+  schedule_pause_status_bgt_bronze_valencia:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Bronze Valencia
+  schedule_pause_status_bgt_bronze_madrid:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Bronze Madrid
+  schedule_pause_status_bgt_bronze_victoria:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Bronze Victoria
+  schedule_pause_status_bgt_bronze_viena:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Bronze Viena
+  schedule_pause_status_bgt_silver_valencia:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Silver Valencia
+  schedule_pause_status_bgt_silver_madrid:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Silver Madrid
+  schedule_pause_status_bgt_silver_victoria:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Silver Victoria
+  schedule_pause_status_bgt_silver_viena:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Silver Viena
+  notebook_base_bolt:
+    description: Ruta de notebooks de dbx_rep_bolt
+  schedule_pause_status_bolt_ury:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Bolt URY
+  notebook_base_gold_products:
+    description: Ruta de notebooks de dbx_gold_products
+  schedule_pause_status_gold_products_machine_arg:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Gold Products Machine ARG
+  schedule_pause_status_gold_products_ita:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Gold Products ITA
+  schedule_pause_status_gold_products_dim_slot_machine_pan:
+    description: Variable de sheduler PAUSED or UNPAUSED para Gold Products Dim Slot Machine PAN
+  schedule_pause_status_gold_products_fac_slot_player_session_pan:
+    description: Variable de sheduler PAUSED or UNPAUSED para Gold Products Fac Slot Player Session PAN
+  notebook_base_pazbibdita:
+    description: Ruta de notebooks de dbx_rep_pazbibdita
+  schedule_pause_status_pazbibdita_ita:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Pazbibdita ITA
+  notebook_base_wigos:
+    description: Ruta de notebooks de core.rep_wigos
+  schedule_pause_status_wigos_pan:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Wigos PAN
+  cron_wigos_pan:
+    description: Cron expression para wf_main_wigos_pan
+  schedule_pause_status_gold_client_pan:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Gold Client PAN
+  notebook_base_gold_client:
+    description: Ruta de notebooks de dbx_gold_client
+  notebook_base_staging_products:
+    description: Ruta de notebooks de dbx_staging_products
+  schedule_pause_status_staging_products_esp_n0:
+    description: Variable de scheduler PAUSED or UNPAUSED para orquestación de Staging Products ESP Nivel 0
+  schedule_pause_status_staging_products_esp_n1:
+    description: Variable de scheduler PAUSED or UNPAUSED para orquestación de Staging Products ESP Nivel 1
+  config_catalog:
+    description: Catalog donde se guarda la configuración genérica de conexiones, metricas, y calidad
+  notebook_base_master_data:
+    description: Ruta notebooks core.master_data
+  schedule_pause_status_bgt_madrid_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid bettingservice
+  schedule_pause_status_bgt_madrid_bonusservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid bonusservice
+  schedule_pause_status_bgt_madrid_generalservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid generalservice
+  schedule_pause_status_bgt_madrid_paymentservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid paymentservice
+  schedule_pause_status_bgt_madrid_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid userservice
+  schedule_pause_status_bgt_valencia_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia bettingservice
+  schedule_pause_status_bgt_valencia_bonusservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia bonusservice
+  schedule_pause_status_bgt_valencia_generalservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia generalservice
+  schedule_pause_status_bgt_valencia_paymentservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia paymentservice
+  schedule_pause_status_bgt_valencia_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia userservice
+  schedule_pause_status_bgt_victoria_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria bettingservice
+  schedule_pause_status_bgt_victoria_bonusservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria bonusservice
+  schedule_pause_status_bgt_victoria_generalservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria generalservice
+  schedule_pause_status_bgt_victoria_paymentservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria paymentservice
+  schedule_pause_status_bgt_victoria_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria userservice
+  schedule_pause_status_bgt_viena:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Viena
+  schedule_pause_status_caba_promo_config:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Caba promo & config
+  schedule_pause_status_caba_core_facts_slots:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Caba core, facts & slots
+  schedule_pause_status_casino:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Casino
+  schedule_pause_status_codereid_promo_config:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Codereid promo & config
+  schedule_pause_status_codereid_core_facts_slots:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Codereid core, facts, slots & Auxiliares
+  schedule_pause_status_wallet_cosmos:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Wallet cosmos
+  schedule_pause_status_files_traders:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Files Traders
+  schedule_pause_status_playtech_genbet_api:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Playtech genbet api
+  schedule_pause_status_playtech_primarias:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Playtech para tablas primarias
+  schedule_pause_status_playtech_secundarias:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Playtech para tablas secundarias
+  schedule_pause_status_playtech_terciarias:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de Playtech para tablas terciarias
+  schedule_pause_status_bgt_incr_victoria_bonus_general_payment:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria Bonus General Payment Services
+  schedule_pause_status_bgt_incr_valencia_bonus_general_payment:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia Bonus General Payment Services
+  schedule_pause_status_bgt_incr_madrid_bonus_general_payment:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid Bonus General Payment Services
+  schedule_pause_status_bgt_incr_madrid_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid Bonus General Payment Services
+  schedule_pause_status_bgt_incr_madrid_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Madrid Bonus General Payment Services
+  schedule_pause_status_bgt_incr_valencia_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia Betting Service
+  schedule_pause_status_bgt_incr_valencia_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Valencia User Service
+  schedule_pause_status_bgt_incr_victoria_bettingservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria Betting Service
+  schedule_pause_status_bgt_incr_victoria_userservice:
+    description: Variable de sheduler PAUSED or UNPAUSED para orquestación de BGT Victoria User Service
+  email_notifications_failure_codere:
+    description: Emails del equipo Codere para notificación de fallos (estándar para todos los workflows)
+
+targets:
+  prd: 
+    default: true 
+    mode: production   
+    presets: 
+      tags:
+        deploy: bundle 			 					
+    workspace:
+      host: https://adb-2363069581216123.3.azuredatabricks.net
+      root_path: /Workspace/prod/Projects/${bundle.name}   
+    run_as:
+      service_principal_name: 4e46cea8-bde3-4c2a-8eb2-16a4d85c6f6c
+    permissions:
+      - service_principal_name: 4e46cea8-bde3-4c2a-8eb2-16a4d85c6f6c
+        level: CAN_MANAGE
+    variables:
+      env: prod
+      notebook_base_codere: 
+        default: /Workspace/prod/Projects/core.rep_dyn_online/files
+      notebook_base_bgt: 
+        default: /Workspace/prod/Projects/core.rep_bgt/files
+      notebook_base_playtech:
+        default: /Workspace/prod/Projects/core.rep_playtech_online/files 
+      email_notifications_failure:
+        default: gian.paniagua@ext.codere.com,gonzalo.perales@codere.com
+      email_notifications_failure_rebai:
+        default: guillem.urbano@codere.com,guillermo.sanchez@codere.com,maria.lerida@codere.com
+      schedule_pause_status:
+        default: PAUSED
+      notebook_base_ibm:
+        default: /Workspace/prod/Projects/dbx_rep_ibm/files
+      schedule_pause_status_ibm_esp:
+        default: PAUSED
+      notebook_base_siebel:
+        default: /Workspace/prod/Projects/core.rep_siebel_retail/files
+      schedule_pause_status_siebel_arg:
+        default: PAUSED
+      schedule_pause_status_siebel_pan:
+        default: PAUSED
+      schedule_pause_status_siebel_esp:
+        default: PAUSED
+      schedule_pause_status_siebel_ury_hru:
+        default: PAUSED
+      schedule_pause_status_siebel_ury_car:
+        default: PAUSED
+      schedule_pause_status_bgt_bronze_valencia:
+        default: PAUSED
+      schedule_pause_status_bgt_bronze_madrid:
+        default: PAUSED
+      schedule_pause_status_bgt_bronze_victoria:
+        default: PAUSED
+      schedule_pause_status_bgt_bronze_viena:
+        default: PAUSED
+      schedule_pause_status_bgt_silver_valencia:
+        default: PAUSED
+      schedule_pause_status_bgt_silver_madrid:
+        default: PAUSED
+      schedule_pause_status_bgt_silver_victoria:
+        default: PAUSED
+      schedule_pause_status_bgt_silver_viena:
+        default: PAUSED
+      notebook_base_bolt:
+        default: /Workspace/prod/Projects/dbx_rep_bolt/files
+      schedule_pause_status_bolt_ury:
+        default: PAUSED
+      notebook_base_gold_products:
+        default: /Workspace/prod/Projects/dbx_gold_products/files
+      schedule_pause_status_gold_products_machine_arg:
+        default: PAUSED
+      schedule_pause_status_gold_products_ita:
+        default: PAUSED
+      schedule_pause_status_gold_products_dim_slot_machine_pan:
+        default: PAUSED
+      schedule_pause_status_gold_products_fac_slot_player_session_pan:
+        default: PAUSED
+      notebook_base_pazbibdita:
+        default: /Workspace/prod/Projects/dbx_rep_pazbibdita/files
+      schedule_pause_status_pazbibdita_ita:
+        default: PAUSED
+      notebook_base_wigos:
+        default: /Workspace/prod/Projects/core.rep_wigos/files
+      schedule_pause_status_wigos_pan:
+        default: PAUSED
+      cron_wigos_pan:
+        default: 0 0 7 * * ?
+      schedule_pause_status_gold_client_pan:
+        default: PAUSED
+      notebook_base_gold_client:
+        default: /Workspace/prod/Projects/dbx_gold_client/files
+      notebook_base_staging_products:
+        default: /Workspace/prod/Projects/dbx_staging_products/files
+      schedule_pause_status_staging_products_esp_n0:
+        default: PAUSED
+      schedule_pause_status_staging_products_esp_n1:
+        default: PAUSED
+      config_catalog:
+        default: pr_resources
+      notebook_base_master_data:
+        default: /Workspace/prod/Projects/core.master_data/files   
+      schedule_pause_status_bgt_madrid_bettingservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_madrid_bonusservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_madrid_generalservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_madrid_paymentservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_madrid_userservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_valencia_bettingservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_valencia_bonusservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_valencia_generalservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_valencia_paymentservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_valencia_userservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_victoria_bettingservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_victoria_bonusservice:
+        default: PAUSED   
+      schedule_pause_status_bgt_victoria_generalservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_victoria_paymentservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_victoria_userservice:
+        default: PAUSED 
+      schedule_pause_status_bgt_viena:
+        default: UNPAUSED 
+      schedule_pause_status_caba_promo_config:
+        default: UNPAUSED
+      schedule_pause_status_caba_core_facts_slots:
+        default: UNPAUSED
+      schedule_pause_status_casino:
+        default: UNPAUSED
+      schedule_pause_status_codereid_promo_config:
+        default: UNPAUSED
+      schedule_pause_status_codereid_core_facts_slots:
+        default: UNPAUSED
+      schedule_pause_status_wallet_cosmos:
+        default: PAUSED 
+      schedule_pause_status_files_traders:
+        default: PAUSED 
+      schedule_pause_status_playtech_genbet_api:
+        default: UNPAUSED 
+      schedule_pause_status_playtech_primarias:
+        default: UNPAUSED 
+      schedule_pause_status_playtech_secundarias:
+        default: UNPAUSED 
+      schedule_pause_status_playtech_terciarias:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_victoria_bonus_general_payment:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_valencia_bonus_general_payment:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_madrid_bonus_general_payment:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_madrid_bettingservice:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_madrid_userservice:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_valencia_bettingservice:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_valencia_userservice:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_victoria_bettingservice:
+        default: UNPAUSED
+      schedule_pause_status_bgt_incr_victoria_userservice:
+        default: UNPAUSED
+      email_notifications_failure_codere:
+        default: Javier.Martinezm@codere.com,ana.delamorena@codere.com,juan.basurto@codere.com,maria.lerida@codere.com,mdelcarmen.lerida@rebai.ai
+

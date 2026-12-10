@@ -1,0 +1,188 @@
+resources:
+  jobs:
+    wf_orch_incr_playtech_primarias:
+      name: wf_orch_incr_playtech_primarias
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/6 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_playtech_primarias}
+      tasks:
+        - task_key: BONUS_ACTIONS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/bonusactions
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BONUS_ACTIONS_SILVER
+          depends_on:
+            - task_key: BONUS_ACTIONS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/bonusactions
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_METHODS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/paymentmethods
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_METHODS_SILVER
+          depends_on:
+            - task_key: PAYMENT_METHODS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/paymentmethods
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNTS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/playeraccounts
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNTS_SILVER
+          depends_on:
+            - task_key: PLAYER_ACCOUNTS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/playeraccounts
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNT_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/player_account
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNT_SILVER
+          depends_on:
+            - task_key: PLAYER_ACCOUNT_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/player_account
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_LOGIN_SESSIONS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/playerloginsessions
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_LOGIN_SESSIONS_SILVER
+          depends_on:
+            - task_key: PLAYER_LOGIN_SESSIONS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/playerloginsessions
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENTS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/playerpayments
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENTS_SILVER
+          depends_on:
+            - task_key: PLAYER_PAYMENTS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/playerpayments
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PERSONAL_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/player_personal
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PERSONAL_SILVER
+          depends_on:
+            - task_key: PLAYER_PERSONAL_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/player_personal
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SIGNUP_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/player_signup
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SIGNUP_SILVER
+          depends_on:
+            - task_key: PLAYER_SIGNUP_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/player_signup
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAME_LIST_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/gamelist
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAME_LIST_SILVER
+          depends_on:
+            - task_key: GAME_LIST_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/gamelist
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_TRACKING_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/coderemex/player_tracking
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_TRACKING_SILVER
+          depends_on:
+            - task_key: PLAYER_TRACKING_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/player_tracking
+            source: WORKSPACE
+          job_cluster_key: large_primarias
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_primarias
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Origen: CODEREMEX
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental

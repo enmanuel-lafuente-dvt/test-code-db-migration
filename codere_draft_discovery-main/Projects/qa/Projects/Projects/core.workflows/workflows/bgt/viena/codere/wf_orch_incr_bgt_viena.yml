@@ -1,0 +1,76 @@
+resources:
+  jobs:
+    wf_orch_incr_bgt_viena:
+      name: wf_orch_incr_bgt_viena
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/6 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_bgt_viena}
+      tasks:
+        - task_key: bronze_dimeventsleaguesportslocations
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/dimeventsleaguesportslocations
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_dimgameresults
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/dimgameresults
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_facttradereportdata
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/facttradereportdata
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_dimeventsleaguesportslocations
+          depends_on:
+            - task_key: bronze_dimeventsleaguesportslocations
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/dimeventsleaguesportslocations
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_dimgameresults
+          depends_on:
+            - task_key: bronze_dimgameresults
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/dimgameresults
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_facttradereportdata
+          depends_on:
+            - task_key: bronze_facttradereportdata
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/facttradereportdata
+            source: WORKSPACE
+          job_cluster_key: medium_orch_bgt_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: medium_orch_bgt_viena
+          new_cluster: "${var.medium_cluster_job}"
+      tags:
+        BBDD: codere
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATETO
+          default: ""
+        - name: DATEFROM
+          default: ""
+        - name: ETL_LASTCHANGE
+          default: ""

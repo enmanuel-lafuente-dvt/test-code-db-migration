@@ -1,0 +1,37 @@
+resources:
+  jobs:
+    wf_main_gold_products_dim_nodes:
+      name: wf_main_gold_products_dim_nodes
+      tasks:
+        - task_key: annotations_genbet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/trader/annotations_genbet
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: dim_nodes
+          depends_on:
+            - task_key: annotations_genbet
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/dim_nodes
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+      job_clusters:
+        - job_cluster_key: large_gold_products_dim
+          new_cluster: "${var.large_cluster_job}"
+        - job_cluster_key: small_gold_products_dim
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Origen: silver_staging
+      queue:
+        enabled: true

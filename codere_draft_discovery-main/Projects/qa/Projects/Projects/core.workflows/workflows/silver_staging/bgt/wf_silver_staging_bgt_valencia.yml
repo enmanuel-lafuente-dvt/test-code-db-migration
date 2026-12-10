@@ -1,0 +1,72 @@
+resources:
+  jobs:
+    wf_silver_staging_bgt_valencia:
+      name: wf_silver_staging_bgt_valencia
+      tasks:
+        - task_key: bgt_sport_bet_ticket_valencia
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_ticket
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_valencia
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bgt_sport_bet_tickets_resolved_valencia
+          depends_on:
+            - task_key: bgt_sport_bet_ticket_valencia
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_tickets_resolved
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_valencia
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bgt_sport_bet_tickets_paid_valencia
+          depends_on:
+            - task_key: bgt_sport_bet_tickets_resolved_valencia
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_tickets_paid
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_valencia
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_staging_bgt_sports_bet_transactions_valencia
+          depends_on:
+            - task_key: bgt_sport_bet_tickets_paid_valencia
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_bet_transactions_valencia.id}
+        - task_key: wf_silver_staging_bgt_sports_shop_valencia
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_bet_transactions_valencia
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_shop_valencia.id}
+        - task_key: wf_silver_staging_bgt_sports_bet_leg_tickets_valencia
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_shop_valencia
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_bet_leg_tickets_valencia.id}
+        - task_key: bgt_sports_bet_leg_transactions_valencia
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_bet_leg_tickets_valencia
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_transactions
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_valencia
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_silver_staging_bgt_valencia
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: bgt_valencia
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: LICENSE
+          default: valencia
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,774 @@
+INFORME DE EXTRACCION - linaje de RETAIL
+==============================================================
+Arbol analizado               : /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects
+Ficheros .py/.sql leidos      : 1158
+Workflows .yml leidos         : 752
+Tareas notebook en workflows  : 2735
+Destinos declarados por .yml  : 711 (192 con el notebook fuera del arbol)
+Tablas destino en el repo     : 1368
+Nodos del grafo completo      : 1609
+
+Criterio de recorte: tablas escritas por un repositorio retail
+  core.rep_siebel_retail       70 semillas   Siebel retail (PAN/ESP/ARG/URY) + contadores ARG
+  dbx_rep_betslots_systems      9 semillas   Sistemas de maquinas ESP (Crespo, ICX, Bimto)
+  dbx_staging_products         66 semillas   Silver staging de productos de sala
+  dbx_gold_products            51 semillas   Gold de productos de sala (maquinas, salas, sesiones)
+  dbx_gold_client               6 semillas   Gold de clientes de sala PAN
+  dbx_rep_ibm                 152 semillas   IBM Informix SICCOD ESP (no esta en el arbol)
+  dbx_rep_bolt                  8 semillas   Bolt URY (no esta en el arbol)
+  dbx_rep_pazbibdita           26 semillas   Pazbibdita ITA (no esta en el arbol)
+  core.rep_wigos                6 semillas   Wigos PAN/ARG (no esta en el arbol)
+
+Semillas                      : 394
+Nodos en el recorte de retail : 480
+Aristas en el recorte         : 620
+  - BRONZE          : 126
+  - SILVER          : 220
+  - SILVER STAGING  : 75
+  - GOLD            : 59
+Sistemas origen               : 20
+
+== Tablas excluidas: verificadas a mano como inexistentes en Unity Catalog ==
+  gold_products.sportbook.segment_traders_hall
+    Comprobado en Unity Catalog (2026-11-11): ni la tabla destino ni su origen declarado existen. migration_26_segment_traders_hall.py (orquestador ONE-TIME) nunca se ha ejecutado.
+
+== Tablas del recorte SIN PRODUCTOR ni sistema origen ==
+   (las lee alguien pero ningun script ni workflow del arbol las escribe)
+  bronze_betslots_systems.betslots.param_locales
+  bronze_betslots_systems.betslots.param_maquinas
+  bronze_betslots_systems.betslots.param_tipos_contadores
+  enrch_products.corporate.dim_hall_ury
+  enrch_products.slots.dim_slot_machine_pan
+  enrch_products.slots.dim_slot_machine_siebel_arg
+  silver_dynamics.esp_cdr.account
+  silver_dynamics.esp_cdr.cdr_codigopostal
+  silver_dynamics.esp_cdr.cdr_comunidadautonoma
+  silver_dynamics.esp_cdr.cdr_direccion
+  silver_dynamics.esp_cdr.cdr_localidad
+  silver_dynamics.esp_cdr.cdr_provincia
+  silver_dynamics.esp_cdr.cdr_tipodelocal
+  silver_dynamics.esp_cdr.cdr_tipodevianame
+  silver_ibm.siccod.atbolsaanual
+  silver_ibm.siccod.athueco
+  silver_ibm.siccod.atinterlocutor
+  silver_ibm.siccod.atlocal
+  silver_ibm.siccod.atmaquina
+  silver_ibm.siccod.atmodelo
+  silver_ibm.siccod.atnegociacion
+  silver_ibm.siccod.atsociedad
+  silver_ibm.siccod.atzona
+  silver_ibm.siccod.gtajushue
+  silver_ibm.siccod.gtajusliq
+  silver_ibm.siccod.gtalquiler
+  silver_ibm.siccod.gtatriconcep
+  silver_ibm.siccod.gtcompomaq
+  silver_ibm.siccod.gtconceptos_neg
+  silver_ibm.siccod.gtinactivo
+  silver_ibm.siccod.gtinciderfal
+  silver_ibm.siccod.gtlocal_interloc
+  silver_ibm.siccod.gtlocal_vacaciones
+  silver_ibm.siccod.gtmotivodif
+  silver_ibm.siccod.gttconmaq
+  silver_ibm.siccod.gttconmod
+  silver_ibm.siccod.gtvalorhueneg
+  silver_ibm.siccod.gtvalorlocneg
+  silver_ibm.siccod.gtzona_local
+  silver_ibm.siccod.gtzona_nodo
+  silver_ibm.siccod.htcambugeloc
+  silver_ibm.siccod.htcambugemaq
+  silver_ibm.siccod.htcanje
+  silver_ibm.siccod.htcarga
+  silver_ibm.siccod.htcontador
+  silver_ibm.siccod.htestrucgestion
+  silver_ibm.siccod.htgastosvarnegeop
+  silver_ibm.siccod.hthuecoaut
+  silver_ibm.siccod.htliquidacion
+  silver_ibm.siccod.htorganigestion
+  silver_ibm.siccod.htrecaudacion
+  silver_ibm.siccod.htregimenmaq
+  silver_ibm.siccod.htruta
+  silver_ibm.siccod.htsitmaq
+  silver_ibm.siccod.htsitu_nego
+  silver_ibm.siccod.htsocimaq
+  silver_ibm.siccod.xtcentcoste
+  silver_ibm.siccod.xtcomponente
+  silver_ibm.siccod.xtcomunidad
+  silver_ibm.siccod.xtcositgeo
+  silver_ibm.siccod.xtcostadqmaq
+  silver_ibm.siccod.xtcostestmaq
+  silver_ibm.siccod.xtestadosmaq
+  silver_ibm.siccod.xtfabriprovee
+  silver_ibm.siccod.xtfuncion
+  silver_ibm.siccod.xtmotivo
+  silver_ibm.siccod.xtpoblacion
+  silver_ibm.siccod.xtprovincia
+  silver_ibm.siccod.xttipocompo
+  silver_ibm.siccod.xttipocontador
+  silver_ibm.siccod.xttipolocal
+  silver_ibm.siccod.xttipomaquina
+  silver_ibm.siccod.xtunigestion
+  silver_ibm.siccod.xtuniorganizacion
+  silver_pazbibdita.biitadwh.vlt
+  silver_pazbibdita.mds.awp_model
+  silver_siebel.psieaparg.sie_ods_hourly_adjustments_borrar
+  silver_siebel.psieaparg.sie_ods_hourly_stats_borrar
+  silver_staging.ibm.delegacion
+  silver_staging.ibm.local
+  silver_staging.ibm.local_siebel
+  silver_staging.ibm.param_segmentos_recaudacion
+  silver_staging.ibm.tipo_maquina_mapeo
+  silver_staging.siebel.sie_ods_hourly_adjustments
+  silver_staging.siebel.sie_ods_hourly_stats
+  silver_staging.staging.localinactividad
+
+== Tablas con productor pero SIN ORIGEN declarado ==
+   (el workflow las escribe pero ni el codigo ni el .yml dicen de donde leen;
+    tipicamente el notebook esta en un repositorio que no esta en el arbol)
+  bronze_bolt.slotsbi.fabricantes   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/bronze/product/fabricantes (notebook fuera del arbol)
+  bronze_bolt.slotsbi.indicescalculadosonlinehora   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/bronze/product/indicescalculadosonlinehora (notebook fuera del arbol)
+  bronze_bolt.slotsbi.salas   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/bronze/product/salas (notebook fuera del arbol)
+  bronze_bolt.slotsbi.tematicas   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/bronze/product/tematicas (notebook fuera del arbol)
+  bronze_wigos.wgdb_pan.accounts   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/bronze/product/wigos/account (notebook fuera del arbol)
+  bronze_wigos.wgdb_pan.play_sessions   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/bronze/product/wigos/play_sessions (notebook fuera del arbol)
+  bronze_wigos.wgdb_pan.terminals   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/bronze/product/wigos/terminals (notebook fuera del arbol)
+  gold_products.slots.dim_slot_machine_hist_pan   <- dbx_gold_products/files/pan/dim_slot_machine_pan.py
+  gold_products.slots.dim_slot_machine_pan   <- dbx_gold_products/files/pan/ddl/dim_slot_machine_pan_ddl.py | dbx_gold_products/files/pan/dim_slot_machine_pan.py
+  silver_bolt.slotsbi.fabricantes   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/silver/product/fabricantes (notebook fuera del arbol)
+  silver_bolt.slotsbi.indicescalculadosonlinehora   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/silver/product/indicescalculadosonlinehora (notebook fuera del arbol)
+  silver_bolt.slotsbi.salas   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/silver/product/salas (notebook fuera del arbol)
+  silver_bolt.slotsbi.tematicas   <- core.workflows/workflows/bolt/ury/wf_main_bolt_ury.yml -> ${var.notebook_base_bolt}/silver/product/tematicas (notebook fuera del arbol)
+  silver_staging.ibm.dim_delegacion_disuelta   <- dbx_staging_products/files/esp/dim_delegacion_disuelta.py
+  silver_wigos.wgdb_pan.accounts   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/silver/product/wigos/account (notebook fuera del arbol)
+  silver_wigos.wgdb_pan.play_sessions   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/silver/product/wigos/play_sessions (notebook fuera del arbol)
+  silver_wigos.wgdb_pan.terminals   <- core.workflows/workflows/wigos/pan/wf_main_wigos_pan.yml -> ${var.notebook_base_wigos}/silver/product/wigos/terminals (notebook fuera del arbol)
+
+== Notebooks referenciados por workflows que NO estan en el arbol ==
+  [core.rep_wigos] 6 notebooks
+      ${var.notebook_base_wigos}/bronze/product/wigos/account
+      ${var.notebook_base_wigos}/bronze/product/wigos/play_sessions
+      ${var.notebook_base_wigos}/bronze/product/wigos/terminals
+      ${var.notebook_base_wigos}/silver/product/wigos/account
+      ${var.notebook_base_wigos}/silver/product/wigos/play_sessions
+      ${var.notebook_base_wigos}/silver/product/wigos/terminals
+  [dbx_rep_bolt] 8 notebooks
+      ${var.notebook_base_bolt}/bronze/product/fabricantes
+      ${var.notebook_base_bolt}/bronze/product/indicescalculadosonlinehora
+      ${var.notebook_base_bolt}/bronze/product/salas
+      ${var.notebook_base_bolt}/bronze/product/tematicas
+      ${var.notebook_base_bolt}/silver/product/fabricantes
+      ${var.notebook_base_bolt}/silver/product/indicescalculadosonlinehora
+      ${var.notebook_base_bolt}/silver/product/salas
+      ${var.notebook_base_bolt}/silver/product/tematicas
+  [dbx_rep_ibm] 3 notebooks
+      ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+      ${var.notebook_base_ibm}/src/quality
+      ${var.notebook_base_ibm}/src/silver/etl_with_checkpoints
+  [dbx_rep_pazbibdita] 26 notebooks
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_location
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine_commercial_status
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine_physical_status
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_manager
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_model
+      ${var.notebook_base_pazbibdita}/silver/biitaawpdm/fact_awp_reading
+      ${var.notebook_base_pazbibdita}/silver/biitaawpselstg/active_location
+      ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/location
+      ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/machine
+      ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/machine_location
+      ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/model
+      ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/sismi_location
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/awp_reading
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/awp_reading_other_concessionaire
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/location
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/location_ranking
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/manager
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/model
+      ${var.notebook_base_pazbibdita}/silver/biitadwh/vlt_message
+      ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_game_system
+      ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_location
+      ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_manager
+      ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_vlt
+      ${var.notebook_base_pazbibdita}/silver/biitavltdm/fact_vlt_game_message
+      ${var.notebook_base_pazbibdita}/silver/mds/game_configuration
+  (+ 18 notebooks de repositorios no retail)
+
+== Tablas del recorte con catalogo fuera del modelo de 5 capas ==
+
+== Tablas en catalogo del modelo anterior (capa inferida) ==
+  enrch_codata.slots.dim_slot_machine   [GOLD]
+  enrch_products.corporate.dim_hall_ury   [GOLD]
+  enrch_products.slots.dim_slot_machine_arg   [GOLD]
+  enrch_products.slots.dim_slot_machine_pan   [GOLD]
+  enrch_products.slots.dim_slot_machine_siebel_arg   [GOLD]
+
+== Scripts RETAIL sin destino resuelto ==
+  core.rep_siebel_retail/files/bronze/product/siebel/siebel_bronze.py
+  core.rep_siebel_retail/files/silver/product/arg/load_bt_maquinas.py
+  core.rep_siebel_retail/files/silver/product/arg/load_bt_maquinas_hora.py
+  core.rep_siebel_retail/files/silver/product/siebel/siebel_silver.py
+  dbx_gold_client/files/pan/fact_weekly_status_pan_old.py
+  dbx_gold_products/files/arg/dim_machine_counter_arg.py
+  dbx_gold_products/files/ita/ddl/ddl_ita.py
+  dbx_gold_products/files/ury/ddl/ddl_ury.py
+  dbx_gold_products/files/ury/dim_bank_hall_ury.py
+  dbx_gold_products/files/ury/dim_slot_machine_ownership_ury.py
+  dbx_gold_products/files/ury/dim_slot_machine_siebel_ury.py
+  dbx_gold_products/files/ury/fact_slot_session_ury.py
+  dbx_rep_betslots_systems/files/utils/Funciones_comunes.py
+  dbx_rep_betslots_systems/files/utils/Historico.py
+  dbx_rep_betslots_systems/files/utils/config/environment_config.py
+  dbx_rep_betslots_systems/files/utils/transformations/delta_utils.py
+  dbx_rep_betslots_systems/files/utils/transformations/silver_utils.py
+  dbx_staging_products/files/arg/adjust_bt_maquinas_counters_arg.py
+  dbx_staging_products/files/arg/adjust_bt_maquinas_hora_counters_arg.py
+  dbx_staging_products/files/arg/calculate_adjustments_fct_ods_hora.py
+  dbx_staging_products/files/arg/sie_ods_hourly_adjustments_arg.py
+  dbx_staging_products/files/arg/sie_ods_hourly_stats.py
+  dbx_staging_products/files/ita/dim_machine_counter_ita.py
+  dbx_staging_products/files/ita/dim_slot_machine_ita.py
+  dbx_staging_products/files/ita/local_delegation_category_ita.py
+  dbx_staging_products/files/ita/slot_agreement_ita.py
+  dbx_staging_products/files/ury/dim_slot_machine_siebel_ury.py
+  dbx_staging_products/files/ury/dim_slot_machine_ury.py
+  dbx_staging_products/files/ury/fact_slot_session_ury.py
+
+== Scripts no retail sin destino resuelto: 106 ==
+
+== Incidencias por fichero (repositorios retail primero) ==
+  core.rep_siebel_retail/files/bronze/bronze_generic_etl.py: tabla tecnica ignorada (log/auditoria/control): bronze_siebel.psieaparg.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): bronze_siebel.psieaphru.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): bronze_siebel.psieappan.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): bronze_siebel.psieapuru.cx_asset_audit
+  core.rep_siebel_retail/files/bronze/product/siebel/siebel_bronze.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: PAIS ; widget sin valor en ningun workflow: REPROCESS_CONDITION ; widget sin valor en ningun workflow: TABLE_NAME ; widget sin valor en ningun workflow: WRITE_MODE ; widget sin valor en ningun workflow: job_id ; widget sin valor en ningun workflow: job_run_id ; widget sin valor en ningun workflow: task_run_id
+  core.rep_siebel_retail/files/silver/product/arg/load_bt_maquinas.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  core.rep_siebel_retail/files/silver/product/arg/load_bt_maquinas_hora.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  core.rep_siebel_retail/files/silver/product/siebel/siebel_silver.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: PAIS ; widget sin valor en ningun workflow: REPROCESS_CONDITION ; widget sin valor en ningun workflow: TABLE_NAME ; widget sin valor en ningun workflow: WRITE_MODE ; widget sin valor en ningun workflow: job_id ; widget sin valor en ningun workflow: job_run_id ; widget sin valor en ningun workflow: task_run_id
+  core.rep_siebel_retail/files/silver/silver_generic_etl.py: tabla tecnica ignorada (log/auditoria/control): silver_siebel.psieaparg.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): silver_siebel.psieaphru.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): silver_siebel.psieappan.cx_asset_audit ; tabla tecnica ignorada (log/auditoria/control): silver_siebel.psieapuru.cx_asset_audit
+  dbx_gold_client/files/pan/fact_weekly_status_pan_old.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_gold_products/files/arg/Borrar_machine_counters_arg.py: widget sin valor en ningun workflow: FechaFin ; widget sin valor en ningun workflow: FechaInicio
+  dbx_gold_products/files/arg/dim_machine_counter_arg.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_gold_products/files/arg/machine_counters_arg.py: widget sin valor en ningun workflow: FechaFin ; widget sin valor en ningun workflow: FechaInicio
+  dbx_gold_products/files/esp/fact_collection_esp.py: widget sin valor en ningun workflow: FECHA_FIN ; widget sin valor en ningun workflow: FECHA_INICIO
+  dbx_gold_products/files/esp/fact_session_esp.py: widget sin valor en ningun workflow: FECHA_FIN ; widget sin valor en ningun workflow: FECHA_INICIO ; widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_gold_products/files/ita/ddl/ddl_ita.py: SIN DESTINO resuelto
+  dbx_gold_products/files/pan/dim_slot_machine.py: widget sin valor en ningun workflow: PAIS ; widget sin valor en ningun workflow: WRITE_MODE
+  dbx_gold_products/files/ury/ddl/ddl_ury.py: SIN DESTINO resuelto
+  dbx_gold_products/files/ury/dim_bank_hall_ury.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_gold_products/files/ury/dim_slot_machine_ownership_ury.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_gold_products/files/ury/dim_slot_machine_siebel_ury.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury
+  dbx_gold_products/files/ury/fact_slot_session_ury.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_rep_betslots_systems/files/bronze/esp/crespo/recaudaciones.py: widget sin valor en ningun workflow: WRITE_MODE
+  dbx_rep_betslots_systems/files/bronze/esp/icx_system/contadores_betslots_bronze.py: widget sin valor en ningun workflow: FORCE_FULL_LOAD ; widget sin valor en ningun workflow: SPECIFIC_FILE
+  dbx_rep_betslots_systems/files/bronze/esp/icx_system/contadores_betslots_bronze_OLD.py: widget sin valor en ningun workflow: WRITE_MODE
+  dbx_rep_betslots_systems/files/silver/esp/crespo/recaudaciones.py: SOURCE_SCHEMA resuelto por el diccionario de una sola entrada PAIS_CONFIG ; widget sin valor en ningun workflow: PAIS ; widget sin valor en ningun workflow: WRITE_MODE
+  dbx_rep_betslots_systems/files/silver/esp/icx_system/contadores_betslots_silver.py: widget sin valor en ningun workflow: WRITE_MODE
+  dbx_rep_betslots_systems/files/utils/Funciones_comunes.py: SIN DESTINO resuelto
+  dbx_rep_betslots_systems/files/utils/Historico.py: SIN DESTINO resuelto ; tabla tecnica ignorada (log/auditoria/control): raw_siebel.config.load_checkpoint
+  dbx_rep_betslots_systems/files/utils/config/environment_config.py: SIN DESTINO resuelto
+  dbx_rep_betslots_systems/files/utils/transformations/delta_utils.py: SIN DESTINO resuelto
+  dbx_rep_betslots_systems/files/utils/transformations/silver_utils.py: SIN DESTINO resuelto
+  dbx_staging_products/files/arg/adjust_bt_maquinas_counters_arg.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/arg/adjust_bt_maquinas_hora_counters_arg.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/arg/calculate_adjustments_fct_ods_hora.py: SIN DESTINO resuelto ; destino sin cerrar en upsert_to_table: silver_siebel.?.sie_ods_hourly_adjustments ; widget sin valor en ningun workflow: PAIS ; widget sin valor en ningun workflow: fec_fin ; widget sin valor en ningun workflow: fec_inicio
+  dbx_staging_products/files/arg/sie_ods_hourly_adjustments_arg.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/arg/sie_ods_hourly_stats.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}._overflow_sie_ods_hourly_stats ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/esp/fct_contadores.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_contadores_incremental.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/01_sesion_contadores.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/02_sesion_contadores_aux.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/03_sesion_contadores_2.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/04_fct_sesiones_contadores.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/05_fct_sesion_media.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/esp/fct_sesion/06_fct_sesion.py: widget sin valor en ningun workflow: RECREATE_TABLE
+  dbx_staging_products/files/ita/dim_machine_counter_ita.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/ita/dim_slot_machine_ita.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/ita/local_delegation_category_ita.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/ita/slot_agreement_ita.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  dbx_staging_products/files/ury/dim_slot_machine_siebel_ury.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.dim_slot_machine_hist_ury
+  dbx_staging_products/files/ury/dim_slot_machine_ury.py: SIN DESTINO resuelto ; destino sin cerrar en overwrite_table: {base_catalog}.?.? ; destino sin cerrar en upsert_to_table: {base_catalog}.?.?
+  dbx_staging_products/files/ury/fact_slot_session_ury.py: SIN DESTINO resuelto ; destino sin cerrar en overwrite_table: {base_catalog}.?.? ; destino sin cerrar en upsert_to_table: {base_catalog}.?.? ; widget sin valor en ningun workflow: fecha_fin ; widget sin valor en ningun workflow: fecha_inicio ; widget sin valor en ningun workflow: fecha_produccion_inicio
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/enviroments/prd/clusters.yml: yaml ilegible (while scanning for the next token
+found character '\t' that cannot start any token
+  in "/mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/enviroments/prd/clusters.yml", line 77, column 24)
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/enviroments/prd/databricks.yml: yaml ilegible (while scanning for the next token
+found character '\t' that cannot start any token
+  in "/mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/enviroments/prd/databricks.yml", line 193, column 24)
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bets.yml: yaml ilegible (while scanning for the next token
+found character '\t' that cannot start any token
+  in "/mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bets.yml", line 88, column 50)
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/paymentservice/wf_bronze_bgt_madrid_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/paymentservice/wf_bronze_bgt_madrid_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/paymentservice/wf_silver_bgt_madrid_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/paymentservice/wf_silver_bgt_madrid_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/userservice/wf_bronze_bgt_madrid_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/userservice/wf_bronze_bgt_madrid_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/userservice/wf_silver_bgt_madrid_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/madrid/userservice/wf_silver_bgt_madrid_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bets.yml: yaml ilegible (while scanning for the next token
+found character '\t' that cannot start any token
+  in "/mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bets.yml", line 88, column 50)
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/paymentservice/wf_bronze_bgt_valencia_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/paymentservice/wf_bronze_bgt_valencia_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/paymentservice/wf_silver_bgt_valencia_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/paymentservice/wf_silver_bgt_valencia_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/userservice/wf_bronze_bgt_valencia_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/userservice/wf_bronze_bgt_valencia_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/userservice/wf_silver_bgt_valencia_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/valencia/userservice/wf_silver_bgt_valencia_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bets.yml: yaml ilegible (while scanning for the next token
+found character '\t' that cannot start any token
+  in "/mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bets.yml", line 88, column 50)
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betlegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betresultproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betresults.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketadditionalinfos.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketbonusofferinformations.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketproperties.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettickets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettickettransactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettypelegs.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/paymentservice/wf_bronze_bgt_victoria_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/paymentservice/wf_bronze_bgt_victoria_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/paymentservice/wf_silver_bgt_victoria_paymentservice_journalentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/paymentservice/wf_silver_bgt_victoria_paymentservice_transactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/userservice/wf_bronze_bgt_victoria_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/userservice/wf_bronze_bgt_victoria_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/userservice/wf_silver_bgt_victoria_userservice_dictionaryentries.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/bgt/victoria/userservice/wf_silver_bgt_victoria_userservice_umparametervalues.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/casino/cdr_gameTransactions/wf_silver_casino_cdr_gametransactionbaseco.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/casino/cdr_gameTransactions/wf_silver_casino_cdr_gametransactionbasees.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/casino/cdr_gameTransactions/wf_silver_cdrsbg_promoscdr_dbo_casinoreportbalancesv2.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_auditbase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_bettingactivityBase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gamesessionBase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction3base.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_logintracebase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_transactionbase.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_col.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_esp.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_mex.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_pan.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_esp.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_mex.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_pan.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_bonushourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_games.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_basebfhourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_bonusactions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_bonushourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_games.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_ledgerentriesfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playeraccounts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playerchanges.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playerloginsessions.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playerloginsessions_extrainfo.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playerstc.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_playertags.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_walletactionfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_walletgameactionfacts.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_der_wallethourlystats.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_genbet_placed_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_genbet_placed_bets_feed.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/playtech/wf_silver_playtech_genbet_settled_bets.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_madrid.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_valencia.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_victoria.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_madrid.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_valencia.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_victoria.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_madrid.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_valencia.yml: for_each con inputs no literales
+  /mnt/c/Users/jpilartes/Documents/WORK/codere_draft_discovery/Projects/qa/Projects/Projects/core.workflows/workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_victoria.yml: for_each con inputs no literales
+  core.library/install_lib.py: SIN DESTINO resuelto
+  core.library/setup.py: SIN DESTINO resuelto
+  core.library/src/test.py: SIN DESTINO resuelto
+  core.library/src/test_table_name_hijo.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: log_file ; widget sin valor en ningun workflow: log_path
+  core.library/src/utils/__init__.py: SIN DESTINO resuelto
+  core.library/src/utils/constants.py: SIN DESTINO resuelto
+  core.library/src/utils/functions_api.py: SIN DESTINO resuelto
+  core.library/src/utils/functions_delta.py: SIN DESTINO resuelto
+  core.library/src/utils/functions_sql.py: SIN DESTINO resuelto
+  core.library/src/utils/functions_util.py: SIN DESTINO resuelto
+  core.library/src/utils/logs.py: SIN DESTINO resuelto
+  core.master_data/dim_migration/orchestrator_migrations.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: RUN_ONLY ; widget sin valor en ningun workflow: SKIP_NOTEBOOKS
+  core.master_data/dim_migration/validation_migration.py: SIN DESTINO resuelto
+  core.master_data/src/python/constants.py: SIN DESTINO resuelto
+  core.master_data/src/python/enrch/dim/online/dim_customer_mexos.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/fact_sports_bet_tickets.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.{schema}.fact_sports_bet_tickets_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/enrch/fact/fact_sports_bet_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.{schema}.fact_sports_bet_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/enrch/fact/online/fact_casino_bonus_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.online.fact_casino_bonus_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_sessions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.{schema}.casino_game_sessions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/0_1_cache_gestor_transaccion.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/0_2_cache_dispositivo_transaccion.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_1_fact_online_casino_game_transaction_caba.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_2_fact_online_casino_game_transaction_codere_id.py: SIN DESTINO resuelto ; destino sin cerrar: pre_enrch_codata.stg.temp_fact_online_casino_game_transaction_codere_id_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_3_fact_online_casino_game_transaction_playtech.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_4_fact_online_casino_game_transaction_panama.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_5_fact_online_casino_game_transaction_colombia.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/1_6_fact_online_casino_game_transaction_espana.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_casino_game_transactions/2_fact_online_casino_game_transaction_union.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.online.fact_online_casino_game_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_customer_balances_online/1_fact_customer_balances_online_wallet_cdrid_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.online.customer_balances_online_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_customer_balances_online/2_fact_customer_balance_online.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/enrch/fact/online/fact_customer_balances_online/fact_customer_balance_online_playtech.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_codata.online.fact_customer_balance_online_playtech_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_customer_balances_online_bgt/fact_customer_balances_online_bgt.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.online.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/enrch/fact/online/fact_customer_balances_online_bgt/fact_customer_balances_online_bgt_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.online.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_deposits_transactions/fact_deposits_transactions_1_siebel.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_1_caba.py: widget sin valor en ningun workflow: ACTION_CODE ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_2_codere_id.py: widget sin valor en ningun workflow: ACTION_CODE ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_3_playtech.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_deposits_transactions/fact_deposits_transactions_3_union.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_login_activity.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.{schema}.fact_login_activity_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/enrch/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_1_caba.py: widget sin valor en ningun workflow: ACTION_CODE ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_2_codere_id.py: widget sin valor en ningun workflow: ACTION_CODE ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_3_playtech_mx.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_3_union.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_4_postprocess_campos_calculados.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PROCESS_NULL_ONLY
+  core.master_data/src/python/enrch/fact/sportbook/fact_balances/fact_customercard_balances.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/enrch/fact/sportbook/fact_balances/fact_customercard_balances_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_balances/fact_terminal_balances.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_terminal_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/enrch/fact/sportbook/fact_balances/fact_terminal_balances_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_terminal_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_balances/register_checkpoint.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.{dst_table_name}{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DST_TABLE_NAME ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_deposit_draws.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_deposit_draws_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DAYS_BACK ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_sports_bet_unit_activity.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.{schema}.fact_sports_bet_unit_activity_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/enrch/fact/sportbook/fact_sports_shop_hall_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_sports_shop_hall_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_sports_shop_ticket_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_sports_shop_ticket_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_sports_shop_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_sports_shop_transactions_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/fact/sportbook/fact_withdraw_taxs.py: SIN DESTINO resuelto ; destino sin cerrar: enrch_products.sportbook.fact_withdraw_taxs_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DAYS_BACK ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/enrch/views/create_ticket_summary_view.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/gold_products/dim/dim_country.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_events.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_events_results.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_games.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_league.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_results.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/dim/dim_sports_event.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/fact/online/fact_customer_balances_online/1_fact_customer_balances_online_wallet_cdrid_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.online.customer_balances_online_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/fact/online/fact_customer_balances_online/2_fact_customer_balance_online.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/gold_products/fact/online/fact_customer_balances_online/fact_customer_balance_online_playtech.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.online.fact_customer_balance_online_playtech_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/fact/online/fact_customer_balances_online_bgt/fact_customer_balances_online_bgt.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.online.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: transaction_date_hour
+  core.master_data/src/python/gold_products/fact/online/fact_customer_balances_online_bgt/fact_customer_balances_online_bgt_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.online.fact_customercard_balances_{country} ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_3_union.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/gold_products/fact/sportbook/fact_balances/fact_customercard_balances.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_customercard_balances_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_balances/fact_customercard_balances_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_customercard_balances_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_balances/fact_terminal_balances.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_terminal_balances_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_balances/fact_terminal_balances_ranges.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_terminal_balances_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_balances/register_checkpoint.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_customercard_balances_{country} ; destino sin cerrar: gold_products.sportbook.fact_terminal_balances_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_deposit_draws.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_deposit_draws_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_sports_shop_hall_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_sports_shop_hall_transactions_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_sports_shop_ticket_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_sports_shop_ticket_transactions_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_sports_shop_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_sports_shop_transactions_{country}
+  core.master_data/src/python/gold_products/fact/sportbook/fact_withdraw_taxs.py: SIN DESTINO resuelto ; destino sin cerrar: gold_products.sportbook.fact_withdraw_taxs_{country}
+  core.master_data/src/python/gold_products/views/create_ticket_summary_view.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: COUNTRY ; widget sin valor en ningun workflow: SCHEMA
+  core.master_data/src/python/silver_staging/aadd/codere_id_promotions.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/aadd/customer_historical_halls.py: widget sin valor en ningun workflow: BASE_DATE ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: TIMEZONE
+  core.master_data/src/python/silver_staging/bgt/bgt_sport_bet_tickets_expired.py: SIN DESTINO resuelto ; destino sin cerrar: silver_staging.bgt.bgt_sport_bet_tickets_expired_{license} ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: LICENSE ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/generate_id_ranges.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/register_checkpoint.py: widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_bet_leg_transactions.py: tabla tecnica ignorada (log/auditoria/control): silver_staging.etl.aux_bgt_sports_bet_leg_transactions_madrid_metricas_control ; tabla tecnica ignorada (log/auditoria/control): silver_staging.etl.aux_bgt_sports_bet_leg_transactions_valencia_metricas_control ; tabla tecnica ignorada (log/auditoria/control): silver_staging.etl.aux_bgt_sports_bet_leg_transactions_victoria_metricas_control
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_bet_transactions.py: SIN DESTINO resuelto ; destino sin cerrar: silver_staging.bgt.bgt_sports_bet_transactions_{license} ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: LICENSE ; widget sin valor en ningun workflow: MODE
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_shop/calculate_range.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_shop/generate_id_ranges.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/bgt/bgt_sports_shop/register_checkpoint.py: widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.master_data/src/python/silver_staging/bgt/populate_checkpoints_bgt.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/online/customer_historical_halls.py: widget sin valor en ningun workflow: BASE_DATE ; widget sin valor en ningun workflow: TIMEZONE
+  core.master_data/src/python/silver_staging/playtech/playtech_sport_bet_leg_transactions_mx.py: tabla tecnica ignorada (log/auditoria/control): silver_staging.etl.aux_playtech_sport_bet_leg_transactions_mx_metricas_control
+  core.master_data/src/python/silver_staging/static/common_bgt_functions.py: SIN DESTINO resuelto
+  core.master_data/src/python/silver_staging/static/system_root.py: SIN DESTINO resuelto ; tabla tecnica ignorada (log/auditoria/control): silver_staging.config.system_root
+  core.master_data/src/python/sql_queries.sql: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/SQL_CONNECTIONS.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/bronze/bgt/check_record_checkpoint.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/bronze/bgt/generate_id_ranges.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betlegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betresults.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/bets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/bettickets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_paymentservice/journalentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_paymentservice/transactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_userservice/dictionaryentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/madrid/madrid_userservice/umparametervalues.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/main_by_block_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: CONNECTION_STRING ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: ID_FIN ; widget sin valor en ningun workflow: ID_INI ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_bgt/src/python/aadd/bronze/bgt/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: CONNECTION_STRING ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PREPARE_QUERY_BY_DATE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: QUERY_BY_DATE ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_bgt/src/python/aadd/bronze/bgt/register_checkpoint_update_log.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_bgt/src/python/aadd/bronze/bgt/truncate_tables.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betlegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betresults.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/bets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/bettickets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_paymentservice/journalentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_paymentservice/transactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_userservice/dictionaryentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umparametervalues.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betlegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betresults.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/bets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/bettickets.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_paymentservice/journalentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_paymentservice/transactions.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_userservice/dictionaryentries.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/bgt/victoria/victoria_userservice/umparametervalues.py: widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/bronze/etl_with_checkpoints.py: SIN DESTINO resuelto ; destino sin cerrar en ensure_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en overwrite_where_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name} ; destino sin cerrar en upsert_to_table: {base_target_catalog_name}.{target_schema_name}.{target_table_name}
+  core.rep_bgt/src/python/aadd/constants.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/silver/bgt/check_last_execution_mode.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_bgt/src/python/aadd/silver/bgt/generate_id_ranges.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betlegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betresults.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/bets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/bettickets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_paymentservice/journalentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_paymentservice/transactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_userservice/dictionaryentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/madrid/madrid_userservice/umparametervalues.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/main_by_block_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: ID_FIN ; widget sin valor en ningun workflow: ID_INI ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_bgt/src/python/aadd/silver/bgt/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_bgt/src/python/aadd/silver/bgt/register_checkpoint.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_bgt/src/python/aadd/silver/bgt/truncate_tables.py: SIN DESTINO resuelto
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betlegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betresults.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/bets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/bettickets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_paymentservice/journalentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_paymentservice/transactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_userservice/dictionaryentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/valencia/valencia_userservice/umparametervalues.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betlegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betresultproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betresults.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/bets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betticketadditionalinfos.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betticketbonusofferinformations.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/betticketproperties.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/bettickets.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/bettickettransactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_bettingservice/bettypelegs.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_paymentservice/journalentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_paymentservice/transactions.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_userservice/dictionaryentries.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/python/aadd/silver/bgt/victoria/victoria_userservice/umparametervalues.py: widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: id_fin ; widget sin valor en ningun workflow: id_ini
+  core.rep_bgt/src/sql/create_dim_calendar.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/constants.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/caba/monitoring/Check_Health_Database.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/casino/gametransactions/cdr_gametransactionbaseco.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/casino/gametransactions/cdr_gametransactionbasees.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/cdrsbg_promoscdr/dbo/casinoreportbalancesv2.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/check_record_checkpoint.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/auditbase.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_bettingactivitybase.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gamesessionbase.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gametransaction1base.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gametransaction2base.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gametransaction3base.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gametransactionbase.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_logintracebase.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_transactionbase.py: widget sin valor en ningun workflow: date_fin ; widget sin valor en ningun workflow: date_ini
+  core.rep_dyn_online/src/python/aadd/silver/codereid/monitoring/Check_Health_Database.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/jdbc_config.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: CUTTIME ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: LST_KEY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: REGION ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_FUNCTION ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/wallet/balances_by_region_arme.py: widget sin valor en ningun workflow: CUTTIME
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/wallet/balances_by_region_caba.py: widget sin valor en ningun workflow: CUTTIME
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/wallet/balances_by_region_colombia.py: widget sin valor en ningun workflow: CUTTIME
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/wallet/balances_by_region_nacional.py: widget sin valor en ningun workflow: CUTTIME
+  core.rep_dyn_online/src/python/aadd/silver/cosmos/wallet/balances_by_region_panama.py: widget sin valor en ningun workflow: CUTTIME
+  core.rep_dyn_online/src/python/aadd/silver/delete_check_dynamics.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/generate_date_ranges.py: SIN DESTINO resuelto
+  core.rep_dyn_online/src/python/aadd/silver/main_by_block_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_dyn_online/src/python/aadd/silver/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_dyn_online/src/python/aadd/silver/register_checkpoint.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_dyn_online/src/python/aadd/silver/traders/files_traders.py: destino resuelto por el diccionario de nombres: annotations_genbet, group_league, group_market, profile_current_card, profile_current_online
+  core.rep_dyn_online/src/sql/create_dim_calendar.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/bronze/coderemex/games.py: widget sin valor en ningun workflow: END_VALUE ; widget sin valor en ningun workflow: FETCH_SIZE ; widget sin valor en ningun workflow: NUM_PARTITIONS ; widget sin valor en ningun workflow: SAFETY_LAG_MINUTES ; widget sin valor en ningun workflow: START_VALUE ; widget sin valor en ningun workflow: WINDOW_MINUTES
+  core.rep_playtech_online/src/python/aadd/bronze/coderemex/ledgerentriesfacts.py: widget sin valor en ningun workflow: END_VALUE ; widget sin valor en ningun workflow: FETCH_SIZE ; widget sin valor en ningun workflow: NUM_PARTITIONS ; widget sin valor en ningun workflow: SAFETY_LAG_MINUTES ; widget sin valor en ningun workflow: START_VALUE ; widget sin valor en ningun workflow: WINDOW_MINUTES
+  core.rep_playtech_online/src/python/aadd/bronze/coderemex/walletgameactionfacts.py: widget sin valor en ningun workflow: END_VALUE ; widget sin valor en ningun workflow: FETCH_SIZE ; widget sin valor en ningun workflow: NUM_PARTITIONS ; widget sin valor en ningun workflow: SAFETY_LAG_MINUTES ; widget sin valor en ningun workflow: START_VALUE ; widget sin valor en ningun workflow: WINDOW_MINUTES
+  core.rep_playtech_online/src/python/aadd/bronze/der/bonushourlystats.py: widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bet_placed_feed.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bet_placed_summary.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bonus_awarded.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bonus_completed.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bonus_expiry.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bonus_optin.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/bonus_started.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/campaigns.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/cust_rate_change.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/customer.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/event_settled.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/genbet_api/resettled_bets.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/generate_date_ranges.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/bronze/main_api_ingestion.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: API_ENDPOINT ; widget sin valor en ningun workflow: API_PARAMS_JSON ; widget sin valor en ningun workflow: API_PASSWORD ; widget sin valor en ningun workflow: API_URL ; widget sin valor en ningun workflow: API_USERNAME ; widget sin valor en ningun workflow: APPLY_SCHEMA ; widget sin valor en ningun workflow: BRONZE_SCHEMA_JSON ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: LST_KEY ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PARAM_NAME_DATE_END ; widget sin valor en ningun workflow: PARAM_NAME_DATE_START ; widget sin valor en ningun workflow: PARAM_NAME_TIME_END ; widget sin valor en ningun workflow: PARAM_NAME_TIME_START ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT
+  core.rep_playtech_online/src/python/aadd/bronze/main_by_block_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: BLOCK_FIELD ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOAD_PROFILE ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_playtech_online/src/python/aadd/bronze/main_special_tables.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: END_VALUE ; widget sin valor en ningun workflow: FETCH_SIZE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: NUM_PARTITIONS ; widget sin valor en ningun workflow: PAGINATION_FIELD ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SAFETY_LAG_MINUTES ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: START_VALUE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT ; widget sin valor en ningun workflow: WINDOW_MINUTES
+  core.rep_playtech_online/src/python/aadd/bronze/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOAD_PROFILE ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT ; widget sin valor en ningun workflow: TIME_WINDOW_HOURS
+  core.rep_playtech_online/src/python/aadd/bronze/register_checkpoint_table.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_playtech_online/src/python/aadd/bronze/statics/action_codes.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/bet_status_code.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/bet_type_codes.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/betslip_status_codes.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/cancel_reasons.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/leg_sort.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/price_types.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/bronze/statics/race_types.py: widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/constants.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/constants_mapping_genbet.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/silver/der/bonushourlystats.py: widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/accounttypes.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/basebfhourlystats.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/billingsettings.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/bin2bank.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/bonusactions.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/bonushourlystats.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/businesscontexts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/casinoclientskins.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/casinos.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/clientchannels.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/clientparameters.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/context.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/countries.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/currencies.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/currencyrates.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/depositgroups.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/devicecontexts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/devices.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/faileddepositattempts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/failedloginattempts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/forgottenplayers.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/gamelist.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/games.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/gamingvenues.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/languages.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/ledgerentitiesfacts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/ledgerentrytypes.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/merchants.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/networks.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/paymentmethods.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/paymentrequests.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_account.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_custom.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_decrypted.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_network.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_personal.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_signup.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_tracking.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/player_verification.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playeraccounts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerchanges.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playercommunicationoptouts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playercommunicationprefs.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerloginsessions.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerloginsessions_extrainfo.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerpaymentadjustments.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerpayments.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerpmaccounts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerregulationstatuses.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerresponsiblegaminglimits.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerriskprofiles.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerselfexclusions.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playerstc.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/playertags.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/provinces.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/regions.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/sites.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/walletactionfacts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/walletactiontypes.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/walletgameactionfacts.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/walletgameactiontypes.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: MODE
+  core.rep_playtech_online/src/python/aadd/silver/der_migration/wallethourlystats.py: widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_FIN_BLOCK ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DATE_INI_BLOCK
+  core.rep_playtech_online/src/python/aadd/silver/genbet/genbet_tables_blocks_load.py: SIN DESTINO resuelto ; destino sin cerrar: bronze_playtech.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: BLOCK_FIELD ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_playtech_online/src/python/aadd/silver/genbet_api/constants_mapping_genbet.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/silver/genbet_api/cust_rate_change_segmentos.py: widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_playtech_online/src/python/aadd/silver/genbet_api/split_resettled_bets.py: widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.rep_playtech_online/src/python/aadd/silver/generate_date_ranges.py: SIN DESTINO resuelto
+  core.rep_playtech_online/src/python/aadd/silver/main_by_block_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: BLOCK_FIELD ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOAD_PROFILE ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_playtech_online/src/python/aadd/silver/main_standard_process.py: SIN DESTINO resuelto ; destino sin cerrar: {dst_catalog}.{dst_schema}.{dst_table} ; widget sin valor en ningun workflow: APPLY_MAPPING ; widget sin valor en ningun workflow: DATE_FIN ; widget sin valor en ningun workflow: DATE_INI ; widget sin valor en ningun workflow: DST_CATALOG ; widget sin valor en ningun workflow: DST_FULL_TABLE_NAME ; widget sin valor en ningun workflow: DST_SCHEMA ; widget sin valor en ningun workflow: DST_TABLE ; widget sin valor en ningun workflow: INCREMENTAL_FIELD ; widget sin valor en ningun workflow: LOAD_PROFILE ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH ; widget sin valor en ningun workflow: MODE ; widget sin valor en ningun workflow: PRIMARY_KEY ; widget sin valor en ningun workflow: SCHEMA_CHECKPOINT ; widget sin valor en ningun workflow: SRC_CATALOG ; widget sin valor en ningun workflow: SRC_FULL_TABLE_NAME ; widget sin valor en ningun workflow: SRC_SCHEMA ; widget sin valor en ningun workflow: SRC_TABLE ; widget sin valor en ningun workflow: TABLE_NAME_CHECKPOINT
+  core.rep_playtech_online/src/python/aadd/silver/register_checkpoint_table.py: SIN DESTINO resuelto ; widget sin valor en ningun workflow: LOG_FILENAME ; widget sin valor en ningun workflow: LOG_PATH
+  core.workflows/workflows/gold_products/dim/wf_gold_pan_dim_slot_machine.yml: origen de catalogo no valido: silver_siebel.psieappan. para gold_products.slots.dim_slot_machine_pan

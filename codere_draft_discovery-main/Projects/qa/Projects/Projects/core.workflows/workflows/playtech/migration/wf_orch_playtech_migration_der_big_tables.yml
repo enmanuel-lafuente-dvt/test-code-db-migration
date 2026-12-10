@@ -1,0 +1,150 @@
+resources:
+  jobs:
+    wf_orch_playtech_migration_der_big_tables:
+      name: wf_orch_playtech_migration_der_big_tables
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions.id}
+        - task_key: wf_silver_playtech_der_bonusactions
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_bonusactions.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts
+          depends_on:
+            - task_key: wf_silver_playtech_der_bonusactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts.id}
+        - task_key: wf_silver_playtech_der_playeraccounts
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playeraccounts.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc
+          depends_on:
+            - task_key: wf_silver_playtech_der_playeraccounts
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc.id}
+        - task_key: wf_silver_playtech_der_playerstc
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playerstc.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions
+          depends_on:
+            - task_key: wf_silver_playtech_der_playerstc
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions.id}
+        - task_key: wf_silver_playtech_der_playerloginsessions
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playerloginsessions.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges
+          depends_on:
+            - task_key: wf_silver_playtech_der_playerloginsessions
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges.id}
+        - task_key: wf_silver_playtech_der_playerchanges
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playerchanges.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts
+          depends_on:
+            - task_key: wf_silver_playtech_der_playerchanges
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts.id}
+        - task_key: wf_silver_playtech_der_walletactionfacts
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_walletactionfacts.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats
+          depends_on:
+            - task_key: wf_silver_playtech_der_walletactionfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats.id}
+        - task_key: wf_silver_playtech_der_wallethourlystats
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_wallethourlystats.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats
+          depends_on:
+            - task_key: wf_silver_playtech_der_wallethourlystats
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats.id}
+        - task_key: wf_silver_playtech_der_basebfhourlystats
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_basebfhourlystats.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo
+          depends_on:
+            - task_key: wf_silver_playtech_der_basebfhourlystats
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo.id}
+        - task_key: wf_silver_playtech_der_playerloginsessions_extrainfo
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playerloginsessions_extrainfo.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts
+          depends_on:
+            - task_key: wf_silver_playtech_der_playerloginsessions_extrainfo
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts.id}
+        - task_key: wf_silver_playtech_der_walletgameactionfacts
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_walletgameactionfacts.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts
+          depends_on:
+            - task_key: wf_silver_playtech_der_walletgameactionfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts.id}
+        - task_key: wf_silver_playtech_der_ledgerentriesfacts
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_ledgerentriesfacts.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_games
+          depends_on:
+            - task_key: wf_silver_playtech_der_ledgerentriesfacts
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_games.id}
+        - task_key: wf_silver_playtech_der_games
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_games
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_games.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags
+          depends_on:
+            - task_key: wf_silver_playtech_der_games
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags.id}
+        - task_key: wf_silver_playtech_der_playertags
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_der_playertags.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Migration: ''
+        Origen: DER
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental

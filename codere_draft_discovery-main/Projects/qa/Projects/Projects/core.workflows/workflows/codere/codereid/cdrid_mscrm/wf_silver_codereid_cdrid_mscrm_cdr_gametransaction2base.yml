@@ -1,0 +1,85 @@
+resources:
+  jobs:
+    wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base:
+      name: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_cdr_gametransaction2base
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: generate_ranges_dates
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/generate_date_ranges
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_cdr_gametransaction2base
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_ranges_dates
+          for_each_task:
+            inputs: "{{tasks.generate_ranges_dates.values.range_dates}}"
+            concurrency: 8
+            task:
+              task_key: by_blocks_raw_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_gametransaction2base
+                base_parameters:
+                  DATE_FIN_BLOCK: "{{input.date_fin}}"
+                  DATE_INI_BLOCK: "{{input.date_ini}}"
+                source: WORKSPACE
+              job_cluster_key: large_codereid_cdrid_mscrm_cdr_gametransaction2base
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: update_checkpoint_table
+          depends_on:
+            - task_key: by_blocks
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/register_checkpoint
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_cdr_gametransaction2base
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_codereid_cdrid_mscrm_cdr_gametransaction2base
+          new_cluster: "${var.small_cluster_job}"
+        - job_cluster_key: large_codereid_cdrid_mscrm_cdr_gametransaction2base
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: CDRID_MSCRM
+        Historico: ""
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: BLOCK_FIELD
+          default: CreatedOn
+        - name: DST_CATALOG
+          default: silver_dynamics
+        - name: DST_SCHEMA
+          default: codereid_cdrid_mscrm
+        - name: DST_TABLE
+          default: cdr_gametransactionbase
+        - name: INCREMENTAL_FIELD
+          default: ModifiedOn
+        - name: MONITORING_DATABASE
+          default: CDRID_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag
+        - name: PRIMARY_KEY
+          default: cdr_gametransactionId
+        - name: SRC_CATALOG
+          default: lhf_codereid_cdrid_mscrm
+        - name: SRC_SCHEMA
+          default: dbo
+        - name: SRC_TABLE
+          default: cdr_gametransaction2base

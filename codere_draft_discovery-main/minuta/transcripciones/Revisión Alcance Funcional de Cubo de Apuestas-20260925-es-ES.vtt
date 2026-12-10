@@ -1,0 +1,3014 @@
+WEBVTT
+
+0dad2aa0-6b7b-4752-a532-6a179f612e9b-0
+00:00:03.480 --> 00:00:09.374
+¿Listo? ¿Ahora sí, bueno,
+entonces habiendo subido el código,
+
+0dad2aa0-6b7b-4752-a532-6a179f612e9b-1
+00:00:09.374 --> 00:00:14.033
+lo siguiente,
+repito solo por porque he grabado,
+
+0dad2aa0-6b7b-4752-a532-6a179f612e9b-2
+00:00:14.033 --> 00:00:21.543
+es que logre el equipo de Team preparar
+una propuesta de de la arquitectura YY
+
+0dad2aa0-6b7b-4752-a532-6a179f612e9b-3
+00:00:21.543 --> 00:00:28.959
+luego esto es en términos generales no?
+Y luego pasar a un plan de migración,
+
+0dad2aa0-6b7b-4752-a532-6a179f612e9b-4
+00:00:28.959 --> 00:00:29.720
+plan de.
+
+7ab5d0a7-42a5-46cb-a830-868adfeea76d-0
+00:00:30.640 --> 00:00:37.527
+Validaciones y finalmente,
+un plan de comisionamiento todos igual de
+
+7ab5d0a7-42a5-46cb-a830-868adfeea76d-1
+00:00:37.527 --> 00:00:42.718
+importantes,
+aunque nos parecen lo mejor que sea de
+
+7ab5d0a7-42a5-46cb-a830-868adfeea76d-2
+00:00:42.718 --> 00:00:50.204
+esa forma secuencial vale listo.
+Ahí también estamos resolviendo ontemilla
+
+7ab5d0a7-42a5-46cb-a830-868adfeea76d-3
+00:00:50.204 --> 00:00:52.800
+con Miguel. Primero sobre.
+
+a8f80fcd-8786-426e-a831-5b26e63f939d-0
+00:00:54.320 --> 00:00:57.760
+¿La conexión a data brix,
+aunque para ser sinceros,
+
+a8f80fcd-8786-426e-a831-5b26e63f939d-1
+00:00:57.760 --> 00:01:03.119
+creo que con el Código ya es bastante, no?
+Ya ya tendrían suficiente información
+
+a8f80fcd-8786-426e-a831-5b26e63f939d-2
+00:01:03.119 --> 00:01:07.552
+para entender cómo cómo sucede esta
+migración, luego en data brix,
+
+a8f80fcd-8786-426e-a831-5b26e63f939d-3
+00:01:07.552 --> 00:01:12.713
+evidentemente de cómo cómo se ven los
+pipelines y como finalmente suceden las
+
+a8f80fcd-8786-426e-a831-5b26e63f939d-4
+00:01:12.713 --> 00:01:17.080
+ejecuciones. ¿Pero bueno,
+lo principal está en el código, verdad?
+
+4d09d081-a1ba-4548-a67a-71ce5c905fea-0
+00:01:20.640 --> 00:01:25.322
+Correcto.
+Al final lo de tener acceso a Databrics
+
+4d09d081-a1ba-4548-a67a-71ce5c905fea-1
+00:01:25.322 --> 00:01:30.379
+es más para visualizarlo la el cómo queda.
+Y segundo,
+
+4d09d081-a1ba-4548-a67a-71ce5c905fea-2
+00:01:30.379 --> 00:01:37.589
+pues que nos sirva también como parte de
+para ayudarnos con las validaciones
+
+4d09d081-a1ba-4548-a67a-71ce5c905fea-3
+00:01:37.589 --> 00:01:42.365
+rápidas,
+no de de ver cómo queda en un sitio y ver
+
+4d09d081-a1ba-4548-a67a-71ce5c905fea-4
+00:01:42.365 --> 00:01:48.639
+cómo queda con el otro. Sí, va perfecto.
+Bien, entonces pasemos a.
+
+4a61a88e-6376-4a86-a6de-9a6f62dc56b4-0
+00:01:50.080 --> 00:01:55.714
+El alcance funcional del cubo.
+Y aquí quiero pedirle ayuda a Pablo.
+
+4a61a88e-6376-4a86-a6de-9a6f62dc56b4-1
+00:01:55.714 --> 00:02:01.348
+Un poco para dos cosas, bueno,
+para justamente explicar el alcance,
+
+4a61a88e-6376-4a86-a6de-9a6f62dc56b4-2
+00:02:01.348 --> 00:02:07.645
+pero también un poco para ir pintando.
+¿Qué es lo que esperábamos también a
+
+4a61a88e-6376-4a86-a6de-9a6f62dc56b4-3
+00:02:07.645 --> 00:02:12.037
+nivel de arquitectura? ¿Pues no,
+qué van a proponer?
+
+4a61a88e-6376-4a86-a6de-9a6f62dc56b4-4
+00:02:12.037 --> 00:02:17.920
+Y también cómo vamos a seguir utilizando
+Power BI como herramienta de.
+
+7101c734-f948-4044-bec2-2eb74dab536a-0
+00:02:18.240 --> 00:02:26.147
+De bueno, de reporting, de visualización.
+¿Así que Pablo, buenas, me veis o no? ¿Sí,
+
+7101c734-f948-4044-bec2-2eb74dab536a-1
+00:02:26.147 --> 00:02:32.101
+no, sí, señor, vale, bueno, a ver,
+en la parte analítica, vale?
+
+7101c734-f948-4044-bec2-2eb74dab536a-2
+00:02:32.101 --> 00:02:39.357
+Lo que cubrimos funcionalmente es dar
+necesidad de negocios sobre los ejes de
+
+7101c734-f948-4044-bec2-2eb74dab536a-3
+00:02:39.357 --> 00:02:46.800
+de lo que llamamos el cubo de producto.
+Vale, el cubo de producto tiene varias.
+
+724fba03-8472-4951-afd9-e64426a96173-0
+00:02:49.040 --> 00:02:54.047
+Bloques, por así decirlo,
+donde cubrimos la parte de indicadores en
+
+724fba03-8472-4951-afd9-e64426a96173-1
+00:02:54.047 --> 00:02:59.276
+métricas de la parte retail.
+Indicadores que también son comunes en la
+
+724fba03-8472-4951-afd9-e64426a96173-2
+00:02:59.276 --> 00:03:05.094
+parte online, en el eje de apuestas. Vale,
+y luego tenemos también en la parte
+
+724fba03-8472-4951-afd9-e64426a96173-3
+00:03:05.094 --> 00:03:11.133
+online todo lo que son indicadores de lo
+que es la actividad de movimientos de de
+
+724fba03-8472-4951-afd9-e64426a96173-4
+00:03:11.133 --> 00:03:15.626
+dinero del jugador. Vale,
+ya se han de puesto retiradas y la
+
+724fba03-8472-4951-afd9-e64426a96173-5
+00:03:15.626 --> 00:03:17.320
+actividad de juegos de.
+
+610664d1-b67c-44f1-9a8c-9df062dbbdf5-0
+00:03:18.160 --> 00:03:24.381
+¿De juegos de azar, vale, no, de no,
+de apuestas deportivas, vale? Además,
+
+610664d1-b67c-44f1-9a8c-9df062dbbdf5-1
+00:03:24.381 --> 00:03:30.437
+dentro del cubo de producto tenemos
+también diferentes indicadores de la
+
+610664d1-b67c-44f1-9a8c-9df062dbbdf5-2
+00:03:30.437 --> 00:03:36.742
+parte de customer Services, vale,
+donde tenemos incidencias y casos de todo
+
+610664d1-b67c-44f1-9a8c-9df062dbbdf5-3
+00:03:36.742 --> 00:03:39.480
+lo que sobra Atención al Cliente.
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-0
+00:03:40.400 --> 00:03:44.867
+¿Presentas algo,
+perdona Pablo por no lo explico y ahora
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-1
+00:03:44.867 --> 00:03:50.666
+intento trasladarlo un poco analítico,
+si me refresca el este porque está
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-2
+00:03:50.666 --> 00:03:54.820
+tostado, vale?
+Luego tenemos también un tema también
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-3
+00:03:54.820 --> 00:04:01.169
+operativo a nivel de alertas que tenemos
+en las máquinas que tenemos de apuestas
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-4
+00:04:01.169 --> 00:04:06.655
+deportivas en las salas donde diferentes
+recibo diferentes alertados.
+
+8826103c-4e07-4bc4-943b-4838c8bf4b50-5
+00:04:06.655 --> 00:04:09.320
+Vale en el sistema de de Dynamics.
+
+b13568eb-e618-4d83-a010-f19f361f9025-0
+00:04:11.040 --> 00:04:15.136
+También tenemos ciertos indicadores de la
+parte de la centralita.
+
+b13568eb-e618-4d83-a010-f19f361f9025-1
+00:04:15.136 --> 00:04:20.349
+Vale cuando un equipo recibe una llamada,
+ya sea por el eje de cliente o por el eje
+
+b13568eb-e618-4d83-a010-f19f361f9025-2
+00:04:20.349 --> 00:04:25.004
+de operativo de de soporte, vale,
+o sea IT también puede hacer llamar a la
+
+b13568eb-e618-4d83-a010-f19f361f9025-3
+00:04:25.004 --> 00:04:29.845
+centralita para el tema de casos, vale,
+también gestionamos aparte a nivel de
+
+b13568eb-e618-4d83-a010-f19f361f9025-4
+00:04:29.845 --> 00:04:32.576
+indicadores,
+vale o sea es básicamente está
+
+b13568eb-e618-4d83-a010-f19f361f9025-5
+00:04:32.576 --> 00:04:36.921
+gestionando como es producto.
+Vale el producto que estamos intentando
+
+b13568eb-e618-4d83-a010-f19f361f9025-6
+00:04:36.921 --> 00:04:37.479
+analizar.
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-0
+00:04:37.600 --> 00:04:42.929
+Al eje de olítico es toda la sinergia que
+tiene que tener el juegos en sala. ¿Vale,
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-1
+00:04:42.929 --> 00:04:47.624
+en este caso apuesta deportivas,
+vale con las casos de incidencias que se
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-2
+00:04:47.624 --> 00:04:51.177
+puedan reportar,
+vale que están relacionados a un curso
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-3
+00:04:51.177 --> 00:04:54.794
+con la centralita, es decir,
+llamadas telefónicas, vale,
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-4
+00:04:54.794 --> 00:04:57.776
+y alertados que tenemos en las máquinas,
+vale,
+
+ad90ef46-407a-4d2b-83fc-fabdb2732099-5
+00:04:57.776 --> 00:05:01.520
+en el eje online también tendríamos estas
+sinergias, vale?
+
+f719ed27-028f-417b-9606-35ffcc8d1604-0
+00:05:03.840 --> 00:05:09.172
+Pero manejando también indicadores de
+solamente exclusiva de la parte de
+
+f719ed27-028f-417b-9606-35ffcc8d1604-1
+00:05:09.172 --> 00:05:14.942
+clientes que puedan llamar a la parte de
+Atención al Cliente vale o que puedan
+
+f719ed27-028f-417b-9606-35ffcc8d1604-2
+00:05:14.942 --> 00:05:19.909
+utilizar otros otros medios digitales
+para poder comunicarse. Vale,
+
+f719ed27-028f-417b-9606-35ffcc8d1604-3
+00:05:19.909 --> 00:05:26.118
+dentro de la parte de apuestas deportivas
+hay un eje que se complementó hace tiempo,
+
+f719ed27-028f-417b-9606-35ffcc8d1604-4
+00:05:26.118 --> 00:05:31.815
+que es la parte del club Coder España a
+nivel eje retail online que cualquier
+
+f719ed27-028f-417b-9606-35ffcc8d1604-5
+00:05:31.815 --> 00:05:32.400
+persona.
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-0
+00:05:33.000 --> 00:05:37.980
+Que se finaliza dentro del club y que
+realiza actividad de juegos.
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-1
+00:05:37.980 --> 00:05:41.474
+Puede escanear ese ticket o esa cantidad
+vale,
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-2
+00:05:41.474 --> 00:05:47.123
+se se sube al club de forma manual o
+automática dependiendo de la situación
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-3
+00:05:47.123 --> 00:05:51.732
+vale y genera una serie de puntos en base
+a una lógica. Vale,
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-4
+00:05:51.732 --> 00:05:57.381
+esto es el sistema que recibe esa
+información y calcula la cantidad jugada.
+
+c261884f-afd4-4723-b004-4c71e6a4f8ee-5
+00:05:57.381 --> 00:05:59.760
+La vale luego el propio cliente.
+
+66fdd463-f9d3-4762-ae1f-b1459bb54088-0
+00:06:00.560 --> 00:06:04.261
+Puede,
+pues en base a los a los puntos puede
+
+66fdd463-f9d3-4762-ae1f-b1459bb54088-1
+00:06:04.261 --> 00:06:09.690
+canjearlos en base a las a las a las
+promociones o o o elementos.
+
+66fdd463-f9d3-4762-ae1f-b1459bb54088-2
+00:06:09.690 --> 00:06:15.942
+Vale que están dentro del club, vale,
+etcétera, vale, pueden ser yo que sé,
+
+66fdd463-f9d3-4762-ae1f-b1459bb54088-3
+00:06:15.942 --> 00:06:19.972
+private,
+pueden ser elementos de merchandising o
+
+66fdd463-f9d3-4762-ae1f-b1459bb54088-4
+00:06:19.972 --> 00:06:20.960
+entradas de.
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-0
+00:06:21.400 --> 00:06:23.742
+No sé si de fútbol, vale,
+porque antes éramos,
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-1
+00:06:23.742 --> 00:06:27.631
+estamos dentro del patrocinio de Madrid y
+sé que actualmente creo que también
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-2
+00:06:27.631 --> 00:06:30.173
+entraba en algún tipo de este tipo de
+casos. Vale,
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-3
+00:06:30.173 --> 00:06:33.463
+os lo digo un poco para temas de de
+fidelización, vale, es decir,
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-4
+00:06:33.463 --> 00:06:37.102
+al final se quiere un poco fidelizar al
+usuario en base a a puntos vale,
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-5
+00:06:37.102 --> 00:06:41.040
+con lo cual es un poco también analítica
+que tenemos dentro de la parte de Del
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-6
+00:06:41.040 --> 00:06:44.031
+cubo de producto. Vale,
+a ver si me deja porque es que esta
+
+a78a4649-8e3f-481e-9c13-41d56915ed91-7
+00:06:44.031 --> 00:06:47.920
+transto ya voy a intentar convertirla
+ahora en la parte analética si me deja.
+
+5e03fe32-6347-4222-8e4c-f908ab6c75e7-0
+00:06:49.400 --> 00:06:58.040
+Porque he arrancado a veces esto y se ha
+quedado otro Estado.
+
+5e03fe32-6347-4222-8e4c-f908ab6c75e7-1
+00:06:58.040 --> 00:07:07.935
+¿Qué ha pasado ahí hasta aquí?
+¿Tenéis alguna duda a nivel conceptual?
+
+5e03fe32-6347-4222-8e4c-f908ab6c75e7-2
+00:07:07.935 --> 00:07:14.624
+Ahora lo voy a resumir un poco antes,
+es decir,
+
+5e03fe32-6347-4222-8e4c-f908ab6c75e7-3
+00:07:14.624 --> 00:07:25.912
+actividad de juegos del de usuarios en
+sala vale del eje de apuestas deportivas.
+
+5e03fe32-6347-4222-8e4c-f908ab6c75e7-4
+00:07:25.912 --> 00:07:28.700
+Actividad de juegos.
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-0
+00:07:29.000 --> 00:07:33.917
+De usuarios online en Dolly. En negocio,
+que es apuestas deportivas y juegos de
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-1
+00:07:33.917 --> 00:07:37.174
+azar. Vale,
+aparte de la trazabilidad del movimiento
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-2
+00:07:37.174 --> 00:07:40.063
+de dinero,
+vale como si fuese un como si fuese
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-3
+00:07:40.063 --> 00:07:44.550
+transacciones dentro de una entidad
+bancaria y luego tenemos todo lo que
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-4
+00:07:44.550 --> 00:07:48.115
+tiene que ver con las inercias a nivel o
+en la operación.
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-5
+00:07:48.115 --> 00:07:52.541
+Vale a nivel de Costumer services,
+de aquellos alercados que tenemos el
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-6
+00:07:52.541 --> 00:07:55.368
+nivel de máquina y de la parte de
+Centralita,
+
+e7de7543-0415-4f6b-94bb-fbc993aaa786-7
+00:07:55.368 --> 00:07:57.520
+que es la que hace sinergias entre.
+
+1d69afd4-efa9-4bb2-823f-39a3ac0fc2f8-0
+00:07:57.920 --> 00:08:05.075
+Atención al Cliente o o casos de
+incidencias. ¿A nivel de IT, Vale,
+
+1d69afd4-efa9-4bb2-823f-39a3ac0fc2f8-1
+00:08:05.075 --> 00:08:11.493
+y el club básicamente,
+que es un tema de fidelización, vale,
+
+1d69afd4-efa9-4bb2-823f-39a3ac0fc2f8-2
+00:08:11.493 --> 00:08:20.121
+me ha me ha dejado constante, vale, vale?
+¿Tenemos tanto tablas definidas a nivel
+
+1d69afd4-efa9-4bb2-823f-39a3ac0fc2f8-3
+00:08:20.121 --> 00:08:24.120
+dimensional como a nivel hechos, vale?
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-0
+00:08:24.880 --> 00:08:30.711
+Entonces aquí salen todos los lugares.
+Vale, en el Excel no salen cambiadas,
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-1
+00:08:30.711 --> 00:08:36.012
+pero digamos que todos los usuarios se
+pueden conectar al cubo. Vale,
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-2
+00:08:36.012 --> 00:08:40.177
+está securizado.
+A nivel de grupo de seguridad hay que
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-3
+00:08:40.177 --> 00:08:44.721
+pedir accesos, vale,
+y lo que hacen es básicamente utilizar
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-4
+00:08:44.721 --> 00:08:50.401
+las métricas y dimensiones para segmentar
+en base a sus necesidades. Vale,
+
+5b22bd77-ad15-4d8c-b8e4-0ca747abc19d-5
+00:08:50.401 --> 00:08:51.840
+no hay actualmente.
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-0
+00:08:54.960 --> 00:09:00.755
+Un una vista por cada país o dominio vale,
+en este caso es un solo una sola entrada
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-1
+00:09:00.755 --> 00:09:05.171
+para todo El Mundo. Vale,
+se pueden dejar perspectivas para que
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-2
+00:09:05.171 --> 00:09:09.035
+cada otra casa superceptivas en un modelo
+más definido,
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-3
+00:09:09.035 --> 00:09:12.899
+pero se amplió para que todo El Mundo
+tuviese la misma.
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-4
+00:09:12.899 --> 00:09:17.936
+La misma capacidad de ver a toda la
+información vale utilizando datos de
+
+8a7cb41f-19ea-4aae-8e13-d53efdc3cea8-5
+00:09:17.936 --> 00:09:19.039
+forma coherente.
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-0
+00:09:19.920 --> 00:09:25.765
+Es decir, la gente que está en México,
+pues entiendo que solamente utilizará la
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-1
+00:09:25.765 --> 00:09:29.638
+información filtrada por su eje de país.
+Vale, vale,
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-2
+00:09:29.638 --> 00:09:33.583
+a a rasgos generales tenemos un conjunto
+de métricas,
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-3
+00:09:33.583 --> 00:09:38.991
+vale que son las que están por aquí,
+vale que son las cantidades jugadas,
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-4
+00:09:38.991 --> 00:09:45.275
+todo el eje de de de métricas de apuestas,
+vale, es decir, cuando se toma la apuesta,
+
+41db717a-c40b-471e-9c16-6a2e07f1e558-5
+00:09:45.275 --> 00:09:49.440
+cuando se resuelve,
+vale aquellas que tienen que son de.
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-0
+00:09:49.680 --> 00:09:54.615
+De private y luego métricas a nivel
+temporal acumulados, jet to tail,
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-1
+00:09:54.615 --> 00:09:58.917
+etcétera. Vale, o sea,
+son cálculos que se han hecho a nivel
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-2
+00:09:58.917 --> 00:10:02.654
+darks vale,
+dentro de la parte de Del Grupo de de de
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-3
+00:10:02.654 --> 00:10:07.942
+Métricas de la parte de apuestas, vale,
+tenemos otra línea que es aquellas
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-4
+00:10:07.942 --> 00:10:13.231
+apuestas que se dan a nivel de de ticket.
+Vale, ticket como general, vale,
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-5
+00:10:13.231 --> 00:10:17.532
+ahora sí os enseño,
+enseño un ticket para que tengas un poco
+
+91045095-a015-4cb9-a31b-2cfc52ccd459-6
+00:10:17.532 --> 00:10:18.520
+cierto ticket.
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-0
+00:10:21.360 --> 00:10:26.126
+Se utiliza un reparto a nivel de las
+líneas que tiene el ticket. ¿Vale,
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-1
+00:10:26.126 --> 00:10:29.634
+por qué se hace esto?
+Porque luego al final nosotros
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-2
+00:10:29.634 --> 00:10:33.209
+internamente,
+a nivel de de bueno negocio que tenemos
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-3
+00:10:33.209 --> 00:10:37.247
+esto más de los traders.
+Es un tema de de análisis de de esa
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-4
+00:10:37.247 --> 00:10:41.087
+selección del mercado.
+Vale donde se están esto creando y
+
+bba6bbdf-ef05-436c-acf9-555c954fd4f7-5
+00:10:41.087 --> 00:10:45.919
+seleccionando las apuestas. Vale,
+es para también las cuotas, el riesgo.
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-0
+00:10:46.200 --> 00:10:51.276
+Y luego el pago a los proveedores. Vale,
+nosotros tenemos que al final varios
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-1
+00:10:51.276 --> 00:10:56.158
+proveedores de de la parte de apuestas
+deportivas y habrá que hacer cierta
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-2
+00:10:56.158 --> 00:10:59.542
+liquidación.
+Es en base pues al a la resolución del
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-3
+00:10:59.542 --> 00:11:03.838
+ticket, vale, dicho esto,
+hay que hacer un reparto distribuido de
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-4
+00:11:03.838 --> 00:11:08.720
+esas cantidades que van al nivel de
+ticket. Vale, por cada selección vale,
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-5
+00:11:08.720 --> 00:11:13.797
+la distribución ya está persistida en un
+proceso vale y en general suelen ser
+
+d5218500-079f-4dde-9de9-1a34be35fd2a-6
+00:11:13.797 --> 00:11:15.879
+distribuciones o lineales o por.
+
+df751514-7871-4fff-842b-5f29571331f1-0
+00:11:16.120 --> 00:11:21.753
+Pesos por cuota vale de la línea forma
+también tenemos por aquí el detalle de
+
+df751514-7871-4fff-842b-5f29571331f1-1
+00:11:21.753 --> 00:11:26.736
+ticket que está por aquí abajo,
+el número de tickets y lo encuentro,
+
+df751514-7871-4fff-842b-5f29571331f1-2
+00:11:26.736 --> 00:11:31.864
+esto son mi tareas que son los elementos
+de cálculo a nivel de ticket,
+
+df751514-7871-4fff-842b-5f29571331f1-3
+00:11:31.864 --> 00:11:37.497
+pero tenemos una que es ticket a esa,
+la encuentro aquí creo que es esta. Sí,
+
+df751514-7871-4fff-842b-5f29571331f1-4
+00:11:37.497 --> 00:11:43.058
+aquí calculamos los tickets vale que
+están asignados mucho a club codere con
+
+df751514-7871-4fff-842b-5f29571331f1-5
+00:11:43.058 --> 00:11:44.719
+las tribet vale es una.
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-0
+00:11:45.320 --> 00:11:50.134
+Esta es el ticket en sí y arriba es las
+transacciones de apertura y resolución
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-1
+00:11:50.134 --> 00:11:53.486
+del sistema de de juegos. Vale,
+no tiene nada que ver.
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-2
+00:11:53.486 --> 00:11:58.118
+Aquí tenemos el ticket básicamente
+consorciado por una fecha y una fecha de
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-3
+00:11:58.118 --> 00:12:02.871
+solución, donde al final definimos,
+definimos digamos diferentes indicadores,
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-4
+00:12:02.871 --> 00:12:07.930
+vale y el el ticket tiene ese atributo,
+esta es la parte dimensional, vale, o sea,
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-5
+00:12:07.930 --> 00:12:12.623
+se define siempre por la cabecera un
+número de combinaciones y light vale YY
+
+64938c81-67e8-48c0-a5d1-a48e639e7cde-6
+00:12:12.623 --> 00:12:13.720
+la tipología vale.
+
+71486450-0756-4fcf-b7e6-9eb670a7bc19-0
+00:12:18.720 --> 00:12:24.453
+Cuestiones de aquí Estas son partes
+importantes porque son core de la parte
+
+71486450-0756-4fcf-b7e6-9eb670a7bc19-1
+00:12:24.453 --> 00:12:30.187
+de de apuesto, vale, luego tenemos.
+Estas son tanto de línea de retail como
+
+71486450-0756-4fcf-b7e6-9eb670a7bc19-2
+00:12:30.187 --> 00:12:33.506
+online. Son métricas que son comunes.
+Vale,
+
+71486450-0756-4fcf-b7e6-9eb670a7bc19-3
+00:12:33.506 --> 00:12:39.542
+no hay diferencia entre una licencia a
+otro porque las métricas son exactamente
+
+71486450-0756-4fcf-b7e6-9eb670a7bc19-4
+00:12:39.542 --> 00:12:42.560
+las mismas. No, no hay diferencia, vale.
+
+e25344f0-276e-4bd8-8e09-944f7445dae4-0
+00:12:44.200 --> 00:12:50.693
+A nivel logo de eje retail tenemos ese
+indicadores que son las métricas de caja
+
+e25344f0-276e-4bd8-8e09-944f7445dae4-1
+00:12:50.693 --> 00:12:55.075
+donde se hacen a nivel de sala terminado
+o de ticket.
+
+e25344f0-276e-4bd8-8e09-944f7445dae4-2
+00:12:55.075 --> 00:13:01.568
+Vale donde se efectúa esa transacción.
+Vale dentro del ámbito retail y aquí son
+
+e25344f0-276e-4bd8-8e09-944f7445dae4-3
+00:13:01.568 --> 00:13:06.357
+métricas definidas dentro del ámbito de
+Del sistema. Vale,
+
+e25344f0-276e-4bd8-8e09-944f7445dae4-4
+00:13:06.357 --> 00:13:12.120
+sigue siendo el sistema de proveedores de
+juegos, en este caso el DGT.
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-0
+00:13:12.200 --> 00:13:15.974
+¿Quien nos da esa información de las
+transacciones?
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-1
+00:13:15.974 --> 00:13:22.000
+¿Vale dentro del ámbito del sistema? Vale.
+El sistema final configura dentro de su
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-2
+00:13:22.000 --> 00:13:26.210
+portfolio una serie de licencias debajo
+de cada licencia,
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-3
+00:13:26.210 --> 00:13:29.985
+una serie de agrupaciones de socios
+sociales. Vale,
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-4
+00:13:29.985 --> 00:13:35.357
+donde van relacionadas no están las salas,
+los terminales que que tienen,
+
+bbe1ba9c-27b8-4073-9e87-67b7466637b6-5
+00:13:35.357 --> 00:13:37.680
+que pertenecen a la sala vale y.
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-0
+00:13:38.480 --> 00:13:42.448
+Tienes toda la información de la
+actividad de juegos que se realiza en la
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-1
+00:13:42.448 --> 00:13:44.808
+sala.
+Vale que puede ser por dinero físico,
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-2
+00:13:44.808 --> 00:13:47.221
+vale,
+si habéis entrado a una sala de juegos
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-3
+00:13:47.221 --> 00:13:49.634
+veréis que puedes entrar,
+os identificaréis,
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-4
+00:13:49.634 --> 00:13:53.871
+vale entraréis y en cada terminal pues os
+podéis meter un billetero o monedas,
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-5
+00:13:53.871 --> 00:13:57.249
+en este caso si tiene entrada en moneda o
+billetero o tarjeta,
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-6
+00:13:57.249 --> 00:14:01.271
+que eso depende de una situación
+tendremos en algunos sitios o nosotros no
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-7
+00:14:01.271 --> 00:14:03.631
+tarjeta de codere o tarjeta bancaria,
+vale,
+
+22a4b5fe-2fb8-403a-80e2-64e9575c6b51-8
+00:14:03.631 --> 00:14:07.600
+es en general siempre se siempre se es
+dinero físico o tarjeta de codere.
+
+6c055b08-fd8b-4e85-b27d-4e305260ea97-0
+00:14:08.480 --> 00:14:14.142
+¿Que no está identificada? No es no está,
+no es nominativa y bueno,
+
+6c055b08-fd8b-4e85-b27d-4e305260ea97-1
+00:14:14.142 --> 00:14:20.305
+hay una serie de indicadores que por un
+tema de de de parqueo financiero,
+
+6c055b08-fd8b-4e85-b27d-4e305260ea97-2
+00:14:20.305 --> 00:14:25.301
+por así decirlo,
+tenemos creadas desde hace ya muchos años.
+
+6c055b08-fd8b-4e85-b27d-4e305260ea97-3
+00:14:25.301 --> 00:14:30.881
+Vale, y que mantenemos, vale,
+y siempre hemos mantenido siempre un
+
+6c055b08-fd8b-4e85-b27d-4e305260ea97-4
+00:14:30.881 --> 00:14:37.960
+bloque, pues sométicas más ambientes sala,
+porque es un poco la actividad que tiene.
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-0
+00:14:38.400 --> 00:14:43.927
+Ese es elemental de sala vale a nivel de
+terminal vale y a nivel de ticket que se
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-1
+00:14:43.927 --> 00:14:47.567
+genera en la sala. Bueno,
+los ticket básicamente son,
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-2
+00:14:47.567 --> 00:14:51.679
+suelen ser actividad,
+ticket de juegos o algún vale de caja.
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-3
+00:14:51.679 --> 00:14:55.589
+¿Vale, vale de caja,
+básicamente es como un dinero que tú
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-4
+00:14:55.589 --> 00:14:59.162
+generas cuando te te devuelven en una en
+una cadena,
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-5
+00:14:59.162 --> 00:15:04.756
+en una tienda un ticket por un valor de x
+pues echa un vale de caja vale para para
+
+83d964f7-9977-4f37-8bc5-e2cd49992a78-6
+00:15:04.756 --> 00:15:06.240
+coder es dinero, vale?
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-0
+00:15:06.880 --> 00:15:12.656
+Que el usuario o cliente puede utilizar
+para en cualquier ámbito de la propia
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-1
+00:15:12.656 --> 00:15:18.432
+licencia donde está operando. ¿Vale,
+luego tenemos a nivel eje me voy un poco
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-2
+00:15:18.432 --> 00:15:24.133
+más a nivel eje online en online se
+mantienen las mismas las mismas métricas
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-3
+00:15:24.133 --> 00:15:27.762
+de la parte del juegos? Vale,
+exactamente igual.
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-4
+00:15:27.762 --> 00:15:32.946
+Tenemos todo lo que es juegos azar que
+son este conjunto de métricas.
+
+fdaf3628-f63c-48c2-afc7-07b79accb50e-5
+00:15:32.946 --> 00:15:35.759
+Vale que es la parte de retrica, sino.
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-0
+00:15:36.160 --> 00:15:41.111
+Donde tenemos transacciones de de
+transacciones de de juegos,
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-1
+00:15:41.111 --> 00:15:45.584
+transacciones de premios,
+transacciones de cancelación,
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-2
+00:15:45.584 --> 00:15:49.737
+vale y métricas.
+Al final a nivel a nivel beneficio
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-3
+00:15:49.737 --> 00:15:54.050
+roswind beneficio,
+actividad de Cantidad de jugada de
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-4
+00:15:54.050 --> 00:15:59.481
+premios, aportación al Jackpot.
+Vale porque hay juegos dentro de la
+
+e308bff9-6f67-42af-86c4-6cfd656cf64c-5
+00:15:59.481 --> 00:16:00.599
+plataforma de.
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-0
+00:16:00.960 --> 00:16:06.106
+De juegos azarre casino vale que tiene
+aportaciones al jackpot, vale, es decir,
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-1
+00:16:06.106 --> 00:16:10.545
+hay contribuciones a un jackpot común
+donde el usuario cuando juega,
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-2
+00:16:10.545 --> 00:16:13.954
+pues puede llevarse un problema mayor.
+¿Vale? Bueno,
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-3
+00:16:13.954 --> 00:16:19.229
+es un poco el eje que tenemos en la parte
+de casino juegos aza vale y yo creo que
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-4
+00:16:19.229 --> 00:16:22.382
+poco más.
+Siempre tenemos un eje temporal y esto
+
+763b13ee-ea84-40ea-b5e7-9191bea0a231-5
+00:16:22.382 --> 00:16:27.399
+aquí hay que hay que remarcarlo y esto
+creo que lo comenté en otras sesiones.
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-0
+00:16:27.960 --> 00:16:32.671
+Tenemos como dos ejes de calendario,
+un calendario marcado y fijado a eje
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-1
+00:16:32.671 --> 00:16:36.810
+temporal local. ¿Vale,
+aquí en España tenemos a las 11:52 H, no?
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-2
+00:16:36.810 --> 00:16:41.522
+Pues toda la analítica que tenemos que
+tener siempre va a este eje, vale,
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-3
+00:16:41.522 --> 00:16:46.489
+y luego tenemos un eje, calendario,
+negocio que nos mueve estas horas 7 horas
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-4
+00:16:46.489 --> 00:16:49.482
+siempre vale,
+esto ocurre en todos los países,
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-5
+00:16:49.482 --> 00:16:54.512
+nos mueve la hora sumándole 7 porque a
+nivel negocio, cierre de inicio de día,
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-6
+00:16:54.512 --> 00:16:57.314
+vale,
+aquí en España son a las 7:00 H de la
+
+061f11ec-3b10-4823-8188-f85c0b04d98a-7
+00:16:57.314 --> 00:16:57.760
+mañana.
+
+3f617c0b-9b33-4d4b-9a8d-6a5aaa5157f8-0
+00:16:58.040 --> 00:17:03.275
+Pues cubriríamos el marco de un día de 7
+de la mañana a 6 y 59 del día siguiente.
+
+3f617c0b-9b33-4d4b-9a8d-6a5aaa5157f8-1
+00:17:03.275 --> 00:17:08.318
+¿Vale más que básicamente porque para que
+tengas en cuenta que tenemos dos dos
+
+3f617c0b-9b33-4d4b-9a8d-6a5aaa5157f8-2
+00:17:08.318 --> 00:17:13.426
+elementos dimensionales que que lo que
+hacen básicamente es indicarnos el marco
+
+3f617c0b-9b33-4d4b-9a8d-6a5aaa5157f8-3
+00:17:13.426 --> 00:17:17.640
+temporal por el cual puedo segmentar,
+vale y agregar datos, vale?
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-0
+00:17:21.120 --> 00:17:24.576
+Vale, luego aparte,
+tenemos un montón de dimensiones, vale,
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-1
+00:17:24.576 --> 00:17:29.300
+o sea, aquí no entraré mucho en detalle,
+pero hay elementos dimensionales que van
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-2
+00:17:29.300 --> 00:17:33.852
+relacionados siempre al al conjunto de
+las métricas que tenemos en cada línea.
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-3
+00:17:33.852 --> 00:17:36.502
+Vale, o sea,
+ahí tenemos juegos de de casino,
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-4
+00:17:36.502 --> 00:17:40.189
+los proveedores tenemos la parte de
+apuestas deportivas. Bueno,
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-5
+00:17:40.189 --> 00:17:44.222
+pues todo lo que son la la definición de
+la jerarquía de pertenencia,
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-6
+00:17:44.222 --> 00:17:47.160
+de dónde se realiza la,
+la toma de apuestas, vale,
+
+998ed0a5-bca6-403f-b581-e1ba2ae64e5e-7
+00:17:47.160 --> 00:17:50.559
+por así decirlo, el sistema.
+¿Por dónde viene la licencia?
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-0
+00:17:50.840 --> 00:17:54.028
+¿Socio sociedad la sala y terminarlo,
+vale,
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-1
+00:17:54.028 --> 00:17:57.869
+y también da la tarjeta y el usuario o
+cliente vale?
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-2
+00:17:57.869 --> 00:18:03.159
+Esos son los ejes de mucha sales más core
+de toda la el eje de apuestas,
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-3
+00:18:03.159 --> 00:18:06.927
+incluso de juegos de azar. Vale,
+se mantiene, vale,
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-4
+00:18:06.927 --> 00:18:12.580
+y luego tenemos siempre actividad de lo
+que tiene que ver exclusivamente a la
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-5
+00:18:12.580 --> 00:18:17.725
+parte de entrada de dinero. Vale,
+que son depósitos y retirados por la
+
+48fdcaf3-697a-4b5a-baad-cf815608b2b0-6
+00:18:17.725 --> 00:18:18.160
+orden.
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-0
+00:18:19.040 --> 00:18:22.815
+Vale depósitos online que son actividad
+de transacciones,
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-1
+00:18:22.815 --> 00:18:28.087
+transacciones que se realizan en dentro
+del marco de de la parte online donde un
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-2
+00:18:28.087 --> 00:18:31.537
+jugador deposita,
+quiere incrementar su saldo, vale,
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-3
+00:18:31.537 --> 00:18:36.745
+lo hace por diferentes medios digitales y
+tiene un flujo de de esa transacción.
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-4
+00:18:36.745 --> 00:18:41.692
+¿Tiene un flujo de de Estados? No,
+aquí tenemos todo lo que es la actividad
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-5
+00:18:41.692 --> 00:18:46.574
+de los depósitos y también tendríamos la
+actividad de las retiradas, vale,
+
+ea68fa77-43f6-453d-896c-786fbc5ce700-6
+00:18:46.574 --> 00:18:47.159
+es decir.
+
+540f86ac-7257-4d10-9862-6b59c651739e-0
+00:18:48.040 --> 00:18:55.217
+¿Que salida de dinero vale que incluye en
+en la cuenta de los jugadores? Vale,
+
+540f86ac-7257-4d10-9862-6b59c651739e-1
+00:18:55.217 --> 00:19:01.849
+y en general siempre tenemos métricas de
+todo el ámbito de de este vale.
+
+540f86ac-7257-4d10-9862-6b59c651739e-2
+00:19:01.849 --> 00:19:09.026
+Luego veréis por aquí que tenemos bueno
+la parte del club vale codere que esta
+
+540f86ac-7257-4d10-9862-6b59c651739e-3
+00:19:09.026 --> 00:19:14.841
+dijimos que no estaba dentro dentro del
+ámbito de la migración,
+
+540f86ac-7257-4d10-9862-6b59c651739e-4
+00:19:14.841 --> 00:19:16.840
+porque por un tema de.
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-0
+00:19:17.560 --> 00:19:22.742
+De de scope, Bueno, se quedó fuera.
+Vale que nos dicen cuáles son las
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-1
+00:19:22.742 --> 00:19:28.369
+promociones que se generan, vale,
+las primeras que pertenecentes a la A las
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-2
+00:19:28.369 --> 00:19:32.293
+promociones, vale,
+las las redenciones que se hacen,
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-3
+00:19:32.293 --> 00:19:36.957
+es decir, la redención, es decir,
+es transformar puntos sobre,
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-4
+00:19:36.957 --> 00:19:40.215
+sobre una una parte de fidelización.
+¿Vale,
+
+d1741232-0970-479a-8d48-cd2fca1b8b82-5
+00:19:40.215 --> 00:19:44.879
+y luego tenemos los socios que
+compartenecen en el club, vale?
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-0
+00:19:45.240 --> 00:19:49.573
+Que sí están ligados con la actividad de
+juegos de la parte de son apuestas
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-1
+00:19:49.573 --> 00:19:52.937
+deportivas. Vale,
+porque la fidelización solamente está en
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-2
+00:19:52.937 --> 00:19:56.757
+el eje de las apuestas deportivas. Vale,
+es retail y online, vale,
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-3
+00:19:56.757 --> 00:20:00.977
+pero este caso solamente se está
+ingestando datos de apuestas deportivas,
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-4
+00:20:00.977 --> 00:20:03.429
+vale,
+en el club no se ingesta datos de la
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-5
+00:20:03.429 --> 00:20:06.508
+puerta de juegos,
+azar en este caso vale que en otros
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-6
+00:20:06.508 --> 00:20:10.271
+estandarios del club sí,
+en otros ejes de otros países sí será sí
+
+da538373-f8a8-4e19-9b13-8c45ae1c3adb-7
+00:20:10.271 --> 00:20:11.640
+será en este caso, vale.
+
+453af351-952d-46dd-9df4-453eac730d82-0
+00:20:15.320 --> 00:20:19.057
+Y luego bueno,
+pues otros elementos de métricas que
+
+453af351-952d-46dd-9df4-453eac730d82-1
+00:20:19.057 --> 00:20:24.807
+vienen del sistema del sistema operativo
+de BGT, no sé si de ajustes de saldos,
+
+453af351-952d-46dd-9df4-453eac730d82-2
+00:20:24.807 --> 00:20:30.413
+los saldos en sí que también están por
+aquí y por la S aquí tenemos una foto,
+
+453af351-952d-46dd-9df4-453eac730d82-3
+00:20:30.413 --> 00:20:36.163
+esto es sí que es importante saldos que
+están a nivel de de métrica de usuario.
+
+453af351-952d-46dd-9df4-453eac730d82-4
+00:20:36.163 --> 00:20:40.476
+Si no fuese un usuario online tenemos el
+saldo del jugador,
+
+453af351-952d-46dd-9df4-453eac730d82-5
+00:20:40.476 --> 00:20:42.920
+vale iniciar el final que tenemos.
+
+3c555cda-f41a-4e7e-898b-bda457007b21-0
+00:20:43.680 --> 00:20:48.840
+Y buscantas domésticas fue un tema de de
+segmentación interpada vale,
+
+3c555cda-f41a-4e7e-898b-bda457007b21-1
+00:20:48.840 --> 00:20:54.517
+pero básicamente lo que tenemos es una
+interfaz donde descargamos del propio
+
+3c555cda-f41a-4e7e-898b-bda457007b21-2
+00:20:54.517 --> 00:20:58.056
+origen.
+¿Vale que se han disputado una serie de
+
+3c555cda-f41a-4e7e-898b-bda457007b21-3
+00:20:58.056 --> 00:21:03.953
+funciones donde descargamos siempre el
+saldo a inicio de día vale, con lo cual,
+
+3c555cda-f41a-4e7e-898b-bda457007b21-4
+00:21:03.953 --> 00:21:09.262
+como utilizamos dos calendarios,
+tendríamos que hacerlo sobre el eje de
+
+3c555cda-f41a-4e7e-898b-bda457007b21-5
+00:21:09.262 --> 00:21:11.399
+día o calendario local, vale?
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-0
+00:21:11.880 --> 00:21:16.848
+O calendario del eje de negocio. ¿Vale,
+y estas críticas porque necesitamos esta
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-1
+00:21:16.848 --> 00:21:21.020
+información a nivel de de arqueo o cuadre
+diario del jugador, vale,
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-2
+00:21:21.020 --> 00:21:26.173
+aquí se realizan cuadros al final a nivel
+de día sobre la actividad del jugador del
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-3
+00:21:26.173 --> 00:21:28.995
+jugador,
+vale y tengo que tener un saldo dice
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-4
+00:21:28.995 --> 00:21:33.166
+inicial en movimientos tiene que dar
+siempre un saldo final que sea
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-5
+00:21:33.166 --> 00:21:38.012
+exactamente el mismo que que persistimos
+en la parte malítica vale la parte de
+
+52dd0ac8-1854-443e-b9ca-c72e7fd9e2f6-6
+00:21:38.012 --> 00:21:40.160
+data warehouse o la parte buena no?
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-0
+00:21:42.440 --> 00:21:47.512
+Y luego como como punto más llamativo,
+pues os quedaría toda la parte de
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-1
+00:21:47.512 --> 00:21:51.195
+Costumer Services que tenemos aquí,
+llamadas de CSS,
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-2
+00:21:51.195 --> 00:21:55.017
+tendríamos las incidencias,
+los al finales, los casos,
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-3
+00:21:55.017 --> 00:21:59.465
+vale en el CSS que esto es la parte de
+customer services, vale,
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-4
+00:21:59.465 --> 00:22:04.815
+tendríamos una parte de cálculo de
+después de servicio que se hizo para para
+
+59b7bb3f-d896-46da-8bef-36e7be4f5d16-5
+00:22:04.815 --> 00:22:09.680
+ver una proyección de caídas del sistema
+dentro de la parte de salas.
+
+7529aab7-8c34-44e4-8ade-503ad9b84c76-0
+00:22:12.400 --> 00:22:17.175
+YY llamadas de esas,
+las llamadas a zapato, Centralita.
+
+7529aab7-8c34-44e4-8ade-503ad9b84c76-1
+00:22:17.175 --> 00:22:23.657
+Y creo que poco más vale en general esta
+información que tenéis aquí. Vale,
+
+7529aab7-8c34-44e4-8ade-503ad9b84c76-2
+00:22:23.657 --> 00:22:30.053
+os pasé la estructura del propio cubo
+para que la podáis subir a cualquier
+
+7529aab7-8c34-44e4-8ade-503ad9b84c76-3
+00:22:30.053 --> 00:22:36.790
+analítico vale de forma autónoma sin
+tener que tener ningún tipo de cosas para
+
+7529aab7-8c34-44e4-8ade-503ad9b84c76-4
+00:22:36.790 --> 00:22:39.520
+revisar lo que son las métricas.
+
+f579d967-97f0-4098-b881-ba871e58fb0b-0
+00:22:40.120 --> 00:22:45.603
+La estructura del cubo, sus reacciones,
+no, esto lo tenéis Disponibilizado, vale,
+
+f579d967-97f0-4098-b881-ba871e58fb0b-1
+00:22:45.603 --> 00:22:50.016
+y yo creo poco más así.
+A mí en general es pensar que esto es una
+
+f579d967-97f0-4098-b881-ba871e58fb0b-2
+00:22:50.016 --> 00:22:54.029
+sola fuente única que consumen muchas
+áreas internas, vale,
+
+f579d967-97f0-4098-b881-ba871e58fb0b-3
+00:22:54.029 --> 00:22:58.709
+y que realmente tenemos métricas común
+para varias líneas de negocio,
+
+f579d967-97f0-4098-b881-ba871e58fb0b-4
+00:22:58.709 --> 00:23:02.989
+porque ya los indicadores son siempre
+comunes para todos. Vale,
+
+f579d967-97f0-4098-b881-ba871e58fb0b-5
+00:23:02.989 --> 00:23:06.400
+no hemos partido el modelo en varios ejes
+de país.
+
+802183ac-e069-4b26-84bd-468a6a41d274-0
+00:23:07.080 --> 00:23:13.022
+Ni owner,
+sino que tenemos solamente una entrada y
+
+802183ac-e069-4b26-84bd-468a6a41d274-1
+00:23:13.022 --> 00:23:22.109
+yo creo que poco más os puedo contar
+hasta aquí si tenéis preguntas o dudas o
+
+802183ac-e069-4b26-84bd-468a6a41d274-2
+00:23:22.109 --> 00:23:31.430
+queréis que revise algún caso especial o
+algo que necesitéis. José Miguel José,
+
+802183ac-e069-4b26-84bd-468a6a41d274-3
+00:23:31.430 --> 00:23:39.470
+Vale, yo estoy bien cosas.
+Si tienes alguna pregunta es decir yo yo.
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-0
+00:23:39.720 --> 00:23:45.085
+¿Me podrías explicar un poco más lo de la
+ventana del del tiempo que has dicho que
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-1
+00:23:45.085 --> 00:23:49.417
+normalmente a nivel global lo toman a
+partir de las las, es decir,
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-2
+00:23:49.417 --> 00:23:54.007
+una diferencia de 7 horas, no?
+Y si estamos usando a si no hay ninguna
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-3
+00:23:54.007 --> 00:23:57.175
+restricciones,
+me imagino México que se lleva la
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-4
+00:23:57.175 --> 00:24:01.054
+diferencia a lo mejor sea de 5 horas
+desde aquí o algo así.
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-5
+00:24:01.054 --> 00:24:05.967
+¿Cómo cómo afectaría eso? Es decir,
+lo tiene en cuenta en el sentido de que
+
+89e696f4-03c0-41fb-a956-54db1b6ac990-6
+00:24:05.967 --> 00:24:08.360
+se está consumiendo el el mismo dato.
+
+6a332879-3ebc-4380-b9d0-e5e942211c4d-0
+00:24:09.440 --> 00:24:14.504
+Y no lo tienen y son a partir de 7.
+¿Si si hace una ventana de cierre que sé
+
+6a332879-3ebc-4380-b9d0-e5e942211c4d-1
+00:24:14.504 --> 00:24:19.504
+yo y la es decir, la diferencia de hora,
+cómo puede influir en ese sentido?
+
+6a332879-3ebc-4380-b9d0-e5e942211c4d-2
+00:24:19.504 --> 00:24:23.779
+¿Cómo lo han solucionado?
+Eso no me quedó claro, no sé si a ver,
+
+6a332879-3ebc-4380-b9d0-e5e942211c4d-3
+00:24:23.779 --> 00:24:29.041
+lo que quiere decir es vestir más. A ver,
+pues lo que te entiendo tu duda es si
+
+6a332879-3ebc-4380-b9d0-e5e942211c4d-4
+00:24:29.041 --> 00:24:33.120
+llega el negocio y quiere cerrar el día,
+no es decir, eso es.
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-0
+00:24:34.000 --> 00:24:37.484
+Entonces es decir,
+estamos el día 25 y dice, Mira,
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-1
+00:24:37.484 --> 00:24:41.447
+Oye esto México,
+que bueno que es allí la hora es México,
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-2
+00:24:41.447 --> 00:24:45.888
+son las 4:00 H de la mañana,
+vale a ver básicamente los dos ejes
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-3
+00:24:45.888 --> 00:24:49.304
+temporales,
+nosotros al final empecemos a escoger
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-4
+00:24:49.304 --> 00:24:54.633
+transacciones, aunque agreguemos vale,
+siempre tenemos datos a nivel de hora,
+
+dd3529d3-ce5d-44a1-a739-f5c8876e0bcc-5
+00:24:54.633 --> 00:24:59.280
+vale, es el es el corte mínimo vale,
+y de ahí hacia arriba a nivel.
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-0
+00:24:59.600 --> 00:25:02.950
+Marco temporal, que siempre es año,
+medio día y hora. Vale,
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-1
+00:25:02.950 --> 00:25:05.741
+no bajamos a mí otros segundos,
+no tiene sentido.
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-2
+00:25:05.741 --> 00:25:09.203
+¿En algún caso tenemos alguna información
+de algún indicador?
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-3
+00:25:09.203 --> 00:25:13.502
+A nivel resolución vale, pero informativo,
+pero a nivel corte temporal vale,
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-4
+00:25:13.502 --> 00:25:16.964
+la gente lo que quiere es tener hasta la
+hasta la hora, vale,
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-5
+00:25:16.964 --> 00:25:19.700
+de ahí lo que haces es agregar a otro,
+es decir,
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-6
+00:25:19.700 --> 00:25:22.380
+mi cantidad de de juegos de como el
+calendario,
+
+a1b2fe03-8324-4288-8e84-1a44e244685c-7
+00:25:22.380 --> 00:25:26.400
+básicamente cuando tú cases en un eje
+temporal de día si que fuese día.
+
+eb2365d6-ae9b-448e-9227-8a8aaa3e30ba-0
+00:25:26.600 --> 00:25:30.016
+Área,
+lo que hace es cogerte todas las 24 horas
+
+eb2365d6-ae9b-448e-9227-8a8aaa3e30ba-1
+00:25:30.016 --> 00:25:33.005
+del día.
+Vale lo que pasa que tenemos dos
+
+eb2365d6-ae9b-448e-9227-8a8aaa3e30ba-2
+00:25:33.005 --> 00:25:37.774
+calendarios y lo que hacemos es cuando
+entra la transacción. Vale,
+
+eb2365d6-ae9b-448e-9227-8a8aaa3e30ba-3
+00:25:37.774 --> 00:25:43.255
+imagínate que son las 12:00 H de la
+mañana de España para convertirla al eje
+
+eb2365d6-ae9b-448e-9227-8a8aaa3e30ba-4
+00:25:43.255 --> 00:25:45.960
+temporal. Negocio le restamos 7 horas.
+
+75df405c-57e8-441d-8a72-4e154e559746-0
+00:25:47.280 --> 00:25:51.488
+¿Vale deseteamos esto ocurre,
+esto ocurre en todos los países, vale,
+
+75df405c-57e8-441d-8a72-4e154e559746-1
+00:25:51.488 --> 00:25:54.050
+o sea,
+en su hora local lo que hacemos es
+
+75df405c-57e8-441d-8a72-4e154e559746-2
+00:25:54.050 --> 00:25:58.259
+moverse y las para atrás, para qué?
+Para que el calendario se mueva,
+
+75df405c-57e8-441d-8a72-4e154e559746-3
+00:25:58.259 --> 00:26:02.345
+para transformar esa hora a un eje,
+a un eje temporal, fecha, mes,
+
+75df405c-57e8-441d-8a72-4e154e559746-4
+00:26:02.345 --> 00:26:05.456
+día y ahora único, correcto, único.
+Efectivamente,
+
+75df405c-57e8-441d-8a72-4e154e559746-5
+00:26:05.456 --> 00:26:09.116
+vale que pasa que utilizamos 222 columnas
+diferentes, vale,
+
+75df405c-57e8-441d-8a72-4e154e559746-6
+00:26:09.116 --> 00:26:12.044
+una tiene el local y la otra tiene la
+para qué,
+
+75df405c-57e8-441d-8a72-4e154e559746-7
+00:26:12.044 --> 00:26:16.679
+para que yo pueda dentro del modelo poder
+elegir qué segmentación necesito.
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-0
+00:26:18.360 --> 00:26:22.336
+Vale básicamente sesión. Vale,
+entonces entonces aquí tendría la
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-1
+00:26:22.336 --> 00:26:26.925
+transacción del eje temporal local.
+Bueno o u t C la transformas a local y
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-2
+00:26:26.925 --> 00:26:30.229
+luego una jornada de negocio dependiendo
+del sistema.
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-3
+00:26:30.229 --> 00:26:34.879
+Pero pensaba básicamente que estamos
+haciendo es restar o no restarle horas
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-4
+00:26:34.879 --> 00:26:39.039
+para que el comienzo de día vale
+concuerde con la con la jornada de
+
+0c8fc01d-21a5-469d-867a-746c0d527ec2-5
+00:26:39.039 --> 00:26:40.080
+negocio. Gracias.
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-0
+00:26:47.560 --> 00:26:53.428
+Más preguntas,
+a ver si Ángel Miguel Urbán, no sé,
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-1
+00:26:53.428 --> 00:26:58.952
+pero por aquí bueno,
+para mí sería un poco más.
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-2
+00:26:58.952 --> 00:27:06.546
+¿Quiero decir a nivel global EH?
+No tanto para la parte de cubos,
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-3
+00:27:06.546 --> 00:27:12.760
+si si el equipo con esta información que
+ha recibido,
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-4
+00:27:12.760 --> 00:27:18.284
+entiendo que con esto completaríamos lo
+que es,
+
+78a81a9f-66cb-46bc-82d5-73e290b23e14-5
+00:27:18.284 --> 00:27:27.260
+independientemente después de lo que
+tengamos que analizar nosotros, no como.
+
+452756a2-8351-4662-a761-433bc2c1c578-0
+00:27:27.840 --> 00:27:31.666
+Como equipo, etcétera,
+la última sesión de Discovery de los
+
+452756a2-8351-4662-a761-433bc2c1c578-1
+00:27:31.666 --> 00:27:36.513
+cubos y que posteriormente nosotros ya
+tenemos esa información y lo podemos
+
+452756a2-8351-4662-a761-433bc2c1c578-2
+00:27:36.513 --> 00:27:39.575
+analizar, etcétera.
+¿Corregirme si me equivoco,
+
+452756a2-8351-4662-a761-433bc2c1c578-3
+00:27:39.575 --> 00:27:43.402
+no que puede haber por supuesto alguna
+pregunta específica,
+
+452756a2-8351-4662-a761-433bc2c1c578-4
+00:27:43.402 --> 00:27:46.590
+volverte a contactar directamente por
+decir, Oye,
+
+452756a2-8351-4662-a761-433bc2c1c578-5
+00:27:46.590 --> 00:27:50.864
+Explícame esto en detalle y tal,
+pero digamos a nivel global y con
+
+452756a2-8351-4662-a761-433bc2c1c578-6
+00:27:50.864 --> 00:27:54.371
+explicación, etcétera,
+sería la la sesión de cubos que
+
+452756a2-8351-4662-a761-433bc2c1c578-7
+00:27:54.371 --> 00:27:55.519
+necesitábamos, no?
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-0
+00:27:56.240 --> 00:27:59.301
+Sí, a ver,
+pensaba básicamente que el modelo de
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-1
+00:27:59.301 --> 00:28:02.808
+médico urbano y también no sé si alguien,
+José o Mira,
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-2
+00:28:02.808 --> 00:28:07.591
+tenéis un poco más pequeño como Ángel.
+Vale, es cuando tú creas un modelo.
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-3
+00:28:07.591 --> 00:28:10.589
+Básicamente es tanto en tablas, trabajo,
+vale,
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-4
+00:28:10.589 --> 00:28:15.499
+entonces las tablas que definamos vale,
+tienen que tener un modelo racional,
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-5
+00:28:15.499 --> 00:28:18.943
+por así decirlo,
+y luego el cubo que tiene ese modelo
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-6
+00:28:18.943 --> 00:28:22.451
+definido, vale,
+se relaciona con diferentes tablas que
+
+b440dc8b-2adb-45e5-ae9b-26ccce99d267-7
+00:28:22.451 --> 00:28:25.640
+que que usan el negocio. Vale,
+y aquí es un poco.
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-0
+00:28:27.040 --> 00:28:31.252
+Indicaros que las métricas básicamente
+tienen que ser las mismas,
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-1
+00:28:31.252 --> 00:28:36.485
+no podemos salirnos de la guía y demás.
+¿Esto lo dije hace un principio e incluso
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-2
+00:28:36.485 --> 00:28:40.952
+en la parte de de cuando estáis
+analizando el código están auditadas,
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-3
+00:28:40.952 --> 00:28:44.079
+vale, o sea,
+significa que no podríamos tocar la
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-4
+00:28:44.079 --> 00:28:48.227
+definición como tal? Vale,
+y esto es algo que yo pongo en juegos
+
+ba578366-e959-4b3d-a1e0-5e3f5ed042ea-5
+00:28:48.227 --> 00:28:52.440
+porque esto es mandatorio,
+vale porque los cambios de plataforma.
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-0
+00:28:52.800 --> 00:28:57.931
+Para solventar este este este scope que
+es la parte analítica que está dotada,
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-1
+00:28:57.931 --> 00:29:01.763
+o sea aquí auditan procesos,
+capa gold y analítico. ¿Vale,
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-2
+00:29:01.763 --> 00:29:06.829
+y además todo lo que tiene que ver con el
+proceso de gestión de cambio, vale,
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-3
+00:29:06.829 --> 00:29:11.181
+pasa subidas a desarrollo,
+calidad y producción, vale, quién toca,
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-4
+00:29:11.181 --> 00:29:15.338
+qué y qué más se sube?
+Entonces el analítico Este es el que más
+
+5b345b79-0a71-4f09-bdc9-18f42efe043a-5
+00:29:15.338 --> 00:29:20.080
+sensible es, tal y como estaba definido,
+todo el ámbito de de auditoría.
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-0
+00:29:21.720 --> 00:29:27.325
+No podríamos ni cambiar los nombres,
+tiene que ser exactamente igual, vale,
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-1
+00:29:27.325 --> 00:29:32.488
+y cuando da igual igual vale.
+Luego el el que a nivel de arquitectura
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-2
+00:29:32.488 --> 00:29:37.725
+me tendrías que decir espera,
+se ha ido que a nivel de arquitectura me
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-3
+00:29:37.725 --> 00:29:41.635
+tendrías que comentar y revisar más la
+arquitectura,
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-4
+00:29:41.635 --> 00:29:44.954
+pero aquí a nivel ya más funcional y
+tripas,
+
+5c9a76c7-51d8-4b23-ba51-477a59e3a1e9-5
+00:29:44.954 --> 00:29:50.560
+os digo que la definición de cada
+elemento tiene que ser exactamente igual.
+
+ce175f9c-794e-48ff-80b8-9fc8e7b0b248-0
+00:29:51.320 --> 00:29:57.592
+Vale para facilitar luego el tránsito y
+el cambio al al nuevo sistema. ¿Vale,
+
+ce175f9c-794e-48ff-80b8-9fc8e7b0b248-1
+00:29:57.592 --> 00:30:02.739
+vale? Y hay una pregunta.
+Y hay una pregunta clara que tenemos.
+
+ce175f9c-794e-48ff-80b8-9fc8e7b0b248-2
+00:30:02.739 --> 00:30:07.001
+Obviamente,
+a nivel de arquitectura es como pensando
+
+ce175f9c-794e-48ff-80b8-9fc8e7b0b248-3
+00:30:07.001 --> 00:30:12.952
+en el comisionamiento del cubo,
+que es lo que reemplazaría básicamente el
+
+ce175f9c-794e-48ff-80b8-9fc8e7b0b248-4
+00:30:12.952 --> 00:30:14.320
+cubo exactamente.
+
+afcd5ba1-ff56-46fb-bb30-2a67b37b18fe-0
+00:30:21.360 --> 00:30:28.115
+Hola, sí, pregunta. De hecho,
+no retórica pensando en el cubo que que
+
+afcd5ba1-ff56-46fb-bb30-2a67b37b18fe-1
+00:30:28.115 --> 00:30:32.651
+sería lo que reemplaza.
+Eso no dentro del GFP,
+
+afcd5ba1-ff56-46fb-bb30-2a67b37b18fe-2
+00:30:32.651 --> 00:30:40.758
+lo que es el almacenamiento de los datos
+y el acceso será a través de de Big Query,
+
+afcd5ba1-ff56-46fb-bb30-2a67b37b18fe-3
+00:30:40.758 --> 00:30:46.838
+y lo que es procesamiento de ese cubo,
+o sea llegar a tenerlo,
+
+afcd5ba1-ff56-46fb-bb30-2a67b37b18fe-4
+00:30:46.838 --> 00:30:50.120
+es a través de una combinación de.
+
+0511992b-83c9-4599-a728-94719638fb12-0
+00:30:50.640 --> 00:30:55.456
+Dataproc y Airflu para orquestarlo.
+Y respecto a lo que decías, Pablo,
+
+0511992b-83c9-4599-a728-94719638fb12-1
+00:30:55.456 --> 00:31:00.543
+de que no se tienen que cambiar las las
+métricas, sí lo tenemos en cuenta.
+
+0511992b-83c9-4599-a728-94719638fb12-2
+00:31:00.543 --> 00:31:06.106
+He tenido un micro corto y me he caído.
+¿No sé si alguno te habrá dicho algo, Eh?
+
+0511992b-83c9-4599-a728-94719638fb12-3
+00:31:06.106 --> 00:31:11.058
+Pero lo teníamos en cuenta y De hecho,
+dentro de lo que es el School del
+
+0511992b-83c9-4599-a728-94719638fb12-4
+00:31:11.058 --> 00:31:14.517
+proyecto,
+como lo que vamos a hacer es un lift and
+
+0511992b-83c9-4599-a728-94719638fb12-5
+00:31:14.517 --> 00:31:16.960
+sí, se supone, al final va a ser un.
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-0
+00:31:17.680 --> 00:31:23.367
+Lo que tengáis es lo que va a haber,
+así que en el sentido de cambios no debe
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-1
+00:31:23.367 --> 00:31:28.252
+haber un problema. ¿Vale,
+qué has contestado, Juan Carlos? Sí, sí,
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-2
+00:31:28.252 --> 00:31:32.044
+De hecho,
+creo que era la la la intención hoy desde
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-3
+00:31:32.044 --> 00:31:36.856
+el comienzo. Sin embargo,
+luego la ubicación del modelo semántico
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-4
+00:31:36.856 --> 00:31:40.793
+era el otro que también conversábamos hoy,
+Pablo, no,
+
+9d4dd677-61f9-4ef8-835c-dc31756046d9-5
+00:31:40.793 --> 00:31:43.200
+que era un poco tu duda entonces.
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-0
+00:31:44.320 --> 00:31:48.669
+A ver, yo tengo,
+tengo muy claro que tiene que haber un
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-1
+00:31:48.669 --> 00:31:52.320
+modelo analítico que sustente todo esto.
+Vale,
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-2
+00:31:52.320 --> 00:31:56.515
+si no lo tenemos va a ser complicado el
+cambio, vale,
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-3
+00:31:56.515 --> 00:32:02.341
+al final el modelo que vamos a seguir va
+a ser lo mismo que haya definido.
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-4
+00:32:02.341 --> 00:32:07.701
+O sea que entonces sí, sí, sí, sí,
+entiendo que es es como tú dices,
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-5
+00:32:07.701 --> 00:32:13.216
+es decir, coger lo que hay,
+moverlo y que sea lo eso es una foto fiel,
+
+88b7a9ee-acee-4da9-a999-67ef932e84fe-6
+00:32:13.216 --> 00:32:13.759
+hombre.
+
+7faf1911-1cb6-4d03-8339-3e83a19638d7-0
+00:32:14.120 --> 00:32:19.512
+Siempre con la textura y vuestras botas a
+nivel ecosistema Google,
+
+7faf1911-1cb6-4d03-8339-3e83a19638d7-1
+00:32:19.512 --> 00:32:25.628
+pero que tenga que ser muy fiel a lo que
+a a lo que tengamos. O sea, o sea,
+
+7faf1911-1cb6-4d03-8339-3e83a19638d7-2
+00:32:25.628 --> 00:32:30.939
+de verdad va a ser tan, tan,
+tan fiel como que va a ser lo mismo.
+
+7faf1911-1cb6-4d03-8339-3e83a19638d7-3
+00:32:30.939 --> 00:32:35.929
+Vale que aquí al final,
+al final el objetivo que tenemos es 1
+
+7faf1911-1cb6-4d03-8339-3e83a19638d7-4
+00:32:35.929 --> 00:32:41.080
+entender funcionalmente qué es lo que
+significan para vosotros.
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-0
+00:32:41.800 --> 00:32:45.818
+Vuestras partes de lo que es un ticket,
+lo que es una apuesta,
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-1
+00:32:45.818 --> 00:32:50.920
+lo que es el cubo que es cada parte vale
+identificar cada una de las partes que
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-2
+00:32:50.920 --> 00:32:55.512
+tenemos nuestro la voz luego en en
+offline es entender el código que ya
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-3
+00:32:55.512 --> 00:32:59.403
+construir eso y siguiente paso en en en
+modo implementación.
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-4
+00:32:59.403 --> 00:33:04.569
+¿Cuando acabemos todo este Discovery va a
+ser coger todo ese código que tenéis y
+
+fa4e7145-4e2c-4142-a2a3-78bde4f9d5cf-5
+00:33:04.569 --> 00:33:07.440
+muy entre comillas,
+pero realmente será así?
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-0
+00:33:07.720 --> 00:33:11.335
+Traducirlo. Es decir,
+dentro de lo que es el código,
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-1
+00:33:11.335 --> 00:33:14.745
+hay cosas específicas de data bricks,
+obviamente,
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-2
+00:33:14.745 --> 00:33:20.134
+que tendrán que ser sustituidas por cosas
+específicas de pues o data pro o big
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-3
+00:33:20.134 --> 00:33:24.636
+query, dependiendo de en qué punto.
+También si es almacenamiento,
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-4
+00:33:24.636 --> 00:33:30.093
+va a ser big query, si es procesamiento,
+va a ser dataproc, si es orquestación,
+
+9ea2703a-5a87-4377-b87f-cdfa9b0c15ac-5
+00:33:30.093 --> 00:33:34.800
+va a ser airfru man assistance for for
+ever, pero bueno, entenderme.
+
+adacdbe3-86f1-4b45-b14b-6cc8ccdade94-0
+00:33:36.080 --> 00:33:41.321
+¿Ahora lo que te digo,
+lo que lo que haya actualmente definido,
+
+adacdbe3-86f1-4b45-b14b-6cc8ccdade94-1
+00:33:41.321 --> 00:33:47.709
+es lo que va a haber definido en en el
+concepto más amplio de la frase ya una
+
+adacdbe3-86f1-4b45-b14b-6cc8ccdade94-2
+00:33:47.709 --> 00:33:54.752
+una consulta que teníamos De hecho, bueno,
+sobre todo Pablo es, digamos, por ejemplo,
+
+adacdbe3-86f1-4b45-b14b-6cc8ccdade94-3
+00:33:54.752 --> 00:34:00.404
+la la herramienta de reporting que
+tenemos ahora es Power break y en
+
+adacdbe3-86f1-4b45-b14b-6cc8ccdade94-4
+00:34:00.404 --> 00:34:03.680
+principio tendría que seguir siendo, no?
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-0
+00:34:06.520 --> 00:34:09.997
+Sin embargo,
+hoy este estos informes de Power Bi se
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-1
+00:34:09.997 --> 00:34:13.943
+conectan al cubo.
+Pero no es lo único que que usa negocio.
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-2
+00:34:13.943 --> 00:34:17.622
+Por ejemplo,
+entiendo que hay equipos que usan también
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-3
+00:34:17.622 --> 00:34:21.099
+el DAX Studio que se conectan al cubo
+directamente,
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-4
+00:34:21.099 --> 00:34:26.048
+como lo ha hecho Pablo ahora en el en el
+digamos en lo que ha compartido.
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-5
+00:34:26.048 --> 00:34:30.396
+¿También se usa Excel?
+Bueno y equipos que usan Excel. Entonces,
+
+84974b3e-6194-4db2-9cd8-d14a7f816132-6
+00:34:30.396 --> 00:34:31.600
+si bien es cierto.
+
+686c1635-9bc8-4bae-ac25-555081a041b4-0
+00:34:32.320 --> 00:34:37.496
+Vamos a hacer esta migración y tiene que
+ser exactamente lo mismo.
+
+686c1635-9bc8-4bae-ac25-555081a041b4-1
+00:34:37.496 --> 00:34:43.290
+En principio esto debería ser lo más
+transparente para el usuario posible.
+
+686c1635-9bc8-4bae-ac25-555081a041b4-2
+00:34:43.290 --> 00:34:48.466
+Entonces aquí aquí ya depende de de de la
+herramienta en cuestión.
+
+686c1635-9bc8-4bae-ac25-555081a041b4-3
+00:34:48.466 --> 00:34:52.020
+Con DAX Studio no lo sé porque no lo
+conozco.
+
+686c1635-9bc8-4bae-ac25-555081a041b4-4
+00:34:52.020 --> 00:34:57.814
+Entonces no sé si tendrá un conector
+nativo para big Query o tendrá alguna
+
+686c1635-9bc8-4bae-ac25-555081a041b4-5
+00:34:57.814 --> 00:34:59.360
+cosa. Lo desconozco.
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-0
+00:35:00.320 --> 00:35:06.061
+¿Respecto a Excel por tu es de bigquery
+siempre te puedes siempre siempre te vas
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-1
+00:35:06.061 --> 00:35:11.874
+a poder descargar ficheros CSV que luego
+los puedes abrir con Excel sin problema,
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-2
+00:35:11.874 --> 00:35:17.261
+lo que no entiendo que sí que por power
+Power query creo que se llamaba no?
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-3
+00:35:17.261 --> 00:35:20.876
+Sí que puedes hacer una conexión con con
+bigquery,
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-4
+00:35:20.876 --> 00:35:25.838
+entonces entiendo que por ahí también se
+puede descargar información.
+
+4242b4c3-d444-434e-bcf5-c35085ec1bbc-5
+00:35:25.838 --> 00:35:28.320
+Lo único es que hay que definir el.
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-0
+00:35:29.360 --> 00:35:33.656
+¿Cómo se descarga? Quiero decir,
+dentro de la configuración de conexión
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-1
+00:35:33.656 --> 00:35:36.878
+con bizcore,
+Tú te puedes autenticar vía credenciales
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-2
+00:35:36.878 --> 00:35:41.115
+de usuario o vía service account. Vale,
+entonces cada cosa tiene su su
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-3
+00:35:41.115 --> 00:35:43.740
+intrynculis.
+Si es por una service account,
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-4
+00:35:43.740 --> 00:35:47.201
+pues lógicamente,
+si hay que darla de alta en GCP hay que
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-5
+00:35:47.201 --> 00:35:51.080
+darle los permisos necesarios para que
+vea los datos requeridos.
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-6
+00:35:51.080 --> 00:35:55.377
+Si es por usuario, es lo mismo,
+solo que te saltas la parte de crear la
+
+76305d78-bbf0-4da7-b4e2-e6b0e04f50ff-7
+00:35:55.377 --> 00:35:58.479
+service account porque es un usuario que
+ya existe.
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-0
+00:35:58.920 --> 00:36:04.483
+Pero tiene que ser un usuario que esté
+dado de alta en GCP con los permisos
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-1
+00:36:04.483 --> 00:36:08.216
+necesarios para visualizar los datos que
+requiera.
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-2
+00:36:08.216 --> 00:36:13.560
+Y ahí ya lo que te digo depende también
+de El la conexión de El cliente.
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-3
+00:36:13.560 --> 00:36:18.318
+Cómo se haga por poner,
+por centrar un poco el tiro en cosas que
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-4
+00:36:18.318 --> 00:36:24.028
+que todos conocemos. Power B, por ejemplo,
+con Big Query se puede conectar de
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-5
+00:36:24.028 --> 00:36:28.054
+diferentes maneras.
+Puedes pasarle tus credenciales de
+
+2c2fa578-6fb6-4121-b06a-82b4cdec5af5-6
+00:36:28.054 --> 00:36:28.640
+usuario.
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-0
+00:36:29.120 --> 00:36:33.459
+O puedes pasar a las credenciales de una
+service sacado que no deja de ser pegar
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-1
+00:36:33.459 --> 00:36:37.315
+un J son que tiene la descripción de las
+claves de esa service account.
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-2
+00:36:37.315 --> 00:36:41.172
+Esto no suele ser muy seguro,
+porque entonces al final acaba habiendo j
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-3
+00:36:41.172 --> 00:36:45.672
+son esto sí, J son por ahí desperdigados,
+etcétera. No suele ser la mejor práctica,
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-4
+00:36:45.672 --> 00:36:48.618
+aunque se hace,
+lo suyo sería utilizar credenciales de
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-5
+00:36:48.618 --> 00:36:53.065
+usuario y luego adicionalmente tienes dos
+métodos de conexión que es directa e por
+
+50d42370-46a9-4bf4-a99a-98822dbcc5a4-6
+00:36:53.065 --> 00:36:53.440
+import.
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-0
+00:36:53.720 --> 00:36:58.584
+Que esto, bueno, ya lo conocéis,
+es hacer la query directamente contra bit
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-1
+00:36:58.584 --> 00:37:03.773
+query con esas creencias que se hayan
+configurado, ya sea en vivo o programado.
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-2
+00:37:03.773 --> 00:37:08.508
+Y luego ya entraría la parte de GFP,
+que es el hecho de eso, de de vale.
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-3
+00:37:08.508 --> 00:37:13.891
+Ese usuario que se está conectando que ha
+iniciado sesión en Power BI en Power BIY
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-4
+00:37:13.891 --> 00:37:17.847
+tiene el conector dado de alta de hace
+una petición vía API.
+
+ff3df182-0f16-46f4-949e-0efc6c102e95-5
+00:37:17.847 --> 00:37:21.480
+¿A todo esto lógicamente abstracto para
+el usuario, EH?
+
+f4df83c2-7114-4c74-8162-89adde031515-0
+00:37:21.920 --> 00:37:26.815
+Pero hace una petición vía API a el
+cliente de bitsquery en GCP.
+
+f4df83c2-7114-4c74-8162-89adde031515-1
+00:37:26.815 --> 00:37:31.108
+Lo primero que se comprueba va a ser
+permisos, es decir,
+
+f4df83c2-7114-4c74-8162-89adde031515-2
+00:37:31.108 --> 00:37:36.455
+lo que os decía de ese usuario.
+Está dado de alta en G c P por I a M y
+
+f4df83c2-7114-4c74-8162-89adde031515-3
+00:37:36.455 --> 00:37:42.254
+tiene los roles de Bigquery Job user y
+Bisquery data Viewer y el de Metadata
+
+f4df83c2-7114-4c74-8162-89adde031515-4
+00:37:42.254 --> 00:37:46.999
+Viewer si lo necesita.
+También se valida que ese usuario está,
+
+f4df83c2-7114-4c74-8162-89adde031515-5
+00:37:46.999 --> 00:37:50.840
+se recogen datos y se devuelven así en en
+esencia.
+
+a4528610-86e5-40b0-b156-8a764313e5ad-0
+00:37:51.480 --> 00:37:54.962
+¿Entonces,
+respecto a la transparencia que comentas,
+
+a4528610-86e5-40b0-b156-8a764313e5ad-1
+00:37:54.962 --> 00:37:59.101
+esa era transparente?
+Al margen de hacer algunos cambios en la
+
+a4528610-86e5-40b0-b156-8a764313e5ad-2
+00:37:59.101 --> 00:38:03.372
+configuración del conector,
+siempre y cuando exista ese conector
+
+a4528610-86e5-40b0-b156-8a764313e5ad-3
+00:38:03.372 --> 00:38:07.971
+darks Studio, lo desconozco.
+Es que probablemente darks estudio es el
+
+a4528610-86e5-40b0-b156-8a764313e5ad-4
+00:38:07.971 --> 00:38:08.760
+que más nos.
+
+3c9c9766-95ea-4ed2-9ff8-403250922a54-0
+00:38:09.960 --> 00:38:13.032
+Es nuestra duda mayor,
+por no decir nos preocupa,
+
+3c9c9766-95ea-4ed2-9ff8-403250922a54-1
+00:38:13.032 --> 00:38:17.825
+pero está clarísimo que Power BI sí que
+puede conectarse a a Big Query Excel.
+
+3c9c9766-95ea-4ed2-9ff8-403250922a54-2
+00:38:17.825 --> 00:38:22.311
+También entiendo que a través de otras
+fuentes de O d b ser por ejemplo,
+
+3c9c9766-95ea-4ed2-9ff8-403250922a54-3
+00:38:22.311 --> 00:38:26.859
+que es que es lo que siempre he entendido,
+pero el tema es el tax Studio.
+
+3c9c9766-95ea-4ed2-9ff8-403250922a54-4
+00:38:26.859 --> 00:38:31.960
+¿Eso sería que sería conectar entonces al
+modelo semántico que reside en Power BI?
+
+7a4b6e0d-12b9-4cdb-91c1-a3fa26097f1a-0
+00:38:33.800 --> 00:38:37.070
+Pablo, te estás desmonteandote digo,
+es que no. Sí,
+
+7a4b6e0d-12b9-4cdb-91c1-a3fa26097f1a-1
+00:38:37.070 --> 00:38:42.352
+es que veo que estás comentando cosas que
+a nivel de negocio no se van a encantar y
+
+7a4b6e0d-12b9-4cdb-91c1-a3fa26097f1a-2
+00:38:42.352 --> 00:38:47.069
+yo lo digo ahora para ponernos, vamos,
+ahora no puedo decir que se mata el
+
+7a4b6e0d-12b9-4cdb-91c1-a3fa26097f1a-3
+00:38:47.069 --> 00:38:52.288
+cuello para descargar ficheros en la casa.
+Están acostumbrados a tener una entrada
+
+7a4b6e0d-12b9-4cdb-91c1-a3fa26097f1a-4
+00:38:52.288 --> 00:38:57.319
+única de datos donde pueden coger las
+tablas de un modelo y consumirlas. ¿Vale?
+
+d28ce6e8-918f-4fa0-b381-fb932e0f1ff2-0
+00:38:58.160 --> 00:39:03.781
+Lo digo porque tenemos 190 entre 190 y
+200 usuarios que consumen la parte
+
+d28ce6e8-918f-4fa0-b381-fb932e0f1ff2-1
+00:39:03.781 --> 00:39:08.187
+analítica. Vale,
+entonces creo que es más sencillo darles
+
+d28ce6e8-918f-4fa0-b381-fb932e0f1ff2-2
+00:39:08.187 --> 00:39:13.352
+la misma flexibilidad antes de cambiarlas.
+Forma de uso de trabajo.
+
+d28ce6e8-918f-4fa0-b381-fb932e0f1ff2-3
+00:39:13.352 --> 00:39:18.442
+Vale que luego haya que hacer mejoras.
+Estaciones de cambios bien,
+
+d28ce6e8-918f-4fa0-b381-fb932e0f1ff2-4
+00:39:18.442 --> 00:39:23.759
+pero la gente que se conecta a austen se
+conecta a un modelo tabular.
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-0
+00:39:24.120 --> 00:39:29.317
+¿Vale moet aula significa que puede ser
+en Power Bay o puede ser en un servicio
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-1
+00:39:29.317 --> 00:39:33.539
+en azure o donde sea, EH?
+Entonces aquí el scope es lo que hacen
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-2
+00:39:33.539 --> 00:39:36.592
+bien, es un league así es decir,
+cogemos esto,
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-3
+00:39:36.592 --> 00:39:41.335
+lo vamos a un sitio y marcamos la misma
+estructura de información. Vale,
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-4
+00:39:41.335 --> 00:39:45.687
+YY entonces el usuario se conectará en
+vez de a la cadena que son,
+
+a0b67bdc-a83b-4f5e-b4a2-b5b18262257c-5
+00:39:45.687 --> 00:39:50.560
+a a la cadena que son BYY se y su
+información básicamente a nivel informe.
+
+f05452ab-80c7-4be2-86ce-d42795a873af-0
+00:39:50.800 --> 00:39:56.675
+No cambia si los cambios son iguales.
+No hay un impacto a nivel de negocio ni
+
+f05452ab-80c7-4be2-86ce-d42795a873af-1
+00:39:56.675 --> 00:40:00.968
+de usabilidad,
+sino que tiene una plataforma exactamente
+
+f05452ab-80c7-4be2-86ce-d42795a873af-2
+00:40:00.968 --> 00:40:04.810
+desigual.
+El eso es un poco lo que te digo depende
+
+f05452ab-80c7-4be2-86ce-d42795a873af-3
+00:40:04.810 --> 00:40:09.480
+de justamente si soporta esa conexión o
+no. Si hombre, a ver,
+
+f05452ab-80c7-4be2-86ce-d42795a873af-4
+00:40:09.480 --> 00:40:15.506
+Excel soporta conexiones contra modelos
+regulares, vale, entonces sí, un power.
+
+f05452ab-80c7-4be2-86ce-d42795a873af-5
+00:40:15.506 --> 00:40:19.800
+¿Ahí esto soporta con eso encontrar un
+boda tabular? Sí.
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-0
+00:40:20.440 --> 00:40:25.800
+La definición de un más somático que
+conecte dieta contra B query también,
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-1
+00:40:25.800 --> 00:40:30.588
+pero no pensemos que un usuario se
+conectaba con este era B query.
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-2
+00:40:30.588 --> 00:40:36.091
+¿Yo creo que eso no es la aproximación,
+vale? Lo digo francamente porque no,
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-3
+00:40:36.091 --> 00:40:41.379
+eso no lo veo de aquí a corto plazo,
+no lo veo a muy largo plazo veremos,
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-4
+00:40:41.379 --> 00:40:46.096
+pero a corto no lo veo. ¿Vale?
+¿El consumo básicamente siempre es
+
+ebda4f86-33a1-4600-aec6-69f8f3f77023-5
+00:40:46.096 --> 00:40:47.240
+analítico, vale?
+
+c2ae82c1-c2d8-495d-8fbf-b115f7e9c9e8-0
+00:40:48.320 --> 00:40:55.349
+Y esto es así y tendrá que ser un modelo
+con Direct. Seguramente bien,
+
+c2ae82c1-c2d8-495d-8fbf-b115f7e9c9e8-1
+00:40:55.349 --> 00:41:02.477
+vale para eso lo veremos. Pero bueno,
+vale, digo, pues no sé si tenéis.
+
+c2ae82c1-c2d8-495d-8fbf-b115f7e9c9e8-2
+00:41:02.477 --> 00:41:10.695
+No tenéis más dudas y más cuestiones de
+los permisos que comentamos hoy por teams,
+
+c2ae82c1-c2d8-495d-8fbf-b115f7e9c9e8-3
+00:41:10.695 --> 00:41:17.130
+que que sé que después tuvisteis ahí
+interacción entre vosotros,
+
+c2ae82c1-c2d8-495d-8fbf-b115f7e9c9e8-4
+00:41:17.130 --> 00:41:20.199
+Juan Carlos y Miguel, etcétera.
+
+b5254818-980b-4ae2-a29a-be43066272a6-0
+00:41:21.920 --> 00:41:27.230
+¿Algo que comentar o quedó resuelto?
+Necesitamos algo más de eso, de eso.
+
+b5254818-980b-4ae2-a29a-be43066272a6-1
+00:41:27.230 --> 00:41:30.890
+Yo bueno,
+Juan Carlos ya lo sabe porque está en la
+
+b5254818-980b-4ae2-a29a-be43066272a6-2
+00:41:30.890 --> 00:41:34.550
+conversación,
+pero estoy hablando con un compañero
+
+b5254818-980b-4ae2-a29a-be43066272a6-3
+00:41:34.550 --> 00:41:39.573
+vuestro de codere para intentar
+solucionarlo. De momento Juan Carlos,
+
+b5254818-980b-4ae2-a29a-be43066272a6-4
+00:41:39.573 --> 00:41:42.946
+no he visto form,
+estoy haciendo pruebas y no,
+
+b5254818-980b-4ae2-a29a-be43066272a6-5
+00:41:42.946 --> 00:41:48.184
+no llego a para la parte de Databrics y
+segunda cosa de tema de accesos.
+
+b5254818-980b-4ae2-a29a-be43066272a6-6
+00:41:48.184 --> 00:41:50.840
+¿Nos podrías dar permiso Juan Carlos?
+
+70e2904e-581e-450a-b7b3-35382c944ac6-0
+00:41:51.240 --> 00:41:57.078
+Para descargar la grabación de la sesión
+del miércoles y cuando esté disponible
+
+70e2904e-581e-450a-b7b3-35382c944ac6-1
+00:41:57.078 --> 00:42:02.478
+esta la de la de hoy. ¿Vale, sí,
+De hecho las voy a subir al grupo, vale?
+
+70e2904e-581e-450a-b7b3-35382c944ac6-2
+00:42:02.478 --> 00:42:07.806
+Las grabaciones de hoy de hoy, vale.
+Respecto a lo de data bricks igual,
+
+70e2904e-581e-450a-b7b3-35382c944ac6-3
+00:42:07.806 --> 00:42:12.038
+y lo voy a decir,
+pero me me acuerdo que en algún momento
+
+70e2904e-581e-450a-b7b3-35382c944ac6-4
+00:42:12.038 --> 00:42:17.658
+hubo un problema similar y una solución
+rápida para este caso específico era
+
+70e2904e-581e-450a-b7b3-35382c944ac6-5
+00:42:17.658 --> 00:42:18.680
+agregar algún.
+
+9248921c-7e32-469a-a61c-81af0081a097-0
+00:42:20.040 --> 00:42:24.477
+¿Algún redireccionamiento dentro de la
+del archivo host?
+
+9248921c-7e32-469a-a61c-81af0081a097-1
+00:42:24.477 --> 00:42:30.160
+Que lo lo se lo voy a mencionar a a
+Tristán y por último en la parte del
+
+9248921c-7e32-469a-a61c-81af0081a097-2
+00:42:30.160 --> 00:42:34.441
+Código ya está, como les digo,
+está subida a al grupo,
+
+9248921c-7e32-469a-a61c-81af0081a097-3
+00:42:34.441 --> 00:42:38.334
+vale a una carpeta, vale, vale, perfecto.
+¿O sea,
+
+9248921c-7e32-469a-a61c-81af0081a097-4
+00:42:38.334 --> 00:42:44.406
+la parte devops nos olvidamos porque el
+código lo tenemos no descargado YY la
+
+9248921c-7e32-469a-a61c-81af0081a097-5
+00:42:44.406 --> 00:42:47.520
+azul es lo que estamos investigando, no?
+
+264c233e-d213-4e65-bed2-c1959b329a86-0
+00:42:48.880 --> 00:42:51.200
+Sí,
+es el databrex el que estamos
+
+264c233e-d213-4e65-bed2-c1959b329a86-1
+00:42:51.200 --> 00:42:54.613
+investigando,
+que digamos que lo más importante y
+
+264c233e-d213-4e65-bed2-c1959b329a86-2
+00:42:54.613 --> 00:42:59.186
+urgente realmente es el código.
+El databrickse probablemente venga
+
+264c233e-d213-4e65-bed2-c1959b329a86-3
+00:42:59.186 --> 00:43:03.281
+después como una,
+como una forma de ir validando después de
+
+264c233e-d213-4e65-bed2-c1959b329a86-4
+00:43:03.281 --> 00:43:08.058
+haber entendido el código o revisar,
+no validando, pero revisar este.
+
+264c233e-d213-4e65-bed2-c1959b329a86-5
+00:43:08.058 --> 00:43:11.812
+¿Cómo se mapea eso en los databrics?
+¿Estupendo, vale?
+
+264c233e-d213-4e65-bed2-c1959b329a86-6
+00:43:11.812 --> 00:43:17.000
+Y otra cosita que que es que era un poco
+aparte de la reunión de hoy, pero.
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-0
+00:43:17.560 --> 00:43:22.733
+Que a priori queda más para el equipo de
+infra que se mueva con Juan Carlos,
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-1
+00:43:22.733 --> 00:43:27.234
+Digamos de nuestro equipo con Juan Carlos
+García, Todo lo que sea.
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-2
+00:43:27.234 --> 00:43:30.593
+Lo comentamos también el lunes en la
+reunión, Eh,
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-3
+00:43:30.593 --> 00:43:35.229
+para anticipar lo que sea necesario,
+no para la migración posterior.
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-4
+00:43:35.229 --> 00:43:39.596
+¿Supuesto que a lo mejor es un tema que
+lleve cierto tiempo, EH?
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-5
+00:43:39.596 --> 00:43:44.299
+Cuando se haga el descubrimiento de la
+parte de Networking, etcétera,
+
+6bf987c9-bc6c-4242-8d81-11d3d43352e5-6
+00:43:44.299 --> 00:43:46.920
+tratamos de mover la conexión VPN para.
+
+6030eec3-3e5b-4346-8f26-61719e4954cb-0
+00:43:47.560 --> 00:43:54.478
+Para pensar en la migración posterior,
+que a lo mejor es un punto que puede
+
+6030eec3-3e5b-4346-8f26-61719e4954cb-1
+00:43:54.478 --> 00:44:00.760
+llevar en alguna ocasión un poquito más
+de tiempo. ¿Vale, entendido?
+
+6030eec3-3e5b-4346-8f26-61719e4954cb-2
+00:44:00.760 --> 00:44:07.497
+Y yo no sé si vemos alguna otra cosa por
+ahí. Ya aprovechando la reunión,
+
+6030eec3-3e5b-4346-8f26-61719e4954cb-3
+00:44:07.497 --> 00:44:13.688
+José Antonio, Perdón, Miguel Ángel,
+cualquier duda que tengamos no,
+
+6030eec3-3e5b-4346-8f26-61719e4954cb-4
+00:44:13.688 --> 00:44:15.600
+no se me ocurre nada.
+
+784426e3-522c-4a49-b07c-7aaa53ca8bca-0
+00:44:15.920 --> 00:44:22.139
+Ah, vale, no se me ocurre nada más ahora.
+Estupendo parece si De todos modos
+
+784426e3-522c-4a49-b07c-7aaa53ca8bca-1
+00:44:22.139 --> 00:44:28.924
+agendamos una el miércoles que viene para
+resolver alguna duda que haya respecto al
+
+784426e3-522c-4a49-b07c-7aaa53ca8bca-2
+00:44:28.924 --> 00:44:34.658
+Código. Cualquier cosa, sí,
+si quieres habías puesto reunión el lunes,
+
+784426e3-522c-4a49-b07c-7aaa53ca8bca-3
+00:44:34.658 --> 00:44:39.505
+si quieres igual la la mamamos al
+miércoles, mejor hay una,
+
+784426e3-522c-4a49-b07c-7aaa53ca8bca-4
+00:44:39.505 --> 00:44:45.239
+hay ahí déjame ver un ratillo y ahí ponía
+sobre el código por eso esa.
+
+b7f76db7-5c87-4efd-99d7-83f79626da66-0
+00:44:45.720 --> 00:44:51.816
+Yo entendía, pero eso cuidado,
+corregeme si me equivoco, sí, qué deseas.
+
+b7f76db7-5c87-4efd-99d7-83f79626da66-1
+00:44:51.816 --> 00:44:58.080
+No quiero decir que yo lo hablé con el
+equipo y que tenía un poco la A ver
+
+b7f76db7-5c87-4efd-99d7-83f79626da66-2
+00:44:58.080 --> 00:45:02.757
+reticencia, o sea,
+un poco la precaución de de no hacer
+
+b7f76db7-5c87-4efd-99d7-83f79626da66-3
+00:45:02.757 --> 00:45:09.605
+descubrimiento a lo mejor de una parte X
+que después no fuera necesario para para
+
+b7f76db7-5c87-4efd-99d7-83f79626da66-4
+00:45:09.605 --> 00:45:13.280
+lo que es el alcance concreto del
+proyecto.
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-0
+00:45:13.560 --> 00:45:18.001
+Pero después entendía que seguramente si
+era necesario,
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-1
+00:45:18.001 --> 00:45:22.045
+me parece José Antonio que que me lo
+habías dicho,
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-2
+00:45:22.045 --> 00:45:28.310
+que de alguna manera ahí sí que puede ser
+necesario entender bien este no este
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-3
+00:45:28.310 --> 00:45:34.021
+framework de código que tiene, no,
+y esto lo tenemos para el lunes. Sí,
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-4
+00:45:34.021 --> 00:45:39.731
+a ver con con lo que tenemos,
+con lo que nos ha compartido Juan Carlos.
+
+7a67aa3c-0c00-4b09-8591-d16fcefa91d1-5
+00:45:39.731 --> 00:45:41.000
+Es decir, lo lo.
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-0
+00:45:41.280 --> 00:45:46.477
+Los repos como tal, yo creo que ahí sí,
+sí podemos tener un poco más de
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-1
+00:45:46.477 --> 00:45:50.663
+información incluso,
+ya que ya que actualizado pues mucho
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-2
+00:45:50.663 --> 00:45:55.211
+mejor para nosotros.
+¿Vale esto esto para el lunes está bien o
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-3
+00:45:55.211 --> 00:46:00.336
+necesitamos un poquito más de tiempo?
+Lo que decía, a lo mejor Miguel,
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-4
+00:46:00.336 --> 00:46:06.255
+poner un un placeholder para el miércoles
+y tal o o el el lunes es está bien para
+
+25834c80-b424-41c7-bfd1-355f7ae02ef8-5
+00:46:06.255 --> 00:46:09.720
+bueno, si lo si lo ponen para miércoles,
+mejor.
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-0
+00:46:10.440 --> 00:46:14.420
+Sí, sí,
+yo yo me imagino que antes de necesitar
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-1
+00:46:14.420 --> 00:46:19.396
+un par de días veo que hay un workshop de
+11 a de 11 a una,
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-2
+00:46:19.396 --> 00:46:23.128
+pero esto lo va a llevar Juan Carlos
+García,
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-3
+00:46:23.128 --> 00:46:29.763
+no de algo de facturación que tenemos de
+otro lado y no quisiera tampoco perder
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-4
+00:46:29.763 --> 00:46:33.578
+eso.
+Les parecería bien de 1 a 2 el miércoles
+
+b638fcfa-86a7-4cfe-961b-3de3860cb4d6-5
+00:46:33.578 --> 00:46:38.720
+decidir vosotros ponerme nocional,
+yo voy a tratar de entrar.
+
+5ddb1820-bbc0-4519-9e52-e279238c8778-0
+00:46:39.560 --> 00:46:47.634
+Yo al menos creo que en media hora puedo,
+después tengo una, pero,
+
+5ddb1820-bbc0-4519-9e52-e279238c8778-1
+00:46:47.634 --> 00:46:54.864
+pero ponerme conmocionados,
+Dios a mí me viene bien. ¿Vale,
+
+5ddb1820-bbc0-4519-9e52-e279238c8778-2
+00:46:54.864 --> 00:47:01.010
+pues Pablo, a qué hora?
+De 1 a 2 el día miércoles,
+
+5ddb1820-bbc0-4519-9e52-e279238c8778-3
+00:47:01.010 --> 00:47:08.000
+el miércoles a ver, sí de 1 a 2 y 4 vale,
+entonces el el.
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-0
+00:47:08.520 --> 00:47:14.170
+Pues en un mundo ideal igual hasta no es
+necesaria esa reunión. No tenemos dudas,
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-1
+00:47:14.170 --> 00:47:18.167
+esto es maravilloso, YYY eso, EH, YY no,
+y también no sé,
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-2
+00:47:18.167 --> 00:47:21.544
+YY podemos escribir directamente en el
+chat, no,
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-3
+00:47:21.544 --> 00:47:27.125
+y si hacemos una especie de de resumen de
+las dudas que tengamos y ponemos en el
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-4
+00:47:27.125 --> 00:47:31.880
+chat y se va contestando no,
+o también si queréis avanzarlas un modo
+
+d1a1ac39-523a-4943-a13c-0d0a09bc8af7-5
+00:47:31.880 --> 00:47:36.360
+de resumen y ya las contestamos,
+me parece bien, sí, sí, sí, sí.
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-0
+00:47:38.480 --> 00:47:42.677
+¿Así es más ágil, Eh? ¿O sea,
+si tenéis dudas también con puntos,
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-1
+00:47:42.677 --> 00:47:45.985
+contestamos,
+y si llega un momento en que que dices
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-2
+00:47:45.985 --> 00:47:50.310
+algo más, pues regresamos, pero vamos,
+así es más ágil, no? Sí, sí,
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-3
+00:47:50.310 --> 00:47:55.589
+es lo que dejamos el hueco que reservado.
+¿Por si acaso hay alguna cosa que es muy
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-4
+00:47:55.589 --> 00:48:00.423
+compleja, que es necesario hablarla,
+pero si son cosas puntuales que con un
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-5
+00:48:00.423 --> 00:48:04.748
+mensaje que aclara, Pues bien,
+y ya si eso liberamos hueco y si no,
+
+bac6fe7a-a357-4b2f-885e-1591c961219b-6
+00:48:04.748 --> 00:48:06.719
+pues pues no va muy bien, vale?
+
+6c5785e2-c101-462d-b964-2504b1162afd-0
+00:48:08.480 --> 00:48:15.680
+De acuerdo,
+muchas gracias hasta luego Chao Chao Chao.

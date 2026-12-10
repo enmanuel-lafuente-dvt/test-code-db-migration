@@ -1,0 +1,333 @@
+trigger:
+  branches:
+    include:
+      - development
+      - sandbox
+      - production
+
+  paths:
+    include:
+      - CHANGELOG.md 
+
+pr:
+  branches:
+    include:
+      - development
+      - sandbox
+      - production
+  paths:
+    include:
+      - CHANGELOG.md
+       
+stages:
+- stage: toDevelopment
+  variables:
+    - group: OnDevelopment
+      
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/development')
+  jobs:
+  - job: development 
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+          
+    - checkout: self
+      fetchDepth: 0
+      persistCredentials: true 
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+    
+    - task: gitversion/setup@3 # crear e incluir l config de gitTool que se ajuste a la polica que se defina de semantic versioning y ramas o pasarlo por parametro en las variables
+      inputs:
+        preferLatestVersion: true
+      displayName: 'Install GitTools'
+
+    - task: gitversion/execute@3
+      displayName: 'Calculate SemVer'
+
+    - script: |
+        python -m pip install --upgrade pip setuptools wheel
+      displayName: 'Install build tools'
+
+    - script: |
+        echo "##[group]Obteniendo versión desde CHANGELOG.md"
+        VERSION=$(grep -Eo '^\#\# \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | sed -E 's/## \[([0-9]+\.[0-9]+\.[0-9]+)\]/\1/')
+        echo "Versión extraída: $VERSION"
+        echo "##vso[task.setvariable variable=PACKAGE_VERSION]$VERSION"
+        echo "##[endgroup]"
+      displayName: 'Extraer versión desde CHANGELOG.md'
+    
+    - script: |
+        echo "Usando versión: $(PACKAGE_VERSION)"
+        PACKAGE_VERSION=$(PACKAGE_VERSION) python setup.py bdist_wheel
+      displayName: 'Build wheel con versión del CHANGELOG with setup.py'
+
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI 
+    - script: |
+        echo "Showing contents of ~/.databrickscfg"
+        cat ~/.databrickscfg
+      displayName: "Check .databrickscfg File"  
+
+    - task: AzureCLI@2
+      displayName: copy to folder
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |          
+          OUTPUT=$(databricks fs cp ./dist/  "$(LIBRARY_DEVELOP_PATH)" --recursive) # control para no reemplazar la version anterior 
+          STATUS=$?
+          echo "$OUTPUT" 
+          if [ $STATUS -ne 0 ]; then
+            echo "ERROR: databricks fs cp failed with exit code $STATUS"
+            exit 1
+          fi
+
+          if echo "$OUTPUT" | grep -q "(skipped; already exists)"; then
+            echo "File was skipped because it already exists."
+            exit 1
+          else
+            echo "File copied ." # si ya existe y no ha habido ningun error no cotrolado , el fichero se copia 
+          fi 
+      
+        keepAzSessionActive: true
+    - script: |
+        git config user.name "Azure DevOps Agent"
+        git config user.email "AzureDevOpsBuildin@codere.com"
+        git tag -a "v$(GitVersion.SemVer)" -m "Release v$(GitVersion.SemVer)"
+        git push origin "v$(GitVersion.SemVer)"
+      displayName: 'Tag Git commit with version'
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/development'))     
+
+- stage: toQA
+  variables:
+    - group: OnPreproduction      
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/sandbox')
+  jobs:
+  - job: preproduction 
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+          
+    - checkout: self
+      fetchDepth: 0
+      persistCredentials: true 
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+    
+    - task: gitversion/setup@3 # crear e incluir l config de gitTool que se ajuste a la polica que se defina de semantic versioning y ramas o pasarlo por parametro en las variables
+      inputs:
+        preferLatestVersion: true
+      displayName: 'Install GitTools'
+
+    - task: gitversion/execute@3
+      displayName: 'Calculate SemVer'
+
+    - script: |
+        python -m pip install --upgrade pip setuptools wheel
+      displayName: 'Install build tools'
+
+    - script: |
+        echo "##[group]Obteniendo versión desde CHANGELOG.md"
+        VERSION=$(grep -Eo '^\#\# \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | sed -E 's/## \[([0-9]+\.[0-9]+\.[0-9]+)\]/\1/')
+        echo "Versión extraída: $VERSION"
+        echo "##vso[task.setvariable variable=PACKAGE_VERSION]$VERSION"
+        echo "##[endgroup]"
+      displayName: 'Extraer versión desde CHANGELOG.md'
+    
+    - script: |
+        echo "Usando versión: $(PACKAGE_VERSION)"
+        PACKAGE_VERSION=$(PACKAGE_VERSION) python setup.py bdist_wheel
+      displayName: 'Build wheel con versión del CHANGELOG with setup.py'
+
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI 
+    - script: |
+        echo "Showing contents of ~/.databrickscfg"
+        cat ~/.databrickscfg
+      displayName: "Check .databrickscfg File"  
+
+    - task: AzureCLI@2
+      displayName: copy to folder
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |          
+          OUTPUT=$(databricks fs cp ./dist/  "$(LIBRARY_DEVELOP_PATH)" --recursive) # control para no reemplazar la version anterior 
+          STATUS=$?
+          echo "$OUTPUT" 
+          if [ $STATUS -ne 0 ]; then
+            echo "ERROR: databricks fs cp failed with exit code $STATUS"
+            exit 1
+          fi
+
+          if echo "$OUTPUT" | grep -q "(skipped; already exists)"; then
+            echo "File was skipped because it already exists."
+            exit 1
+          else
+            echo "File copied ." # si ya existe y no ha habido ningun error no cotrolado , el fichero se copia 
+          fi 
+      
+        keepAzSessionActive: true
+    - script: |
+        git config user.name "Azure DevOps Agent"
+        git config user.email "AzureDevOpsBuildin@codere.com"
+        git tag -a "v$(GitVersion.SemVer)" -m "Release v$(GitVersion.SemVer)"
+        git push origin "v$(GitVersion.SemVer)"
+      displayName: 'Tag Git commit with version'
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/sandbox'))     
+- stage: toProduction
+  variables:
+    - group: OnProduction      
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/production')
+  jobs:
+  - job: preproduction 
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+          
+    - checkout: self
+      fetchDepth: 0
+      persistCredentials: true 
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+    
+    - task: gitversion/setup@3 # crear e incluir l config de gitTool que se ajuste a la polica que se defina de semantic versioning y ramas o pasarlo por parametro en las variables
+      inputs:
+        preferLatestVersion: true
+      displayName: 'Install GitTools'
+
+    - task: gitversion/execute@3
+      displayName: 'Calculate SemVer'
+
+    - script: |
+        python -m pip install --upgrade pip setuptools wheel
+      displayName: 'Install build tools'
+
+    - script: |
+        echo "##[group]Obteniendo versión desde CHANGELOG.md"
+        VERSION=$(grep -Eo '^\#\# \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | sed -E 's/## \[([0-9]+\.[0-9]+\.[0-9]+)\]/\1/')
+        echo "Versión extraída: $VERSION"
+        echo "##vso[task.setvariable variable=PACKAGE_VERSION]$VERSION"
+        echo "##[endgroup]"
+      displayName: 'Extraer versión desde CHANGELOG.md'
+    
+    - script: |
+        echo "Usando versión: $(PACKAGE_VERSION)"
+        PACKAGE_VERSION=$(PACKAGE_VERSION) python setup.py bdist_wheel
+      displayName: 'Build wheel con versión del CHANGELOG with setup.py'
+
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI 
+    - script: |
+        echo "Showing contents of ~/.databrickscfg"
+        cat ~/.databrickscfg
+      displayName: "Check .databrickscfg File"  
+
+    - task: AzureCLI@2
+      displayName: copy to folder
+      inputs:
+        azureSubscription: 'sc-dbx-pro-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |          
+          OUTPUT=$(databricks fs cp ./dist/  "$(LIBRARY_DEVELOP_PATH)" --recursive) # control para no reemplazar la version anterior 
+          STATUS=$?
+          echo "$OUTPUT" 
+          if [ $STATUS -ne 0 ]; then
+            echo "ERROR: databricks fs cp failed with exit code $STATUS"
+            exit 1
+          fi
+
+          if echo "$OUTPUT" | grep -q "(skipped; already exists)"; then
+            echo "File was skipped because it already exists."
+            exit 1
+          else
+            echo "File copied ." # si ya existe y no ha habido ningun error no cotrolado , el fichero se copia 
+          fi 
+      
+        keepAzSessionActive: true
+    - script: |
+        git config user.name "Azure DevOps Agent"
+        git config user.email "AzureDevOpsBuildin@codere.com"
+        git tag -a "v$(GitVersion.SemVer)" -m "Release v$(GitVersion.SemVer)"
+        git push origin "v$(GitVersion.SemVer)"
+      displayName: 'Tag Git commit with version'
+      condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/production'))      

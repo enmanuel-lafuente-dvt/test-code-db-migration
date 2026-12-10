@@ -1,0 +1,22 @@
+# This is a Databricks asset bundle definition for core.workflows.
+# The Databricks extension requires databricks.yml configuration file.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+bundle:
+  name: core.workflows
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-2693048863778335.15.azuredatabricks.net
+  qa:
+    mode: production 
+    workspace:
+       host: https://adb-557849606718384.4.azuredatabricks.net
+
+  prd:
+    mode: production
+    workspace:
+      host: https://adb-2363069581216123.3.azuredatabricks.net/

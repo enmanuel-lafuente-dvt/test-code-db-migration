@@ -1,0 +1,164 @@
+resources:
+  jobs:
+    wf_orch_playtech_migration_genbet:
+      name: wf_orch_playtech_migration_genbet
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        # ========================================
+        # PARALELO: 6 tablas en paralelo
+        # ========================================
+        - task_key: BONUS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/bonus
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BONUS_SILVER
+          depends_on:
+            - task_key: BONUS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/bonus
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: CAMPAIGNS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/campaigns
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CAMPAIGNS_SILVER
+          depends_on:
+            - task_key: CAMPAIGNS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/campaigns
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: CUSTOMER_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/customer
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CUSTOMER_SILVER
+          depends_on:
+            - task_key: CUSTOMER_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/customer
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: CUSTRATECHANGE_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/custratechange
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CUSTRATECHANGE_SILVER
+          depends_on:
+            - task_key: CUSTRATECHANGE_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/custratechange
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: EVENT_SETTLED_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/event_settled
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: EVENT_SETTLED_SILVER
+          depends_on:
+            - task_key: EVENT_SETTLED_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/event_settled
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: RESETTLED_BETS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/resettled_bets
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: RESETTLED_BETS_SILVER
+          depends_on:
+            - task_key: RESETTLED_BETS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/resettled_bets
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: CUSTRATECHANGESEGMENTOS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/custratechangesegmentos
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CUSTRATECHANGESEGMENTOS_SILVER
+          depends_on:
+            - task_key: CUSTRATECHANGESEGMENTOS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/custratechangesegmentos
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: SPLIT_RESETTLED_BETS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/split_resettled_bets
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: SPLIT_RESETTLED_BETS_SILVER
+          depends_on:
+            - task_key: SPLIT_RESETTLED_BETS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet/split_resettled_bets
+            source: WORKSPACE
+          job_cluster_key: large_migration_genbet
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+      job_clusters:
+        - job_cluster_key: large_migration_genbet
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Migration: ''
+        Origen: GENBET
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,108 @@
+resources:
+  jobs:
+    wf_orch_silver_staging_static_tables:
+      name: wf_orch_silver_staging_static_tables
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: clients_cards_country_code_numbers
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/clients_cards_country_code_numbers
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: common_bgt_functions
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/common_bgt_functions
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: deposit_payment_method_fees_mapping
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/deposit_payment_method_fees_mapping
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fictitious_halls
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/fictitious_halls
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: layout_careers
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/layout_careers
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: nodes_root_countries_calendar
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/nodes_root_countries_calendar
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playtech_game_type_mapping_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_game_type_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playtech_leg_type_mapping_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_leg_type_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playtech_payment_method_mapping_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_payment_method_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playtech_product_feed_mapping_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_product_feed_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playtech_sports_mapping_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_sports_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: sports_bgt_mapping
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/sports_bgt_mapping
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: system_root
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/system_root
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_static_tables
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_silver_staging_static_tables
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: silver_staging
+        Historico: "false"
+        Origen: static
+      queue:
+        enabled: true

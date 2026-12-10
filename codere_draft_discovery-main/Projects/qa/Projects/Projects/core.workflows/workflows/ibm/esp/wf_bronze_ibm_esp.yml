@@ -1,0 +1,314 @@
+resources:
+  jobs:
+    wf_bronze_ibm_esp:
+      name: wf_bronze_ibm_esp
+      schedule:
+        quartz_cron_expression: 0 0 5 * * ? *
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_ibm_esp}
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+      tasks:
+        - task_key: tiny_tables_full
+          for_each_task:
+            inputs: '[{"table": "xtestadosmaq", "primary_keys": "esmid"},
+              {"table": "xtuniorganizacion", "primary_keys": "uorid"},
+              {"table": "xttipomaquina", "primary_keys": "tmaid"},
+              {"table": "xttipocompo", "primary_keys": "tcmid"},
+              {"table": "xtcomunidad", "primary_keys": "coaid"},
+              {"table": "htgastosvarnegeop", "primary_keys": "gvnepid"},
+              {"table": "xtcositgeo", "primary_keys": "csgid"},
+              {"table": "xtprovincia", "primary_keys": "prvid"},
+              {"table": "xtfuncion", "primary_keys": "tpcid"},
+              {"table": "xttipolocal", "primary_keys": "tloid"},
+              {"table": "xtcentcoste", "primary_keys": "ccostid"},
+              {"table": "xtunigestion", "primary_keys": "ugeid"},
+              {"table": "xttipovia", "primary_keys": "viaid"},
+              {"table": "xtconcepto", "primary_keys": "tilid"},
+              {"table": "gtdomicilio", "primary_keys": "domid"},
+              {"table": "xttipocontador", "primary_keys": "tcoid"},
+              {"table": "atalmacen", "primary_keys": "almid"},
+              {"table": "atempope", "primary_keys": "neoid"},
+              {"table": "atsociedad", "primary_keys": "socid"},
+              {"table": "gtcontratospar", "primary_keys": "copid"},
+              {"table": "xtmotivo", "primary_keys": "motid"},
+              {"table": "htgrupoter", "primary_keys": "grpid"},
+              {"table": "ultrecmaq_ccotros", "primary_keys": "maqid"},
+              {"table": "xtcostadqmaq", "primary_keys": "camid"},
+              {"table": "xtfabriprovee", "primary_keys": "fypid"},
+              {"table": "xtcostestmaq", "primary_keys": "cemid"},
+              {"table": "xtcomponente", "primary_keys": "comid"},
+              {"table": "gtincireca", "primary_keys": "ireid"},
+              {"table": "atbolsaanual", "primary_keys": "bauid"}]'
+            concurrency: 3
+            task:
+              task_key: tiny_tables_full_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+                base_parameters:
+                  base_target_catalog_name: bronze_ibm
+                  layer: bronze
+                  metadata_keys: _bronze_ingestion_timestamp
+                  primary_keys: "{{input.primary_keys}}"
+                  source: '{"source": {"type": "informix", "connection_key": "ibm-informix-siccod", "qualified_table": "{{input.table}}"}}'
+                  target_schema_name: siccod_framework
+                  target_table_name: "{{input.table}}"
+                  task_run_id: "{{task.run_id}}"
+                  write_mode: full
+                source: WORKSPACE
+              job_cluster_key: small_ibm_producto
+              max_retries: 2
+              min_retry_interval_millis: 300000
+              libraries:
+                - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: small_tables_full
+          for_each_task:
+            inputs: '[{"table": "atzona", "primary_keys": "zonid"},
+              {"table": "atmodelo", "primary_keys": "tmoid"},
+              {"table": "gtzona_nodo", "primary_keys": "rznid"},
+              {"table": "htestrucgestion", "primary_keys": "estid"},
+              {"table": "htlocalespar", "primary_keys": "lcpid"},
+              {"table": "htorganigestion", "primary_keys": "orgid"},
+              {"table": "gttconmod", "primary_keys": "tconmodid"},
+              {"table": "gtlocal_vacaciones", "primary_keys": "lvacid"},
+              {"table": "gtinciderfal", "primary_keys": "idfid"},
+              {"table": "gtajusliq", "primary_keys": "ajqid"},
+              {"table": "gtalquiler", "primary_keys": "alqid"},
+              {"table": "htgrpeleter", "primary_keys": "greid"}]'
+            concurrency: 2
+            task:
+              task_key: small_tables_full_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+                base_parameters:
+                  base_target_catalog_name: bronze_ibm
+                  layer: bronze
+                  metadata_keys: _bronze_ingestion_timestamp
+                  primary_keys: "{{input.primary_keys}}"
+                  source: '{"source": {"type": "informix", "connection_key": "ibm-informix-siccod", "qualified_table": "{{input.table}}"}}'
+                  target_schema_name: siccod_framework
+                  target_table_name: "{{input.table}}"
+                  task_run_id: "{{task.run_id}}"
+                  write_mode: full
+                source: WORKSPACE
+              job_cluster_key: small_ibm_producto
+              max_retries: 2
+              min_retry_interval_millis: 300000
+              libraries:
+                - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: medium_tables_full
+          for_each_task:
+            inputs: '[{"table": "atlocal", "primary_keys": "locid"},
+              {"table": "xtpoblacion", "primary_keys": "pobsid"},
+              {"table": "htcambugeloc", "primary_keys": "cuglid"},
+              {"table": "gtinactivo", "primary_keys": "lincid"},
+              {"table": "htcanje", "primary_keys": "hcaid"},
+              {"table": "gtcompomaq", "primary_keys": "cmaid"},
+              {"table": "athueco", "primary_keys": "hueid"},
+              {"table": "atinterlocutor", "primary_keys": "intid"},
+              {"table": "hthuecoaut", "primary_keys": "huaid"},
+              {"table": "atmaquina", "primary_keys": "maqid"},
+              {"table": "htregimenmaq", "primary_keys": "hreid"},
+              {"table": "hteomaq", "primary_keys": "eomid"},
+              {"table": "htcambugemaq", "primary_keys": "cugmid"}]'
+            concurrency: 2
+            task:
+              task_key: medium_tables_full_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+                base_parameters:
+                  base_target_catalog_name: bronze_ibm
+                  layer: bronze
+                  metadata_keys: _bronze_ingestion_timestamp
+                  primary_keys: "{{input.primary_keys}}"
+                  source: '{"source": {"type": "informix", "connection_key": "ibm-informix-siccod", "qualified_table": "{{input.table}}"}}'
+                  target_schema_name: siccod_framework
+                  target_table_name: "{{input.table}}"
+                  task_run_id: "{{task.run_id}}"
+                  write_mode: full
+                source: WORKSPACE
+              job_cluster_key: medium_ibm_producto
+              max_retries: 2
+              min_retry_interval_millis: 300000
+              libraries:
+                - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: large_tables_incremental
+          for_each_task:
+            inputs: '[{"table": "atnegociacion", "primary_keys": "negid", "pushdown_query": "(SELECT * FROM atnegociacion WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htingresoscajasst", "primary_keys": "icsstid", "pushdown_query": "(SELECT * FROM htingresoscajasst WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtzona_local", "primary_keys": "rzlid", "pushdown_query": "(SELECT * FROM gtzona_local WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtlocal_interloc", "primary_keys": "rleid", "pushdown_query": "(SELECT * FROM gtlocal_interloc WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htsitu_nego", "primary_keys": "rsnid", "pushdown_query": "(SELECT * FROM htsitu_nego WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gttconmaq", "primary_keys": "tconmaqid", "pushdown_query": "(SELECT * FROM gttconmaq WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htsocimaq", "primary_keys": "hsmid", "pushdown_query": "(SELECT * FROM htsocimaq WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htsitcirmaq", "primary_keys": "scmid", "pushdown_query": "(SELECT * FROM htsitcirmaq WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtconceptos_neg", "primary_keys": "conid", "pushdown_query": "(SELECT * FROM gtconceptos_neg WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htsitlegmaq", "primary_keys": "slmid", "pushdown_query": "(SELECT * FROM htsitlegmaq WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtvalorhueneg", "primary_keys": "vhuid", "pushdown_query": "(SELECT * FROM gtvalorhueneg WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtvalorlocneg", "primary_keys": "vloid", "pushdown_query": "(SELECT * FROM gtvalorlocneg WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtatriconcep", "primary_keys": "attid", "pushdown_query": "(SELECT * FROM gtatriconcep WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "gtajushue", "primary_keys": "ajuid", "pushdown_query": "(SELECT * FROM gtajushue WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htrecaudacion", "primary_keys": "recid", "pushdown_query": "(SELECT * FROM htrecaudacion WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htliquidacion", "primary_keys": "liqid", "pushdown_query": "(SELECT * FROM htliquidacion WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htcarga", "primary_keys": "carid", "pushdown_query": "(SELECT * FROM htcarga WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htruta", "primary_keys": "rutid,rutfecrut", "pushdown_query": "(SELECT * FROM htruta WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"},
+              {"table": "htcontador", "primary_keys": "conid", "pushdown_query": "(SELECT * FROM htcontador WHERE feccrereg >= CURRENT - INTERVAL(99) DAY TO DAY) as t"}]'
+            concurrency: 1
+            task:
+              task_key: large_tables_incremental_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+                base_parameters:
+                  base_target_catalog_name: bronze_ibm
+                  layer: bronze
+                  metadata_keys: _bronze_ingestion_timestamp
+                  primary_keys: "{{input.primary_keys}}"
+                  source: '{"source": {"type": "informix", "connection_key": "ibm-informix-siccod", "pushdown_query": "{{input.pushdown_query}}"}}'
+                  target_schema_name: siccod_framework
+                  target_table_name: "{{input.table}}"
+                  task_run_id: "{{task.run_id}}"
+                  write_mode: incremental
+                source: WORKSPACE
+              job_cluster_key: medium_ibm_producto
+              max_retries: 2
+              min_retry_interval_millis: 300000
+              libraries:
+                - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: htsitmaq_full
+          notebook_task:
+            notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+            base_parameters:
+              base_target_catalog_name: bronze_ibm
+              layer: bronze
+              metadata_keys: _bronze_ingestion_timestamp
+              primary_keys: idsitmaq
+              source: '{"source": {"type": "informix", "connection_key": "ibm-informix-siccod", "qualified_table": "htsitmaq"}}'
+              target_schema_name: siccod_framework
+              target_table_name: htsitmaq
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: large_ibm_producto
+          max_retries: 2
+          min_retry_interval_millis: 300000
+          libraries:
+            - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: htliquidacion_ext
+          notebook_task:
+            notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+            base_parameters:
+              base_target_catalog_name: bronze_ibm
+              layer: bronze
+              metadata_keys: _bronze_ingestion_timestamp
+              primary_keys: liqid
+              source: "{\"source\": {\"type\": \"informix\", \"connection_key\": \"ibm-informix-siccod\",
+                \"pushdown_query\": \"(
+                  SELECT
+                      l.*,
+                      sf_sociedad_maq2(r.maqid, l.liqfeccaj, 'FA') AS id_sociedad_facturacion,
+                      sf_sociedad_maq2(r.maqid, l.liqfeccaj, 'DO') AS id_sociedad_documentacion,
+                      sf_sociedad_maq2(r.maqid, l.liqfeccaj, 'PR') AS id_sociedad_propietaria,
+                      c.copnombre AS contrato_participe
+                  FROM htliquidacion l
+                  INNER JOIN htrecaudacion rec
+                      ON l.liqid = rec.liqid
+                  INNER JOIN htruta r
+                      ON r.rutid = rec.rutid
+                  LEFT JOIN htlocalespar p
+                      ON p.locid = r.locid
+                      AND p.copid > 2
+                      AND p.lcpid = (
+                          SELECT MAX(b.lcpid)
+                          FROM htlocalespar b
+                          WHERE b.locid = r.locid
+                              AND b.lcpfecalt < l.liqfeccaj
+                              AND (b.lcpfecbaj IS NULL OR b.lcpfecbaj >= l.liqfeccaj)
+                      )
+                  LEFT JOIN gtcontratospar c
+                      ON c.copid = p.copid
+                  WHERE r.rutestado = 'LV'
+                      AND rec.recfecrec >= CURRENT - INTERVAL(99) DAY TO DAY
+                      AND l.liqfeccaj IS NOT NULL
+                  ) as t
+                \"}}"
+              target_schema_name: siccod_framework
+              target_table_name: htliquidacion_ext
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: large_ibm_producto
+          max_retries: 2
+          min_retry_interval_millis: 300000
+          libraries:
+            - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: htrecaudacion_ext
+          notebook_task:
+            notebook_path: ${var.notebook_base_ibm}/src/bronze/etl_without_checkpoints
+            base_parameters:
+              base_target_catalog_name: bronze_ibm
+              layer: bronze
+              metadata_keys: _bronze_ingestion_timestamp
+              primary_keys: recid
+              source: "{\"source\": {\"type\": \"informix\", \"connection_key\": \"ibm-informix-siccod\",
+                \"pushdown_query\": \"(
+                  SELECT
+                    rec.*,
+                    sf_idinternos(r.zonid, rec.recfecwhe, 'JE') AS id_jefe_explotacion_estructura,
+                    sf_idinternos(r.zonid, rec.recfecwhe, 'CO') AS id_comercial_estructura,
+                    sf_idinternos(r.zonid, rec.recfecwhe, 'RE') AS id_recaudador_estructura
+                  FROM htrecaudacion rec
+                  INNER JOIN htruta r
+                    ON r.rutid = rec.rutid
+                  WHERE r.rutestado = 'LV'
+                    AND rec.recfecrec >= CURRENT - INTERVAL(99) DAY TO DAY
+                  ) as t
+                \"}}"
+              target_schema_name: siccod_framework
+              target_table_name: htrecaudacion_ext
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: large_ibm_producto
+          max_retries: 2
+          min_retry_interval_millis: 300000
+          libraries:
+            - jar: /Volumes/${var.config_catalog}/default/lib/jdbc-4.50.12.jar
+        - task_key: quality
+          depends_on:
+            - task_key: htrecaudacion_ext
+            - task_key: htliquidacion_ext
+            - task_key: htsitmaq_full
+            - task_key: large_tables_incremental
+            - task_key: medium_tables_full
+            - task_key: small_tables_full
+            - task_key: tiny_tables_full
+          notebook_task:
+            notebook_path: ${var.notebook_base_ibm}/src/quality
+            base_parameters:
+              quality_config_filepath: /Volumes/${var.config_catalog}/default/config/data_quality/data_quality_bronze_ibm_esp.yml
+            source: WORKSPACE
+          job_cluster_key: medium_ibm_producto
+      job_clusters:
+        - job_cluster_key: small_ibm_producto
+          new_cluster: ${var.small_cluster_job}
+        - job_cluster_key: medium_ibm_producto
+          new_cluster: ${var.medium_cluster_job}
+        - job_cluster_key: large_ibm_producto
+          new_cluster: ${var.large_cluster_job}
+      tags:
+        Origen: ibm
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: connections_config_filepath
+          default: /Volumes/${var.config_catalog}/default/config/connections/connections.yml
+        - name: metrics_config_filepath
+          default: /Volumes/${var.config_catalog}/default/config/metrics/prometheus.yml
+        - name: metrics_key
+          default: pre

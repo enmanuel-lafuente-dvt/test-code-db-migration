@@ -1,0 +1,121 @@
+resources:
+  jobs:
+    wf_orch_bgt_madrid_bettingservice:
+      name: wf_orch_bgt_madrid_bettingservice
+      schedule:
+        quartz_cron_expression: 45 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_bgt_madrid_bettingservice}
+      tasks:
+        - task_key: bronze_bgt_madrid_bettingservice__betproductsubtypes
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/_betproductsubtypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: bronze_bgt_madrid_bettingservice__betproducttypes
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/_betproducttypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: bronze_bgt_madrid_bettingservice_betdefinitions
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/madrid/madrid_bettingservice/betdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: silver_bgt_madrid_bettingservice__betproductsubtypes
+          depends_on:
+            - task_key: bronze_bgt_madrid_bettingservice__betproductsubtypes
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/_betproductsubtypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: silver_bgt_madrid_bettingservice__betproducttypes
+          depends_on:
+            - task_key: bronze_bgt_madrid_bettingservice__betproducttypes
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/_betproducttypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: silver_bgt_madrid_bettingservice_betdefinitions
+          depends_on:
+            - task_key: bronze_bgt_madrid_bettingservice_betdefinitions
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/madrid/madrid_bettingservice/betdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_madrid_bettingservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: wf_main_bgt_madrid_bettingservice_bettickets
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_bettickets.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_bets
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_bets.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betlegs
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_betlegs.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betresults
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_betresults.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betresultproperties
+          run_job_task:
+            job_id:  ${resources.jobs.wf_main_bgt_madrid_bettingservice_betresultproperties.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betticketadditionalinfos
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_betticketadditionalinfos.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betticketbonusofferinformations
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_betticketbonusofferinformations.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_betticketproperties
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_betticketproperties.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_bettickettransactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_bettickettransactions.id}
+        - task_key: wf_main_bgt_madrid_bettingservice_bettypelegs
+          run_job_task:
+            job_id: ${resources.jobs.wf_main_bgt_madrid_bettingservice_bettypelegs.id}
+      job_clusters:
+        - job_cluster_key: small_orch_bgt_madrid_bettingservice
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: madrid_bettingservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

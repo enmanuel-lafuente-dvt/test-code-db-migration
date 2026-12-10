@@ -1,0 +1,111 @@
+resources:
+  jobs:
+    wf_silver_casino_cdr_gametransactionbasees:
+      name: wf_silver_casino_cdr_gametransactionbasees
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: Check_Mode
+          condition_task:
+            op: EQUAL_TO
+            left: "{{job.parameters.MODE}}"
+            right: Full
+        - task_key: Check_Record_Checkpoint
+          depends_on:
+            - task_key: Check_Mode
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/check_record_checkpoint
+            source: WORKSPACE
+          job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: Check_Zero_Record_Number
+          depends_on:
+            - task_key: Check_Record_Checkpoint
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.Check_Record_Checkpoint.values.checkpoint_raws_number}}"
+            right: "0"
+        - task_key: generate_date_ranges
+          depends_on:
+            - task_key: Check_Mode
+              outcome: "true"
+            - task_key: Check_Zero_Record_Number
+              outcome: "true"
+          run_if: AT_LEAST_ONE_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/generate_date_ranges
+            source: WORKSPACE
+          job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: Main_Standard_Process
+          depends_on:
+            - task_key: Check_Zero_Record_Number
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/casino/gametransactions/cdr_gametransactionbasees
+            source: WORKSPACE
+          job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_date_ranges
+          for_each_task:
+            inputs: "{{tasks.generate_date_ranges.values.range_dates}}"
+            concurrency: 8
+            task:
+              task_key: by_blocks_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/casino/gametransactions/cdr_gametransactionbasees
+                base_parameters:
+                  date_fin: "{{input.date_fin}}"
+                  date_ini: "{{input.date_ini}}"
+                source: WORKSPACE
+              job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: Register_checkpoint
+          depends_on:
+            - task_key: by_blocks
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/register_checkpoint
+            source: WORKSPACE
+          job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_silver_casino_cdr_gametransactionbasees
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: cdr_gametransactions
+        Historico: "false"
+        Origen: casino
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: DST_CATALOG
+          default: silver_casino
+        - name: DST_SCHEMA
+          default: cdr_gametransactions
+        - name: DST_TABLE
+          default: cdr_gametransactionbasees
+        - name: INCREMENTAL_FIELD
+          default: CreatedOn
+        - name: MODE
+          default: Incremental
+        - name: PRIMARY_KEY
+          default: cdr_gametransactionId
+        - name: SRC_CATALOG
+          default: lhf_gametransactions
+        - name: SRC_SCHEMA
+          default: dbo
+        - name: SRC_TABLE
+          default: cdr_gametransactionbasees

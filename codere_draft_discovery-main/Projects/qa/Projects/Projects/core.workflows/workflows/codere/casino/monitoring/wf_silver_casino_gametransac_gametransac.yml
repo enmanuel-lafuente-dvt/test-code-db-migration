@@ -1,0 +1,23 @@
+resources:
+  jobs:
+    wf_silver_casino_gametransac_gametransac:
+      name: wf_silver_casino_gametransac_gametransac
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: silver_iteration
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/casino/gametransac_monitoring/gametransac
+            source: WORKSPACE
+          job_cluster_key: small_gametransac_gametransac
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_gametransac_gametransac
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: GAMETRANSAC
+        Origen: CASINO
+      queue:
+        enabled: true

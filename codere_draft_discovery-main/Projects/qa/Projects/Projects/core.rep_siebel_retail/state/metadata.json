@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "core.rep_siebel_retail",
+      "target": "qa",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/dbx_siebel",
+        "commit": "016d41290a2a65cc9bd854b1c06e7a931f1a19b5",
+        "bundle_root_path": "notebooks-bundle"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/core.rep_siebel_retail/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

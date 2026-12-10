@@ -1,0 +1,50 @@
+resources:
+  jobs:
+    wf_orch_playtech_migration_genbet_big_tables:
+      name: wf_orch_playtech_migration_genbet_big_tables
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets.id}
+        - task_key: wf_silver_playtech_genbet_placed_bets
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_genbet_placed_bets.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed
+          depends_on:
+            - task_key: wf_silver_playtech_genbet_placed_bets
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed.id}
+        - task_key: wf_silver_playtech_genbet_placed_bets_feed
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_genbet_placed_bets_feed.id}
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets
+          depends_on:
+            - task_key: wf_silver_playtech_genbet_placed_bets_feed
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets.id}
+        - task_key: wf_silver_playtech_genbet_settled_bets
+          depends_on:
+            - task_key: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_playtech_genbet_settled_bets.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Migration: ''
+        Origen: GENBET
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental

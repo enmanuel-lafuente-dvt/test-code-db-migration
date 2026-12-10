@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    wf_main_bgt_valencia_bettingservice_bettickettransactions:
+      name: wf_main_bgt_valencia_bettingservice_bettickettransactions
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_bronze_bgt_valencia_bettingservice_bettickettransactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_bgt_valencia_bettingservice_bettickettransactions.id}
+        - task_key: wf_silver_bgt_valencia_bettingservice_bettickettransactions
+          depends_on:
+            - task_key: wf_bronze_bgt_valencia_bettingservice_bettickettransactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_bgt_valencia_bettingservice_bettickettransactions.id}
+      tags:
+        BBDD: valencia_bettingservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    wf_main_playtechcodereonlinemx_stg_der_currencies:
+      name: wf_main_playtechcodereonlinemx_stg_der_currencies
+      email_notifications:
+        on_failure:
+        - ${var.email_notifications_failure}
+      tasks:
+      - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_currencies
+        run_job_task:
+          job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_currencies.id}
+      - task_key: wf_silver_playtech_der_currencies
+        depends_on:
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_currencies
+        run_job_task:
+          job_id: ${resources.jobs.wf_silver_playtech_der_currencies.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: FULL LOAD
+        Historico: ''
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: MODE
+        default: Incremental

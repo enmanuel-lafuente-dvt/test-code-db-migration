@@ -1,0 +1,2870 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "core.workflows",
+      "target": "qa",
+      "mode": "production",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/core.workflows",
+        "commit": "08739fe5d1623b7eccf6d804b0d9528204aaae16",
+        "bundle_root_path": "enviroments/qa"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/core.workflows/files"
+    },
+    "resources": {
+      "jobs": {
+        "wf_betslots_systems_icx_esp": {
+          "id": "794360428698602",
+          "relative_path": "../../workflows/betslots_systems/ICX/wf_betslots_systems_icx_esp.yml"
+        },
+        "wf_bronze_bgt_madrid": {
+          "id": "877178113643263",
+          "relative_path": "../../workflows/bgt/wf_bronze_bgt_madrid.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betlegs": {
+          "id": "1011010865856428",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betlegs.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betresultproperties": {
+          "id": "258635169416849",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betresultproperties.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betresults": {
+          "id": "457758174796581",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betresults.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_bets": {
+          "id": "114492832442711",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bets.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betticketadditionalinfos": {
+          "id": "371317472712176",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betticketbonusofferinformations": {
+          "id": "199324362970311",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_betticketproperties": {
+          "id": "970485359298975",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_betticketproperties.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_bettickets": {
+          "id": "368738796392225",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettickets.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_bettickettransactions": {
+          "id": "1078349087883255",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettickettransactions.yml"
+        },
+        "wf_bronze_bgt_madrid_bettingservice_bettypelegs": {
+          "id": "200372514736904",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_bronze_bgt_madrid_bettingservice_bettypelegs.yml"
+        },
+        "wf_bronze_bgt_madrid_paymentservice_journalentries": {
+          "id": "371703324762748",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_bronze_bgt_madrid_paymentservice_journalentries.yml"
+        },
+        "wf_bronze_bgt_madrid_paymentservice_transactions": {
+          "id": "786116398756366",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_bronze_bgt_madrid_paymentservice_transactions.yml"
+        },
+        "wf_bronze_bgt_madrid_userservice_dictionaryentries": {
+          "id": "97245779689790",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_bronze_bgt_madrid_userservice_dictionaryentries.yml"
+        },
+        "wf_bronze_bgt_madrid_userservice_umparametervalues": {
+          "id": "562504769848449",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_bronze_bgt_madrid_userservice_umparametervalues.yml"
+        },
+        "wf_bronze_bgt_valencia": {
+          "id": "1000367128672202",
+          "relative_path": "../../workflows/bgt/wf_bronze_bgt_valencia.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betlegs": {
+          "id": "992577975733609",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betlegs.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betresultproperties": {
+          "id": "726901239015441",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betresultproperties.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betresults": {
+          "id": "388021786346243",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betresults.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_bets": {
+          "id": "167457372725366",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bets.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betticketadditionalinfos": {
+          "id": "988130324573757",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betticketbonusofferinformations": {
+          "id": "1097289178585511",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_betticketproperties": {
+          "id": "79628466653255",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_betticketproperties.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_bettickets": {
+          "id": "698112733963964",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettickets.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_bettickettransactions": {
+          "id": "680465247210670",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettickettransactions.yml"
+        },
+        "wf_bronze_bgt_valencia_bettingservice_bettypelegs": {
+          "id": "591360287878919",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_bronze_bgt_valencia_bettingservice_bettypelegs.yml"
+        },
+        "wf_bronze_bgt_valencia_paymentservice_journalentries": {
+          "id": "222609805735903",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_bronze_bgt_valencia_paymentservice_journalentries.yml"
+        },
+        "wf_bronze_bgt_valencia_paymentservice_transactions": {
+          "id": "194765752046705",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_bronze_bgt_valencia_paymentservice_transactions.yml"
+        },
+        "wf_bronze_bgt_valencia_userservice_dictionaryentries": {
+          "id": "1035451464922688",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_bronze_bgt_valencia_userservice_dictionaryentries.yml"
+        },
+        "wf_bronze_bgt_valencia_userservice_umparametervalues": {
+          "id": "1063696637763548",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_bronze_bgt_valencia_userservice_umparametervalues.yml"
+        },
+        "wf_bronze_bgt_victoria": {
+          "id": "472206466066778",
+          "relative_path": "../../workflows/bgt/wf_bronze_bgt_victoria.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betlegs": {
+          "id": "239983127491040",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betlegs.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betresultproperties": {
+          "id": "1035059866753729",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betresultproperties.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betresults": {
+          "id": "309507932557964",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betresults.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_bets": {
+          "id": "916264998644938",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bets.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betticketadditionalinfos": {
+          "id": "490082983779121",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betticketbonusofferinformations": {
+          "id": "645063308919264",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_betticketproperties": {
+          "id": "661647166356446",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_betticketproperties.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_bettickets": {
+          "id": "580105603629104",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettickets.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_bettickettransactions": {
+          "id": "844698861369224",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettickettransactions.yml"
+        },
+        "wf_bronze_bgt_victoria_bettingservice_bettypelegs": {
+          "id": "578111785502701",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_bronze_bgt_victoria_bettingservice_bettypelegs.yml"
+        },
+        "wf_bronze_bgt_victoria_paymentservice_journalentries": {
+          "id": "239755137393107",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_bronze_bgt_victoria_paymentservice_journalentries.yml"
+        },
+        "wf_bronze_bgt_victoria_paymentservice_transactions": {
+          "id": "448184831441026",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_bronze_bgt_victoria_paymentservice_transactions.yml"
+        },
+        "wf_bronze_bgt_victoria_userservice_dictionaryentries": {
+          "id": "398314864581939",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_bronze_bgt_victoria_userservice_dictionaryentries.yml"
+        },
+        "wf_bronze_bgt_victoria_userservice_umparametervalues": {
+          "id": "670762131832282",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_bronze_bgt_victoria_userservice_umparametervalues.yml"
+        },
+        "wf_bronze_bgt_viena": {
+          "id": "102722890503431",
+          "relative_path": "../../workflows/bgt/wf_bronze_bgt_viena.yml"
+        },
+        "wf_bronze_coderemx_games": {
+          "id": "705675301606541",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_games.yml"
+        },
+        "wf_bronze_coderemx_playeraccounts": {
+          "id": "108578271589621",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playeraccounts.yml"
+        },
+        "wf_bronze_coderemx_playerchanges": {
+          "id": "696085241804309",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerchanges.yml"
+        },
+        "wf_bronze_coderemx_walletactionfacts": {
+          "id": "471256280716455",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_walletactionfacts.yml"
+        },
+        "wf_bronze_coderemx_wallethourlystats": {
+          "id": "698372030944173",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_wallethourlystats.yml"
+        },
+        "wf_bronze_genbet_api_bonus_awarded": {
+          "id": "596968829452787",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_bonus_awarded.yml"
+        },
+        "wf_bronze_genbet_api_bonus_completed": {
+          "id": "890767215889178",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_bonus_completed.yml"
+        },
+        "wf_bronze_genbet_api_bonus_expiry": {
+          "id": "370025675576937",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_bonus_expiry.yml"
+        },
+        "wf_bronze_genbet_api_bonus_optin": {
+          "id": "175846517052817",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_bonus_optin.yml"
+        },
+        "wf_bronze_genbet_api_bonus_started": {
+          "id": "892619817126285",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_bonus_started.yml"
+        },
+        "wf_bronze_genbet_api_campaigns": {
+          "id": "5424734197576",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_campaigns.yml"
+        },
+        "wf_bronze_genbet_api_customer": {
+          "id": "222654802887486",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_customer.yml"
+        },
+        "wf_bronze_genbet_api_custratechange": {
+          "id": "895411013812619",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_custratechange.yml"
+        },
+        "wf_bronze_genbet_api_event_settled": {
+          "id": "682208682085467",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_event_settled.yml"
+        },
+        "wf_bronze_genbet_api_placed_bets": {
+          "id": "134185342588801",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_placed_bets.yml"
+        },
+        "wf_bronze_genbet_api_placed_bets_feed": {
+          "id": "257213426522475",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_placed_bets_feed.yml"
+        },
+        "wf_bronze_genbet_api_resettled_bets": {
+          "id": "873455007710538",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_resettled_bets.yml"
+        },
+        "wf_bronze_genbet_api_settled_bets": {
+          "id": "1082882645638150",
+          "relative_path": "../../workflows/playtech/wf_bronze_genbet_api_settled_bets.yml"
+        },
+        "wf_bronze_ibm_esp": {
+          "id": "262192433944373",
+          "relative_path": "../../workflows/ibm/esp/wf_bronze_ibm_esp.yml"
+        },
+        "wf_bronze_playtech_coderemx_accounttypes": {
+          "id": "3279527723022",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_accounttypes.yml"
+        },
+        "wf_bronze_playtech_coderemx_basebfhourlystats": {
+          "id": "930493473118555",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_basebfhourlystats.yml"
+        },
+        "wf_bronze_playtech_coderemx_billingsettings": {
+          "id": "886996134624192",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_billingsettings.yml"
+        },
+        "wf_bronze_playtech_coderemx_bin2bank": {
+          "id": "1106880455938074",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_bin2bank.yml"
+        },
+        "wf_bronze_playtech_coderemx_bonusactions": {
+          "id": "1030091746460448",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_bonusactions.yml"
+        },
+        "wf_bronze_playtech_coderemx_bonushourlystats": {
+          "id": "223094763364777",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_bonushourlystats.yml"
+        },
+        "wf_bronze_playtech_coderemx_businesscontexts": {
+          "id": "285184127304462",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_businesscontexts.yml"
+        },
+        "wf_bronze_playtech_coderemx_casinoclientskins": {
+          "id": "905813098775648",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_casinoclientskins.yml"
+        },
+        "wf_bronze_playtech_coderemx_casinos": {
+          "id": "438220082975235",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_casinos.yml"
+        },
+        "wf_bronze_playtech_coderemx_clientchannels": {
+          "id": "63528289839336",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_clientchannels.yml"
+        },
+        "wf_bronze_playtech_coderemx_clientparameters": {
+          "id": "779570041083261",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_clientparameters.yml"
+        },
+        "wf_bronze_playtech_coderemx_context": {
+          "id": "272397705014702",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_context.yml"
+        },
+        "wf_bronze_playtech_coderemx_countries": {
+          "id": "858375869634058",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_countries.yml"
+        },
+        "wf_bronze_playtech_coderemx_currencies": {
+          "id": "441511139562358",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_currencies.yml"
+        },
+        "wf_bronze_playtech_coderemx_currencyrates": {
+          "id": "889940669265770",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_currencyrates.yml"
+        },
+        "wf_bronze_playtech_coderemx_depositgroups": {
+          "id": "292626441352635",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_depositgroups.yml"
+        },
+        "wf_bronze_playtech_coderemx_devicecontexts": {
+          "id": "342008921055631",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_devicecontexts.yml"
+        },
+        "wf_bronze_playtech_coderemx_devices": {
+          "id": "463200414154772",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_devices.yml"
+        },
+        "wf_bronze_playtech_coderemx_faileddepositattempts": {
+          "id": "718550994852947",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_faileddepositattempts.yml"
+        },
+        "wf_bronze_playtech_coderemx_failedloginattempts": {
+          "id": "244660228647044",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_failedloginattempts.yml"
+        },
+        "wf_bronze_playtech_coderemx_forgottenplayers": {
+          "id": "795237379458046",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_forgottenplayers.yml"
+        },
+        "wf_bronze_playtech_coderemx_gamelist": {
+          "id": "237319183572457",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_gamelist.yml"
+        },
+        "wf_bronze_playtech_coderemx_gamingvenues": {
+          "id": "766751501443669",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_gamingvenues.yml"
+        },
+        "wf_bronze_playtech_coderemx_languages": {
+          "id": "589153939735403",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_languages.yml"
+        },
+        "wf_bronze_playtech_coderemx_ledgerentriesfacts": {
+          "id": "979428956650172",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_ledgerentriesfacts.yml"
+        },
+        "wf_bronze_playtech_coderemx_ledgerentrytypes": {
+          "id": "645036587890327",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_ledgerentrytypes.yml"
+        },
+        "wf_bronze_playtech_coderemx_merchants": {
+          "id": "153074923541618",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_merchants.yml"
+        },
+        "wf_bronze_playtech_coderemx_networks": {
+          "id": "1060433966277290",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_networks.yml"
+        },
+        "wf_bronze_playtech_coderemx_paymentmethods": {
+          "id": "796486590927687",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_paymentmethods.yml"
+        },
+        "wf_bronze_playtech_coderemx_paymentrequests": {
+          "id": "550436380875640",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_paymentrequests.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_account": {
+          "id": "347128236075827",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_account.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_custom": {
+          "id": "78032873034117",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_custom.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_decrypted": {
+          "id": "390603584780314",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_decrypted.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_network": {
+          "id": "1108724620450692",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_network.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_personal": {
+          "id": "499183541171949",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_personal.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_signup": {
+          "id": "188765800201286",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_signup.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_tracking": {
+          "id": "208937603719519",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_tracking.yml"
+        },
+        "wf_bronze_playtech_coderemx_player_verification": {
+          "id": "637541718242645",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_player_verification.yml"
+        },
+        "wf_bronze_playtech_coderemx_playercommunicationoptouts": {
+          "id": "557912788533435",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playercommunicationoptouts.yml"
+        },
+        "wf_bronze_playtech_coderemx_playercommunicationprefs": {
+          "id": "146955943406285",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playercommunicationprefs.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerloginsessions": {
+          "id": "53987527841686",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerloginsessions.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerloginsessions_extrainfo": {
+          "id": "814702635074155",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerloginsessions_extrainfo.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerpaymentadjustments": {
+          "id": "491795214115442",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerpaymentadjustments.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerpayments": {
+          "id": "534720801568914",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerpayments.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerpmaccounts": {
+          "id": "392522627582097",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerpmaccounts.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerregulationstatuses": {
+          "id": "963870855943301",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerregulationstatuses.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerresponsiblegaminglimits": {
+          "id": "840299702680896",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerresponsiblegaminglimits.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerriskprofiles": {
+          "id": "122117754319938",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerriskprofiles.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerselfexclusions": {
+          "id": "1028731539353290",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerselfexclusions.yml"
+        },
+        "wf_bronze_playtech_coderemx_playerstc": {
+          "id": "854631247092050",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playerstc.yml"
+        },
+        "wf_bronze_playtech_coderemx_playertags": {
+          "id": "569293335595188",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_playertags.yml"
+        },
+        "wf_bronze_playtech_coderemx_provinces": {
+          "id": "1073867803005266",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_provinces.yml"
+        },
+        "wf_bronze_playtech_coderemx_regions": {
+          "id": "552297710278914",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_regions.yml"
+        },
+        "wf_bronze_playtech_coderemx_sites": {
+          "id": "515415782108322",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_sites.yml"
+        },
+        "wf_bronze_playtech_coderemx_walletactiontypes": {
+          "id": "821601141131374",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_walletactiontypes.yml"
+        },
+        "wf_bronze_playtech_coderemx_walletgameactionfacts": {
+          "id": "335385779886769",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_walletgameactionfacts.yml"
+        },
+        "wf_bronze_playtech_coderemx_walletgameactiontypes": {
+          "id": "390947475537080",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtech_coderemx_walletgameactiontypes.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats": {
+          "id": "496116721454217",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_basebfhourlystats.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_billingsettings": {
+          "id": "1096638211725855",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_billingsettings.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_bin2bank": {
+          "id": "693108359752879",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_bin2bank.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions": {
+          "id": "13114949534080",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_bonusactions.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_bonushourlystats": {
+          "id": "276625654270949",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_bonushourlystats.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_businesscontexts": {
+          "id": "33467629236012",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_businesscontexts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_casinoclientskins": {
+          "id": "380513057876727",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_casinoclientskins.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_casinos": {
+          "id": "1040557150357698",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_casinos.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_clientchannels": {
+          "id": "462509184524611",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_clientchannels.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_clientparameters": {
+          "id": "173257549031575",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_clientparameters.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_context": {
+          "id": "315915125767514",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_context.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_countries": {
+          "id": "802906722275491",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_countries.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_currencies": {
+          "id": "561664224569937",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_currencies.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_currencyrates": {
+          "id": "477703649371801",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_currencyrates.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_depositgroups": {
+          "id": "938234467897121",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_depositgroups.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_devicecontexts": {
+          "id": "411192004550255",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_devicecontexts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_devices": {
+          "id": "596320574748459",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_devices.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_faileddepositattempts": {
+          "id": "475137085025749",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_faileddepositattempts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_failedloginattempts": {
+          "id": "281986029859609",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_failedloginattempts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_forgottenplayers": {
+          "id": "90820999893767",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_forgottenplayers.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_gamelist": {
+          "id": "775620597528493",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_gamelist.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_games": {
+          "id": "1083890202568611",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_games.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_gamingvenues": {
+          "id": "614106343520887",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_gamingvenues.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_languages": {
+          "id": "973936538787309",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_languages.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts": {
+          "id": "925801906059757",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentriesfacts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentrytypes": {
+          "id": "177501049766607",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_ledgerentrytypes.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_merchants": {
+          "id": "818584606230004",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_merchants.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_networks": {
+          "id": "361377741996371",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_networks.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_paymentmethods": {
+          "id": "307976385981936",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_paymentmethods.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_paymentrequests": {
+          "id": "764605892990023",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_paymentrequests.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_account": {
+          "id": "1014096662866392",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_account.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_custom": {
+          "id": "729517306141947",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_custom.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_decrypted": {
+          "id": "103628656047250",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_decrypted.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_network": {
+          "id": "279614761032244",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_network.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_personal": {
+          "id": "641648428073666",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_personal.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_signup": {
+          "id": "555522101485594",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_signup.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_tracking": {
+          "id": "377935542429872",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_tracking.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_player_verification": {
+          "id": "451980442062838",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_player_verification.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts": {
+          "id": "1003062435307853",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playeraccounts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges": {
+          "id": "1018865752571717",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerchanges.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playercommunicationoptouts": {
+          "id": "769851049068062",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playercommunicationoptouts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playercommunicationprefs": {
+          "id": "653559071954172",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playercommunicationprefs.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions": {
+          "id": "625752674495457",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo": {
+          "id": "599549418046445",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerloginsessions_extrainfo.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpaymentadjustments": {
+          "id": "1109474984811915",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpaymentadjustments.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpayments": {
+          "id": "190197574816333",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpayments.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpmaccounts": {
+          "id": "459567542874050",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerpmaccounts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerregulationstatuses": {
+          "id": "76826954907148",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerregulationstatuses.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerresponsiblegaminglimits": {
+          "id": "332875749087849",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerresponsiblegaminglimits.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerriskprofiles": {
+          "id": "275600798255018",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerriskprofiles.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerselfexclusions": {
+          "id": "482119167148435",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerselfexclusions.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc": {
+          "id": "1069822254689533",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags": {
+          "id": "189323512428672",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_playertags.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_provinces": {
+          "id": "75658825673841",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_provinces.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_regions": {
+          "id": "1099879036601314",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_regions.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_sites": {
+          "id": "368810734273155",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_sites.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts": {
+          "id": "276858098298604",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactionfacts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactiontypes": {
+          "id": "1050321363225933",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletactiontypes.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts": {
+          "id": "657737933762611",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactionfacts.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactiontypes": {
+          "id": "1059492723094915",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_walletgameactiontypes.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats": {
+          "id": "425087896494872",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_der_stg_wallethourlystats.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_bonus": {
+          "id": "789732037507038",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_bonus.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_campaigns": {
+          "id": "1112266335352791",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_campaigns.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_cust_rate_change_segmentos": {
+          "id": "783915158693418",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_cust_rate_change_segmentos.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_customer": {
+          "id": "166689893977630",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_customer.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_custratechange": {
+          "id": "649383277951605",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_custratechange.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_event_settlled": {
+          "id": "165376535814704",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_event_settlled.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_maestras": {
+          "id": "711669619036597",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_maestras.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets": {
+          "id": "392995717285258",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed": {
+          "id": "857259905390692",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_placed_bets_feed.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_resettlled_bets": {
+          "id": "972250165740965",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_resettlled_bets.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets": {
+          "id": "1121905727246274",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_settled_bets.yml"
+        },
+        "wf_bronze_playtechcodereonlinemx_stg_genbet_stg_split_resettlled_bets": {
+          "id": "1116872567622757",
+          "relative_path": "../../workflows/playtech/wf_bronze_playtechcodereonlinemx_stg_genbet_stg_split_resettlled_bets.yml"
+        },
+        "wf_gold_client_pan": {
+          "id": "342285125711360",
+          "relative_path": "../../workflows/gold_client/wf_gold_client_pan.yml"
+        },
+        "wf_gold_pan_dim_slot_machine": {
+          "id": "327081086199223",
+          "relative_path": "../../workflows/gold_products/dim/wf_gold_pan_dim_slot_machine.yml"
+        },
+        "wf_gold_pan_fac_slot_player_session": {
+          "id": "192990465064907",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_pan_fac_slot_player_session.yml"
+        },
+        "wf_gold_products_fact_balances": {
+          "id": "165717019108277",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_balances.yml"
+        },
+        "wf_gold_products_fact_bet_leg_transactions": {
+          "id": "618731588830289",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_bet_leg_transactions.yml"
+        },
+        "wf_gold_products_fact_bet_ticket": {
+          "id": "670722752177455",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_bet_ticket.yml"
+        },
+        "wf_gold_products_fact_bonus_casino": {
+          "id": "826470518478349",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_bonus_casino.yml"
+        },
+        "wf_gold_products_fact_casino_game_transactions": {
+          "id": "529384396419079",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_casino_game_transactions.yml"
+        },
+        "wf_gold_products_fact_deposits": {
+          "id": "391819029900903",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_deposits.yml"
+        },
+        "wf_gold_products_fact_transactions": {
+          "id": "68424907230019",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_transactions.yml"
+        },
+        "wf_gold_products_fact_withdraws": {
+          "id": "346292751573038",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_fact_withdraws.yml"
+        },
+        "wf_gold_products_online_fact_casino_slots": {
+          "id": "99797115031428",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_online_fact_casino_slots.yml"
+        },
+        "wf_gold_products_slots_dim_machine_arg": {
+          "id": "351577189479948",
+          "relative_path": "../../workflows/gold_products/dim/wf_gold_products_slots_dim_machine_arg.yml"
+        },
+        "wf_gold_products_slots_ita": {
+          "id": "781153088111857",
+          "relative_path": "../../workflows/gold_products/dim/wf_gold_products_slots_ita.yml"
+        },
+        "wf_gold_products_slots_ury": {
+          "id": "333855582487256",
+          "relative_path": "../../workflows/gold_products/dim/wf_gold_products_slots_ury.yml"
+        },
+        "wf_gold_products_sportbook_fact_bet_unit_activity": {
+          "id": "19483548833446",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_bet_unit_activity.yml"
+        },
+        "wf_gold_products_sportbook_fact_customercard_balances_col": {
+          "id": "1097897956982609",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_col.yml"
+        },
+        "wf_gold_products_sportbook_fact_customercard_balances_esp": {
+          "id": "382398688095609",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_esp.yml"
+        },
+        "wf_gold_products_sportbook_fact_customercard_balances_mex": {
+          "id": "836648509060307",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_mex.yml"
+        },
+        "wf_gold_products_sportbook_fact_customercard_balances_pan": {
+          "id": "1043117134366482",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_customercard_balances_pan.yml"
+        },
+        "wf_gold_products_sportbook_fact_sports_shop_transactions": {
+          "id": "192320447546905",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_sports_shop_transactions.yml"
+        },
+        "wf_gold_products_sportbook_fact_terminal_balances_esp": {
+          "id": "1111331040787580",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_esp.yml"
+        },
+        "wf_gold_products_sportbook_fact_terminal_balances_mex": {
+          "id": "884728041632701",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_mex.yml"
+        },
+        "wf_gold_products_sportbook_fact_terminal_balances_pan": {
+          "id": "760919833382802",
+          "relative_path": "../../workflows/gold_products/fact/wf_gold_products_sportbook_fact_terminal_balances_pan.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betlegs": {
+          "id": "363475630622152",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betlegs.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betresultproperties": {
+          "id": "359841127240650",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betresultproperties.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betresults": {
+          "id": "724432521331888",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betresults.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_bets": {
+          "id": "475817862724528",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_bets.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betticketadditionalinfos": {
+          "id": "959878456073021",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betticketbonusofferinformations": {
+          "id": "621544708350636",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_betticketproperties": {
+          "id": "6857405348179",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_betticketproperties.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_bettickets": {
+          "id": "465545518827946",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_bettickets.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_bettickettransactions": {
+          "id": "476668712057721",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_bettickettransactions.yml"
+        },
+        "wf_main_bgt_madrid_bettingservice_bettypelegs": {
+          "id": "698637873529950",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_main_bgt_madrid_bettingservice_bettypelegs.yml"
+        },
+        "wf_main_bgt_madrid_paymentservice_journalentries": {
+          "id": "1103192233450460",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_main_bgt_madrid_paymentservice_journalentries.yml"
+        },
+        "wf_main_bgt_madrid_paymentservice_transactions": {
+          "id": "761237027159280",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_main_bgt_madrid_paymentservice_transactions.yml"
+        },
+        "wf_main_bgt_madrid_userservice_dictionaryentries": {
+          "id": "644413448905780",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_main_bgt_madrid_userservice_dictionaryentries.yml"
+        },
+        "wf_main_bgt_madrid_userservice_umparametervalues": {
+          "id": "348766669287403",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_main_bgt_madrid_userservice_umparametervalues.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betlegs": {
+          "id": "13752018454929",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betlegs.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betresultproperties": {
+          "id": "250051902966529",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betresultproperties.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betresults": {
+          "id": "1053886791938624",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betresults.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_bets": {
+          "id": "203197714742740",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_bets.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betticketadditionalinfos": {
+          "id": "411987875019209",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betticketbonusofferinformations": {
+          "id": "456262176495769",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_betticketproperties": {
+          "id": "411943684338210",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_betticketproperties.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_bettickets": {
+          "id": "951172379818760",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_bettickets.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_bettickettransactions": {
+          "id": "28872878970920",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_bettickettransactions.yml"
+        },
+        "wf_main_bgt_valencia_bettingservice_bettypelegs": {
+          "id": "12220127717914",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_main_bgt_valencia_bettingservice_bettypelegs.yml"
+        },
+        "wf_main_bgt_valencia_paymentservice_journalentries": {
+          "id": "331759393785580",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_main_bgt_valencia_paymentservice_journalentries.yml"
+        },
+        "wf_main_bgt_valencia_paymentservice_transactions": {
+          "id": "854414346980567",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_main_bgt_valencia_paymentservice_transactions.yml"
+        },
+        "wf_main_bgt_valencia_userservice_dictionaryentries": {
+          "id": "68788467547178",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_main_bgt_valencia_userservice_dictionaryentries.yml"
+        },
+        "wf_main_bgt_valencia_userservice_umparametervalues": {
+          "id": "1079011492148313",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_main_bgt_valencia_userservice_umparametervalues.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betlegs": {
+          "id": "679928962866382",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betlegs.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betresultproperties": {
+          "id": "728688949066051",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betresultproperties.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betresults": {
+          "id": "1055320574170649",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betresults.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_bets": {
+          "id": "139946489746732",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_bets.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betticketadditionalinfos": {
+          "id": "787333200325931",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betticketbonusofferinformations": {
+          "id": "1049614399287488",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_betticketproperties": {
+          "id": "374367910273367",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_betticketproperties.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_bettickets": {
+          "id": "158253975205022",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_bettickets.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_bettickettransactions": {
+          "id": "587531739896389",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_bettickettransactions.yml"
+        },
+        "wf_main_bgt_victoria_bettingservice_bettypelegs": {
+          "id": "972673745011997",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_main_bgt_victoria_bettingservice_bettypelegs.yml"
+        },
+        "wf_main_bgt_victoria_paymentservice_journalentries": {
+          "id": "1018223316027263",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_main_bgt_victoria_paymentservice_journalentries.yml"
+        },
+        "wf_main_bgt_victoria_paymentservice_transactions": {
+          "id": "810913051299840",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_main_bgt_victoria_paymentservice_transactions.yml"
+        },
+        "wf_main_bgt_victoria_userservice_dictionaryentries": {
+          "id": "442854908654553",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_main_bgt_victoria_userservice_dictionaryentries.yml"
+        },
+        "wf_main_bgt_victoria_userservice_umparametervalues": {
+          "id": "52825275203127",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_main_bgt_victoria_userservice_umparametervalues.yml"
+        },
+        "wf_main_bolt_ury": {
+          "id": "288168419296575",
+          "relative_path": "../../workflows/bolt/ury/wf_main_bolt_ury.yml"
+        },
+        "wf_main_gold_products_dim_customer": {
+          "id": "1100976024523764",
+          "relative_path": "../../workflows/gold_products/dim/wf_main_gold_products_dim_customer.yml"
+        },
+        "wf_main_gold_products_dim_customercard": {
+          "id": "1052364824326041",
+          "relative_path": "../../workflows/gold_products/dim/wf_main_gold_products_dim_customercard.yml"
+        },
+        "wf_main_gold_products_dim_hall": {
+          "id": "276139723922067",
+          "relative_path": "../../workflows/gold_products/dim/wf_main_gold_products_dim_hall.yml"
+        },
+        "wf_main_gold_products_dim_nodes": {
+          "id": "463157904985395",
+          "relative_path": "../../workflows/gold_products/dim/wf_main_gold_products_dim_nodes.yml"
+        },
+        "wf_main_pazbibdita_ita": {
+          "id": "695686903561253",
+          "relative_path": "../../workflows/pazbibdita/ita/wf_main_pazbibdita_ita.yml"
+        },
+        "wf_main_playtech_coderemex_accounttypes": {
+          "id": "852559176272257",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_accounttypes.yml"
+        },
+        "wf_main_playtech_coderemex_basebfhourlystats": {
+          "id": "635401462105288",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_basebfhourlystats.yml"
+        },
+        "wf_main_playtech_coderemex_billingsettings": {
+          "id": "642827168175064",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_billingsettings.yml"
+        },
+        "wf_main_playtech_coderemex_bin2bank": {
+          "id": "762729922124301",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_bin2bank.yml"
+        },
+        "wf_main_playtech_coderemex_bonusactions": {
+          "id": "721061182701136",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_bonusactions.yml"
+        },
+        "wf_main_playtech_coderemex_bonushourlystats": {
+          "id": "415408646305801",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_bonushourlystats.yml"
+        },
+        "wf_main_playtech_coderemex_businesscontexts": {
+          "id": "267925320699906",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_businesscontexts.yml"
+        },
+        "wf_main_playtech_coderemex_casinoclientskins": {
+          "id": "214591907009510",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_casinoclientskins.yml"
+        },
+        "wf_main_playtech_coderemex_casinos": {
+          "id": "1056131856760276",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_casinos.yml"
+        },
+        "wf_main_playtech_coderemex_clientchannels": {
+          "id": "429672379666921",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_clientchannels.yml"
+        },
+        "wf_main_playtech_coderemex_clientparameters": {
+          "id": "257573142856628",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_clientparameters.yml"
+        },
+        "wf_main_playtech_coderemex_context": {
+          "id": "717930791763360",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_context.yml"
+        },
+        "wf_main_playtech_coderemex_countries": {
+          "id": "646628196140775",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_countries.yml"
+        },
+        "wf_main_playtech_coderemex_currencies": {
+          "id": "814267971711882",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_currencies.yml"
+        },
+        "wf_main_playtech_coderemex_currencyrates": {
+          "id": "993278190939190",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_currencyrates.yml"
+        },
+        "wf_main_playtech_coderemex_depositgroups": {
+          "id": "110615906099064",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_depositgroups.yml"
+        },
+        "wf_main_playtech_coderemex_devicecontexts": {
+          "id": "350577884368086",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_devicecontexts.yml"
+        },
+        "wf_main_playtech_coderemex_devices": {
+          "id": "65603871965512",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_devices.yml"
+        },
+        "wf_main_playtech_coderemex_faileddepositattempts": {
+          "id": "936773796807303",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_faileddepositattempts.yml"
+        },
+        "wf_main_playtech_coderemex_failedloginattempts": {
+          "id": "893229694621366",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_failedloginattempts.yml"
+        },
+        "wf_main_playtech_coderemex_forgottenplayers": {
+          "id": "761565328599603",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_forgottenplayers.yml"
+        },
+        "wf_main_playtech_coderemex_gamelist": {
+          "id": "858655912974282",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_gamelist.yml"
+        },
+        "wf_main_playtech_coderemex_games": {
+          "id": "265457663321141",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_games.yml"
+        },
+        "wf_main_playtech_coderemex_gamingvenues": {
+          "id": "1031270879927622",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_gamingvenues.yml"
+        },
+        "wf_main_playtech_coderemex_languages": {
+          "id": "509124235531829",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_languages.yml"
+        },
+        "wf_main_playtech_coderemex_ledgerentrytypes": {
+          "id": "1019832523455330",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_ledgerentrytypes.yml"
+        },
+        "wf_main_playtech_coderemex_merchants": {
+          "id": "760655681887338",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_merchants.yml"
+        },
+        "wf_main_playtech_coderemex_networks": {
+          "id": "587691022396146",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_networks.yml"
+        },
+        "wf_main_playtech_coderemex_paymentmethods": {
+          "id": "810321544151062",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_paymentmethods.yml"
+        },
+        "wf_main_playtech_coderemex_paymentrequests": {
+          "id": "536637213023853",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_paymentrequests.yml"
+        },
+        "wf_main_playtech_coderemex_player_account": {
+          "id": "174069912847374",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_account.yml"
+        },
+        "wf_main_playtech_coderemex_player_custom": {
+          "id": "636341801466132",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_custom.yml"
+        },
+        "wf_main_playtech_coderemex_player_decrypted": {
+          "id": "54307026402534",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_decrypted.yml"
+        },
+        "wf_main_playtech_coderemex_player_network": {
+          "id": "670241996374077",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_network.yml"
+        },
+        "wf_main_playtech_coderemex_player_personal": {
+          "id": "678203832652342",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_personal.yml"
+        },
+        "wf_main_playtech_coderemex_player_signup": {
+          "id": "273874781593954",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_signup.yml"
+        },
+        "wf_main_playtech_coderemex_player_tracking": {
+          "id": "945332347435016",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_tracking.yml"
+        },
+        "wf_main_playtech_coderemex_player_verification": {
+          "id": "109305228100819",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_player_verification.yml"
+        },
+        "wf_main_playtech_coderemex_playeraccounts": {
+          "id": "744034829163802",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playeraccounts.yml"
+        },
+        "wf_main_playtech_coderemex_playerchanges": {
+          "id": "119344709675379",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerchanges.yml"
+        },
+        "wf_main_playtech_coderemex_playercommunicationoptouts": {
+          "id": "927724975055697",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playercommunicationoptouts.yml"
+        },
+        "wf_main_playtech_coderemex_playercommunicationprefs": {
+          "id": "898414786843346",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playercommunicationprefs.yml"
+        },
+        "wf_main_playtech_coderemex_playerloginsessions": {
+          "id": "528409755479507",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerloginsessions.yml"
+        },
+        "wf_main_playtech_coderemex_playerloginsessions_extrainfo": {
+          "id": "641319571600355",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerloginsessions_extrainfo.yml"
+        },
+        "wf_main_playtech_coderemex_playerpaymentadjustments": {
+          "id": "701517525928412",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerpaymentadjustments.yml"
+        },
+        "wf_main_playtech_coderemex_playerpayments": {
+          "id": "600142398011504",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerpayments.yml"
+        },
+        "wf_main_playtech_coderemex_playerpmaccounts": {
+          "id": "132310494234830",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerpmaccounts.yml"
+        },
+        "wf_main_playtech_coderemex_playerregulationstatuses": {
+          "id": "624556515069667",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerregulationstatuses.yml"
+        },
+        "wf_main_playtech_coderemex_playerresponsiblegaminglimits": {
+          "id": "1049670716977079",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerresponsiblegaminglimits.yml"
+        },
+        "wf_main_playtech_coderemex_playerriskprofiles": {
+          "id": "1004979524879090",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerriskprofiles.yml"
+        },
+        "wf_main_playtech_coderemex_playerselfexclusions": {
+          "id": "725237026620361",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerselfexclusions.yml"
+        },
+        "wf_main_playtech_coderemex_playerstc": {
+          "id": "960869800973887",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playerstc.yml"
+        },
+        "wf_main_playtech_coderemex_playertags": {
+          "id": "254532183427528",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_playertags.yml"
+        },
+        "wf_main_playtech_coderemex_provinces": {
+          "id": "880215867963706",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_provinces.yml"
+        },
+        "wf_main_playtech_coderemex_regions": {
+          "id": "766990417514772",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_regions.yml"
+        },
+        "wf_main_playtech_coderemex_sites": {
+          "id": "162738944907879",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_sites.yml"
+        },
+        "wf_main_playtech_coderemex_walletactionfacts": {
+          "id": "1083900641160732",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_walletactionfacts.yml"
+        },
+        "wf_main_playtech_coderemex_walletactiontypes": {
+          "id": "99387595471865",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_walletactiontypes.yml"
+        },
+        "wf_main_playtech_coderemex_walletgameactionfacts": {
+          "id": "1000353340189212",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_walletgameactionfacts.yml"
+        },
+        "wf_main_playtech_coderemex_walletgameactiontypes": {
+          "id": "492301324588518",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_walletgameactiontypes.yml"
+        },
+        "wf_main_playtech_coderemex_wallethourlystats": {
+          "id": "882133637343159",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_coderemex_wallethourlystats.yml"
+        },
+        "wf_main_playtech_genbet_api_bonus_awarded": {
+          "id": "249446567252823",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_bonus_awarded.yml"
+        },
+        "wf_main_playtech_genbet_api_bonus_completed": {
+          "id": "551189502102041",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_bonus_completed.yml"
+        },
+        "wf_main_playtech_genbet_api_bonus_expiry": {
+          "id": "345328703184267",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_bonus_expiry.yml"
+        },
+        "wf_main_playtech_genbet_api_bonus_optin": {
+          "id": "36245618512188",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_bonus_optin.yml"
+        },
+        "wf_main_playtech_genbet_api_bonus_started": {
+          "id": "896905621448778",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_bonus_started.yml"
+        },
+        "wf_main_playtech_genbet_api_campaigns": {
+          "id": "132241170928483",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_campaigns.yml"
+        },
+        "wf_main_playtech_genbet_api_customer": {
+          "id": "518989292740736",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_customer.yml"
+        },
+        "wf_main_playtech_genbet_api_custratechange": {
+          "id": "94813340995343",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_custratechange.yml"
+        },
+        "wf_main_playtech_genbet_api_event_settled": {
+          "id": "915577395427794",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_event_settled.yml"
+        },
+        "wf_main_playtech_genbet_api_placed_bets": {
+          "id": "842631558124511",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_placed_bets.yml"
+        },
+        "wf_main_playtech_genbet_api_placed_bets_feed": {
+          "id": "762050098974500",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_placed_bets_feed.yml"
+        },
+        "wf_main_playtech_genbet_api_resettled_bets": {
+          "id": "796258220603001",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_resettled_bets.yml"
+        },
+        "wf_main_playtech_genbet_api_settled_bets": {
+          "id": "566515506267866",
+          "relative_path": "../../workflows/playtech/wf_main_playtech_genbet_api_settled_bets.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_bonushourlystats": {
+          "id": "165475746946262",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_bonushourlystats.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_games": {
+          "id": "949665407897277",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_games.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_ledgerentriesfacts": {
+          "id": "730055404643264",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_ledgerentriesfacts.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_playerchanges": {
+          "id": "403372556506920",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_playerchanges.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_playerloginsessions_extrainfo": {
+          "id": "332275718880307",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_playerloginsessions_extrainfo.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_playerpayments": {
+          "id": "187032374841029",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_playerpayments.yml"
+        },
+        "wf_main_playtechcodereonlinemex_stg_der_playertags": {
+          "id": "903972157610786",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemex_stg_der_playertags.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_basebfhourlystats": {
+          "id": "105027231677281",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_basebfhourlystats.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_billingsettings": {
+          "id": "342584342149515",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_billingsettings.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_bin2bank": {
+          "id": "293407698748645",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_bin2bank.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_bonusactions": {
+          "id": "681345981096497",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_bonusactions.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_businesscontexts": {
+          "id": "636824632712614",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_businesscontexts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_casinoclientskins": {
+          "id": "711914363353413",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_casinoclientskins.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_casinos": {
+          "id": "826589017895178",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_casinos.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_clientchannels": {
+          "id": "285659401289019",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_clientchannels.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_clientparameters": {
+          "id": "623800671961726",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_clientparameters.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_context": {
+          "id": "598765361034374",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_context.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_countries": {
+          "id": "338707957557012",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_countries.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_currencies": {
+          "id": "492672514789717",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_currencies.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_currencyrates": {
+          "id": "1044631804792560",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_currencyrates.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_depositgroups": {
+          "id": "619988639164143",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_depositgroups.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_devicecontexts": {
+          "id": "401966780214981",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_devicecontexts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_devices": {
+          "id": "93086835599659",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_devices.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_faileddepositattempts": {
+          "id": "478405895067993",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_faileddepositattempts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_failedloginattempts": {
+          "id": "433545321969682",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_failedloginattempts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_forgottenplayers": {
+          "id": "989043436988115",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_forgottenplayers.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_gamelist": {
+          "id": "604009387519026",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_gamelist.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_gamingvenues": {
+          "id": "645636381582666",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_gamingvenues.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_languages": {
+          "id": "811567737606885",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_languages.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_ledgerentrytypes": {
+          "id": "789129354553066",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_ledgerentrytypes.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_merchants": {
+          "id": "546590148481713",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_merchants.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_networks": {
+          "id": "959911854332003",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_networks.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_paymentmethods": {
+          "id": "435729520155705",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_paymentmethods.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_paymentrequests": {
+          "id": "814885611339134",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_paymentrequests.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_account": {
+          "id": "799755069558181",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_account.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_custom": {
+          "id": "4940362794483",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_custom.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_decrypted": {
+          "id": "909001024437682",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_decrypted.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_network": {
+          "id": "691427952381110",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_network.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_personal": {
+          "id": "746460300912899",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_personal.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_signup": {
+          "id": "965670059523595",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_signup.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_tracking": {
+          "id": "548659397266065",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_tracking.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_player_verification": {
+          "id": "911009838161099",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_player_verification.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playeraccounts": {
+          "id": "566981286499417",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playeraccounts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playercommunicationoptouts": {
+          "id": "505188714992001",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playercommunicationoptouts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playercommunicationprefs": {
+          "id": "551428502668941",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playercommunicationprefs.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerloginsessions": {
+          "id": "622892048355627",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerloginsessions.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerpaymentadjustments": {
+          "id": "947307289608141",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerpaymentadjustments.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerpmaccounts": {
+          "id": "881238322412620",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerpmaccounts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerregulationstatuses": {
+          "id": "742534004280391",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerregulationstatuses.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerresponsiblegaminglimits": {
+          "id": "478051201217846",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerresponsiblegaminglimits.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerriskprofiles": {
+          "id": "1024050468917339",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerriskprofiles.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerselfexclusions": {
+          "id": "817916781617847",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerselfexclusions.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_playerstc": {
+          "id": "260714050111651",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_playerstc.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_provinces": {
+          "id": "462306708675143",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_provinces.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_regions": {
+          "id": "491919448250378",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_regions.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_sites": {
+          "id": "621083209255101",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_sites.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_walletactionfacts": {
+          "id": "461422929752723",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_walletactionfacts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_walletactiontypes": {
+          "id": "124015682177369",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_walletactiontypes.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_walletgameactionfacts": {
+          "id": "875707001572511",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_walletgameactionfacts.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_walletgameactiontypes": {
+          "id": "643424039189526",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_walletgameactiontypes.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_der_wallethourlystats": {
+          "id": "185014909260432",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_der_wallethourlystats.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_bonus": {
+          "id": "806848423607234",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_bonus.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_campaigns": {
+          "id": "591911656719115",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_campaigns.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_cust_rate_change_segmentos": {
+          "id": "929135926374859",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_cust_rate_change_segmentos.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_customer": {
+          "id": "1021375882772642",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_customer.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_custratechange": {
+          "id": "165389784463792",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_custratechange.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_event_settlled": {
+          "id": "751539003929955",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_event_settlled.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_maestras": {
+          "id": "816939697019220",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_maestras.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_placed_bets": {
+          "id": "137639209747385",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_placed_bets.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_placed_bets_feed": {
+          "id": "81356245334229",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_placed_bets_feed.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_resettlled_bets": {
+          "id": "858012520156084",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_resettlled_bets.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_settled_bets": {
+          "id": "222851259464574",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_settled_bets.yml"
+        },
+        "wf_main_playtechcodereonlinemx_stg_genbet_split_resettlled_bets": {
+          "id": "367266745055283",
+          "relative_path": "../../workflows/playtech/wf_main_playtechcodereonlinemx_stg_genbet_split_resettlled_bets.yml"
+        },
+        "wf_main_siebel_arg": {
+          "id": "286712013621549",
+          "relative_path": "../../workflows/siebel/arg/wf_main_siebel_arg.yml"
+        },
+        "wf_main_siebel_esp": {
+          "id": "819445564242772",
+          "relative_path": "../../workflows/siebel/esp/wf_main_siebel_esp.yml"
+        },
+        "wf_main_siebel_pan": {
+          "id": "982837176455097",
+          "relative_path": "../../workflows/siebel/pan/wf_main_siebel_pan.yml"
+        },
+        "wf_main_siebel_ury_car": {
+          "id": "150556863412344",
+          "relative_path": "../../workflows/siebel/ury/wf_main_siebel_ury_car.yml"
+        },
+        "wf_main_siebel_ury_hru": {
+          "id": "538394205627234",
+          "relative_path": "../../workflows/siebel/ury/wf_main_siebel_ury_hru.yml"
+        },
+        "wf_main_wigos_pan": {
+          "id": "246371161603518",
+          "relative_path": "../../workflows/wigos/pan/wf_main_wigos_pan.yml"
+        },
+        "wf_orch_bgt_madrid_bettingservice": {
+          "id": "901941361999286",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_orch_bgt_madrid_bettingservice.yml"
+        },
+        "wf_orch_bgt_madrid_bonusservice": {
+          "id": "118639060842116",
+          "relative_path": "../../workflows/bgt/madrid/bonusservice/wf_orch_bgt_madrid_bonusservice.yml"
+        },
+        "wf_orch_bgt_madrid_generalservice": {
+          "id": "1006294798143917",
+          "relative_path": "../../workflows/bgt/madrid/generalservice/wf_orch_bgt_madrid_generalservice.yml"
+        },
+        "wf_orch_bgt_madrid_paymentservice": {
+          "id": "445069977971062",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_orch_bgt_madrid_paymentservice.yml"
+        },
+        "wf_orch_bgt_madrid_userservice": {
+          "id": "620476493744983",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_orch_bgt_madrid_userservice.yml"
+        },
+        "wf_orch_bgt_valencia_bettingservice": {
+          "id": "337137153299130",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_orch_bgt_valencia_bettingservice.yml"
+        },
+        "wf_orch_bgt_valencia_bonusservice": {
+          "id": "110569485116008",
+          "relative_path": "../../workflows/bgt/valencia/bonusservice/wf_orch_bgt_valencia_bonusservice.yml"
+        },
+        "wf_orch_bgt_valencia_generalservice": {
+          "id": "698860074740459",
+          "relative_path": "../../workflows/bgt/valencia/generalservice/wf_orch_bgt_valencia_generalservice.yml"
+        },
+        "wf_orch_bgt_valencia_paymentservice": {
+          "id": "285735084884872",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_orch_bgt_valencia_paymentservice.yml"
+        },
+        "wf_orch_bgt_valencia_userservice": {
+          "id": "245535291775629",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_orch_bgt_valencia_userservice.yml"
+        },
+        "wf_orch_bgt_victoria_bettingservice": {
+          "id": "133568582927184",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_orch_bgt_victoria_bettingservice.yml"
+        },
+        "wf_orch_bgt_victoria_bonusservice": {
+          "id": "725476538922770",
+          "relative_path": "../../workflows/bgt/victoria/bonusservice/wf_orch_bgt_victoria_bonusservice.yml"
+        },
+        "wf_orch_bgt_victoria_generalservice": {
+          "id": "1082364751710519",
+          "relative_path": "../../workflows/bgt/victoria/generalservice/wf_orch_bgt_victoria_generalservice.yml"
+        },
+        "wf_orch_bgt_victoria_paymentservice": {
+          "id": "130354479772358",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_orch_bgt_victoria_paymentservice.yml"
+        },
+        "wf_orch_bgt_victoria_userservice": {
+          "id": "126190965289880",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_orch_bgt_victoria_userservice.yml"
+        },
+        "wf_orch_bgt_viena_hist_mapping": {
+          "id": "431930647064350",
+          "relative_path": "../../workflows/bgt/viena/codere/wf_orch_bgt_viena_hist_mapping.yml"
+        },
+        "wf_orch_caba_card_freebets_vouchers_bonus": {
+          "id": "614738143129763",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_card_freebets_vouchers_bonus.yml"
+        },
+        "wf_orch_caba_contact_account": {
+          "id": "56754175880538",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_contact_account.yml"
+        },
+        "wf_orch_caba_dynamics_config": {
+          "id": "479017072419290",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_dynamics_config.yml"
+        },
+        "wf_orch_caba_facts": {
+          "id": "952535876144350",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_facts.yml"
+        },
+        "wf_orch_caba_slots": {
+          "id": "35925957101222",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_slots.yml"
+        },
+        "wf_orch_caba_system_license": {
+          "id": "521829063558034",
+          "relative_path": "../../workflows/codere/caba/caba_mscrm/wf_orch_caba_system_license.yml"
+        },
+        "wf_orch_casino_cdr_gametransactions": {
+          "id": "875063220269216",
+          "relative_path": "../../workflows/codere/casino/cdr_gameTransactions/wf_orch_casino_cdr_gametransactions.yml"
+        },
+        "wf_orch_codereid_aux_cdrid": {
+          "id": "845469636915263",
+          "relative_path": "../../workflows/codere/codereid/aux_cdrid/wf_orch_codereid_aux_cdrid.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_card_freebets_vouchers_bonus": {
+          "id": "71767059883389",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_card_freebets_vouchers_bonus.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_cdr_gametransactionbase": {
+          "id": "1118804037842238",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_cdr_gametransactionbase.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_contact_account": {
+          "id": "457569483749198",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_contact_account.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_dynamics_config": {
+          "id": "242354940631708",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_dynamics_config.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_facts": {
+          "id": "203689643222154",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_facts.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_slots": {
+          "id": "168692880216373",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_slots.yml"
+        },
+        "wf_orch_codereid_cdrid_mscrm_system_license": {
+          "id": "1016349008411773",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_orch_codereid_cdrid_mscrm_system_license.yml"
+        },
+        "wf_orch_codereid_playtechmx": {
+          "id": "969351033848138",
+          "relative_path": "../../workflows/codere/codereid/playtechmx/wf_orch_codereid_playtechmx.yml"
+        },
+        "wf_orch_gold_products": {
+          "id": "760571724937078",
+          "relative_path": "../../workflows/gold_products/fact/wf_orch_gold_products.yml"
+        },
+        "wf_orch_gold_products_dim": {
+          "id": "769192305123770",
+          "relative_path": "../../workflows/gold_products/dim/wf_orch_gold_products_dim.yml"
+        },
+        "wf_orch_gold_products_static_dim": {
+          "id": "749956100675750",
+          "relative_path": "../../workflows/gold_products/dim/wf_orch_gold_products_static_dim.yml"
+        },
+        "wf_orch_incr_bgt_madrid_bettingservice": {
+          "id": "909143904851449",
+          "relative_path": "../../workflows/bgt/madrid/incremental/wf_orch_incr_bgt_madrid_bettingservice.yml"
+        },
+        "wf_orch_incr_bgt_madrid_bonus_general_payment": {
+          "id": "654190160169776",
+          "relative_path": "../../workflows/bgt/madrid/incremental/wf_orch_incr_bgt_madrid_bonus_general_payment.yml"
+        },
+        "wf_orch_incr_bgt_madrid_userservice": {
+          "id": "474929223225214",
+          "relative_path": "../../workflows/bgt/madrid/incremental/wf_orch_incr_bgt_madrid_userservice.yml"
+        },
+        "wf_orch_incr_bgt_valencia_bettingservice": {
+          "id": "80617091544720",
+          "relative_path": "../../workflows/bgt/valencia/incremental/wf_orch_incr_bgt_valencia_bettingservice.yml"
+        },
+        "wf_orch_incr_bgt_valencia_bonus_general_payment": {
+          "id": "49641726168449",
+          "relative_path": "../../workflows/bgt/valencia/incremental/wf_orch_incr_bgt_valencia_bonus_general_payment.yml"
+        },
+        "wf_orch_incr_bgt_valencia_userservice": {
+          "id": "713168946046852",
+          "relative_path": "../../workflows/bgt/valencia/incremental/wf_orch_incr_bgt_valencia_userservice.yml"
+        },
+        "wf_orch_incr_bgt_victoria_bettingservice": {
+          "id": "48916009817144",
+          "relative_path": "../../workflows/bgt/victoria/incremental/wf_orch_incr_bgt_victoria_bettingservice.yml"
+        },
+        "wf_orch_incr_bgt_victoria_bonus_general_payment": {
+          "id": "776608545377453",
+          "relative_path": "../../workflows/bgt/victoria/incremental/wf_orch_incr_bgt_victoria_bonus_general_payment.yml"
+        },
+        "wf_orch_incr_bgt_victoria_userservice": {
+          "id": "133606272145887",
+          "relative_path": "../../workflows/bgt/victoria/incremental/wf_orch_incr_bgt_victoria_userservice.yml"
+        },
+        "wf_orch_incr_bgt_viena": {
+          "id": "287046536518544",
+          "relative_path": "../../workflows/bgt/viena/codere/wf_orch_incr_bgt_viena.yml"
+        },
+        "wf_orch_incr_caba_core_facts_slots": {
+          "id": "18407953851100",
+          "relative_path": "../../workflows/codere/incremental/wf_orch_incr_caba_core_facts_slots.yml"
+        },
+        "wf_orch_incr_caba_promo_config": {
+          "id": "315583868130974",
+          "relative_path": "../../workflows/codere/incremental/wf_orch_incr_caba_promo_config.yml"
+        },
+        "wf_orch_incr_casino_cdr_gametransactions": {
+          "id": "448926946904324",
+          "relative_path": "../../workflows/codere/incremental/wf_orch_incr_casino_cdr_gametransactions.yml"
+        },
+        "wf_orch_incr_codereid_core_facts_slots": {
+          "id": "500318275397198",
+          "relative_path": "../../workflows/codere/incremental/wf_orch_incr_codereid_core_facts_slots.yml"
+        },
+        "wf_orch_incr_codereid_promo_config_aux": {
+          "id": "141074329217478",
+          "relative_path": "../../workflows/codere/incremental/wf_orch_incr_codereid_promo_config_aux.yml"
+        },
+        "wf_orch_incr_playtech_genbet_api": {
+          "id": "935781368182291",
+          "relative_path": "../../workflows/playtech/incremental/wf_orch_incr_playtech_genbet_api.yml"
+        },
+        "wf_orch_incr_playtech_primarias": {
+          "id": "477974506447374",
+          "relative_path": "../../workflows/playtech/incremental/wf_orch_incr_playtech_primarias.yml"
+        },
+        "wf_orch_incr_playtech_secundarias": {
+          "id": "663246337172358",
+          "relative_path": "../../workflows/playtech/incremental/wf_orch_incr_playtech_secundarias.yml"
+        },
+        "wf_orch_incr_playtech_terciarias": {
+          "id": "888114670101101",
+          "relative_path": "../../workflows/playtech/incremental/wf_orch_incr_playtech_terciarias.yml"
+        },
+        "wf_orch_ita": {
+          "id": "294776566454868",
+          "relative_path": "../../workflows/pazbibdita/ita/wf_orch_ita.yml"
+        },
+        "wf_orch_playtech_migration_der": {
+          "id": "424005778710762",
+          "relative_path": "../../workflows/playtech/migration/wf_orch_playtech_migration_der.yml"
+        },
+        "wf_orch_playtech_migration_der_big_tables": {
+          "id": "782644339368577",
+          "relative_path": "../../workflows/playtech/migration/wf_orch_playtech_migration_der_big_tables.yml"
+        },
+        "wf_orch_playtech_migration_genbet": {
+          "id": "575203905518282",
+          "relative_path": "../../workflows/playtech/migration/wf_orch_playtech_migration_genbet.yml"
+        },
+        "wf_orch_playtech_migration_genbet_big_tables": {
+          "id": "423202508078089",
+          "relative_path": "../../workflows/playtech/migration/wf_orch_playtech_migration_genbet_big_tables.yml"
+        },
+        "wf_orch_silver_staging_static_tables": {
+          "id": "817759345915048",
+          "relative_path": "../../workflows/silver_staging/static/wf_orch_silver_staging_static_tables.yml"
+        },
+        "wf_orch_ury": {
+          "id": "1117681938798281",
+          "relative_path": "../../workflows/siebel/ury/wf_orch_ury.yml"
+        },
+        "wf_orch_wallet_cosmos": {
+          "id": "360282555345595",
+          "relative_path": "../../workflows/codere/cosmos/wf_orch_wallet_cosmos.yml"
+        },
+        "wf_silver_bgt_madrid": {
+          "id": "29552442911028",
+          "relative_path": "../../workflows/bgt/wf_silver_bgt_madrid.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betlegs": {
+          "id": "204494634675919",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betlegs.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betresultproperties": {
+          "id": "1068276735733546",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betresultproperties.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betresults": {
+          "id": "168174079371582",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betresults.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_bets": {
+          "id": "134252851748540",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bets.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betticketadditionalinfos": {
+          "id": "1086109549934774",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betticketbonusofferinformations": {
+          "id": "789869856601184",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_betticketproperties": {
+          "id": "414998536411635",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_betticketproperties.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_bettickets": {
+          "id": "197501207852230",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettickets.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_bettickettransactions": {
+          "id": "1070104631234408",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettickettransactions.yml"
+        },
+        "wf_silver_bgt_madrid_bettingservice_bettypelegs": {
+          "id": "424835054613553",
+          "relative_path": "../../workflows/bgt/madrid/bettingservice/wf_silver_bgt_madrid_bettingservice_bettypelegs.yml"
+        },
+        "wf_silver_bgt_madrid_paymentservice_journalentries": {
+          "id": "538366880608869",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_silver_bgt_madrid_paymentservice_journalentries.yml"
+        },
+        "wf_silver_bgt_madrid_paymentservice_transactions": {
+          "id": "781565591439230",
+          "relative_path": "../../workflows/bgt/madrid/paymentservice/wf_silver_bgt_madrid_paymentservice_transactions.yml"
+        },
+        "wf_silver_bgt_madrid_userservice_dictionaryentries": {
+          "id": "1035653905059683",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_silver_bgt_madrid_userservice_dictionaryentries.yml"
+        },
+        "wf_silver_bgt_madrid_userservice_umparametervalues": {
+          "id": "721161406204087",
+          "relative_path": "../../workflows/bgt/madrid/userservice/wf_silver_bgt_madrid_userservice_umparametervalues.yml"
+        },
+        "wf_silver_bgt_valencia": {
+          "id": "508039334766461",
+          "relative_path": "../../workflows/bgt/wf_silver_bgt_valencia.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betlegs": {
+          "id": "940808344791125",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betlegs.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betresultproperties": {
+          "id": "580002723977613",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betresultproperties.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betresults": {
+          "id": "74187118177389",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betresults.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_bets": {
+          "id": "363460421407921",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bets.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betticketadditionalinfos": {
+          "id": "862836952280122",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betticketbonusofferinformations": {
+          "id": "822199276648174",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_betticketproperties": {
+          "id": "1019267255978080",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_betticketproperties.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_bettickets": {
+          "id": "1069292040800088",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettickets.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_bettickettransactions": {
+          "id": "394197017484933",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettickettransactions.yml"
+        },
+        "wf_silver_bgt_valencia_bettingservice_bettypelegs": {
+          "id": "852837724723500",
+          "relative_path": "../../workflows/bgt/valencia/bettingservice/wf_silver_bgt_valencia_bettingservice_bettypelegs.yml"
+        },
+        "wf_silver_bgt_valencia_paymentservice_journalentries": {
+          "id": "1100388081907102",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_silver_bgt_valencia_paymentservice_journalentries.yml"
+        },
+        "wf_silver_bgt_valencia_paymentservice_transactions": {
+          "id": "298517822511795",
+          "relative_path": "../../workflows/bgt/valencia/paymentservice/wf_silver_bgt_valencia_paymentservice_transactions.yml"
+        },
+        "wf_silver_bgt_valencia_userservice_dictionaryentries": {
+          "id": "588971802731087",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_silver_bgt_valencia_userservice_dictionaryentries.yml"
+        },
+        "wf_silver_bgt_valencia_userservice_umparametervalues": {
+          "id": "740414972986846",
+          "relative_path": "../../workflows/bgt/valencia/userservice/wf_silver_bgt_valencia_userservice_umparametervalues.yml"
+        },
+        "wf_silver_bgt_victoria": {
+          "id": "902116921402050",
+          "relative_path": "../../workflows/bgt/wf_silver_bgt_victoria.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betlegs": {
+          "id": "844516586261834",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betlegs.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betresultproperties": {
+          "id": "126683695171076",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betresultproperties.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betresults": {
+          "id": "728401240089785",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betresults.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_bets": {
+          "id": "313413441359646",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bets.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betticketadditionalinfos": {
+          "id": "641413382336191",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketadditionalinfos.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betticketbonusofferinformations": {
+          "id": "597737158470693",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketbonusofferinformations.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_betticketproperties": {
+          "id": "366818668220280",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_betticketproperties.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_bettickets": {
+          "id": "230873862492761",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettickets.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_bettickettransactions": {
+          "id": "206615712100331",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettickettransactions.yml"
+        },
+        "wf_silver_bgt_victoria_bettingservice_bettypelegs": {
+          "id": "470433496402655",
+          "relative_path": "../../workflows/bgt/victoria/bettingservice/wf_silver_bgt_victoria_bettingservice_bettypelegs.yml"
+        },
+        "wf_silver_bgt_victoria_paymentservice_journalentries": {
+          "id": "456711557297842",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_silver_bgt_victoria_paymentservice_journalentries.yml"
+        },
+        "wf_silver_bgt_victoria_paymentservice_transactions": {
+          "id": "757532110736237",
+          "relative_path": "../../workflows/bgt/victoria/paymentservice/wf_silver_bgt_victoria_paymentservice_transactions.yml"
+        },
+        "wf_silver_bgt_victoria_userservice_dictionaryentries": {
+          "id": "824737460127417",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_silver_bgt_victoria_userservice_dictionaryentries.yml"
+        },
+        "wf_silver_bgt_victoria_userservice_umparametervalues": {
+          "id": "412625721189576",
+          "relative_path": "../../workflows/bgt/victoria/userservice/wf_silver_bgt_victoria_userservice_umparametervalues.yml"
+        },
+        "wf_silver_bgt_viena": {
+          "id": "695242045441691",
+          "relative_path": "../../workflows/bgt/wf_silver_bgt_viena.yml"
+        },
+        "wf_silver_caba": {
+          "id": "10320990767006",
+          "relative_path": "../../workflows/codere/caba/wf_silver_caba.yml"
+        },
+        "wf_silver_casino_cdr_gametransactionbaseco": {
+          "id": "587727419335281",
+          "relative_path": "../../workflows/codere/casino/cdr_gameTransactions/wf_silver_casino_cdr_gametransactionbaseco.yml"
+        },
+        "wf_silver_casino_cdr_gametransactionbasees": {
+          "id": "746723065784324",
+          "relative_path": "../../workflows/codere/casino/cdr_gameTransactions/wf_silver_casino_cdr_gametransactionbasees.yml"
+        },
+        "wf_silver_casino_gametransac_gametransac": {
+          "id": "936710740323050",
+          "relative_path": "../../workflows/codere/casino/monitoring/wf_silver_casino_gametransac_gametransac.yml"
+        },
+        "wf_silver_cdrsbg_promoscdr_dbo_casinoreportbalancesv2": {
+          "id": "509070390355942",
+          "relative_path": "../../workflows/codere/casino/cdr_gameTransactions/wf_silver_cdrsbg_promoscdr_dbo_casinoreportbalancesv2.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_auditbase": {
+          "id": "669450979349129",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_auditbase.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_bettingactivitybase": {
+          "id": "1053305039221498",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_bettingactivityBase.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_gamesessionbase": {
+          "id": "517574858485014",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gamesessionBase.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base": {
+          "id": "574537193184126",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base": {
+          "id": "820148896732430",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_gametransaction3base": {
+          "id": "347589666644482",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransaction3base.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase": {
+          "id": "702057981430301",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_logintracebase": {
+          "id": "831804084576818",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_logintracebase.yml"
+        },
+        "wf_silver_codereid_cdrid_mscrm_cdr_transactionbase": {
+          "id": "849417621286840",
+          "relative_path": "../../workflows/codere/codereid/cdrid_mscrm/wf_silver_codereid_cdrid_mscrm_cdr_transactionbase.yml"
+        },
+        "wf_silver_files_traders_coderepowerapps": {
+          "id": "1048088832514403",
+          "relative_path": "../../workflows/files_traders/wf_silver_files_traders_coderepowerapps.yml"
+        },
+        "wf_silver_ibm_esp": {
+          "id": "300294262906040",
+          "relative_path": "../../workflows/ibm/esp/wf_silver_ibm_esp.yml"
+        },
+        "wf_silver_playtech_coderemex_accounttypes": {
+          "id": "611795796614149",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_accounttypes.yml"
+        },
+        "wf_silver_playtech_coderemex_basebfhourlystats": {
+          "id": "854555465625214",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_basebfhourlystats.yml"
+        },
+        "wf_silver_playtech_coderemex_billingsettings": {
+          "id": "39463555519622",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_billingsettings.yml"
+        },
+        "wf_silver_playtech_coderemex_bin2bank": {
+          "id": "997663481473700",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_bin2bank.yml"
+        },
+        "wf_silver_playtech_coderemex_bonusactions": {
+          "id": "168254842724640",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_bonusactions.yml"
+        },
+        "wf_silver_playtech_coderemex_bonushourlystats": {
+          "id": "733235836085104",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_bonushourlystats.yml"
+        },
+        "wf_silver_playtech_coderemex_businesscontexts": {
+          "id": "205285423215174",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_businesscontexts.yml"
+        },
+        "wf_silver_playtech_coderemex_casinoclientskins": {
+          "id": "252157723088673",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_casinoclientskins.yml"
+        },
+        "wf_silver_playtech_coderemex_casinos": {
+          "id": "519550346665052",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_casinos.yml"
+        },
+        "wf_silver_playtech_coderemex_clientchannels": {
+          "id": "535037960532918",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_clientchannels.yml"
+        },
+        "wf_silver_playtech_coderemex_clientparameters": {
+          "id": "726603572745375",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_clientparameters.yml"
+        },
+        "wf_silver_playtech_coderemex_context": {
+          "id": "947666554805272",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_context.yml"
+        },
+        "wf_silver_playtech_coderemex_countries": {
+          "id": "626850304702022",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_countries.yml"
+        },
+        "wf_silver_playtech_coderemex_currencies": {
+          "id": "339785228559934",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_currencies.yml"
+        },
+        "wf_silver_playtech_coderemex_currencyrates": {
+          "id": "63836837192440",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_currencyrates.yml"
+        },
+        "wf_silver_playtech_coderemex_depositgroups": {
+          "id": "745044362160617",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_depositgroups.yml"
+        },
+        "wf_silver_playtech_coderemex_devicecontexts": {
+          "id": "845458202577727",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_devicecontexts.yml"
+        },
+        "wf_silver_playtech_coderemex_devices": {
+          "id": "1075007990444248",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_devices.yml"
+        },
+        "wf_silver_playtech_coderemex_faileddepositattempts": {
+          "id": "142249855952240",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_faileddepositattempts.yml"
+        },
+        "wf_silver_playtech_coderemex_failedloginattempts": {
+          "id": "400627032881341",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_failedloginattempts.yml"
+        },
+        "wf_silver_playtech_coderemex_forgottenplayers": {
+          "id": "879216044571005",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_forgottenplayers.yml"
+        },
+        "wf_silver_playtech_coderemex_gamelist": {
+          "id": "418249538942884",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_gamelist.yml"
+        },
+        "wf_silver_playtech_coderemex_games": {
+          "id": "603850000665659",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_games.yml"
+        },
+        "wf_silver_playtech_coderemex_gamingvenues": {
+          "id": "147102959930531",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_gamingvenues.yml"
+        },
+        "wf_silver_playtech_coderemex_languages": {
+          "id": "436563557925190",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_languages.yml"
+        },
+        "wf_silver_playtech_coderemex_ledgerentrytypes": {
+          "id": "1026371828616888",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_ledgerentrytypes.yml"
+        },
+        "wf_silver_playtech_coderemex_merchants": {
+          "id": "159177886355665",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_merchants.yml"
+        },
+        "wf_silver_playtech_coderemex_networks": {
+          "id": "457624535291017",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_networks.yml"
+        },
+        "wf_silver_playtech_coderemex_paymentmethods": {
+          "id": "829209641930042",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_paymentmethods.yml"
+        },
+        "wf_silver_playtech_coderemex_paymentrequests": {
+          "id": "335873872347655",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_paymentrequests.yml"
+        },
+        "wf_silver_playtech_coderemex_player_account": {
+          "id": "351378782009081",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_account.yml"
+        },
+        "wf_silver_playtech_coderemex_player_custom": {
+          "id": "73050584607388",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_custom.yml"
+        },
+        "wf_silver_playtech_coderemex_player_decrypted": {
+          "id": "387784014955242",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_decrypted.yml"
+        },
+        "wf_silver_playtech_coderemex_player_network": {
+          "id": "682190186637741",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_network.yml"
+        },
+        "wf_silver_playtech_coderemex_player_personal": {
+          "id": "833082956175152",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_personal.yml"
+        },
+        "wf_silver_playtech_coderemex_player_signup": {
+          "id": "855404701304295",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_signup.yml"
+        },
+        "wf_silver_playtech_coderemex_player_tracking": {
+          "id": "13363534670816",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_tracking.yml"
+        },
+        "wf_silver_playtech_coderemex_player_verification": {
+          "id": "649744221493953",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_player_verification.yml"
+        },
+        "wf_silver_playtech_coderemex_playeraccounts": {
+          "id": "1058075150323394",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playeraccounts.yml"
+        },
+        "wf_silver_playtech_coderemex_playerchanges": {
+          "id": "1034046917897821",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerchanges.yml"
+        },
+        "wf_silver_playtech_coderemex_playercommunicationoptouts": {
+          "id": "929732775935059",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playercommunicationoptouts.yml"
+        },
+        "wf_silver_playtech_coderemex_playercommunicationprefs": {
+          "id": "308406625172424",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playercommunicationprefs.yml"
+        },
+        "wf_silver_playtech_coderemex_playerloginsessions": {
+          "id": "472565827657833",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerloginsessions.yml"
+        },
+        "wf_silver_playtech_coderemex_playerloginsessions_extrainfo": {
+          "id": "280981115859997",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerloginsessions_extrainfo.yml"
+        },
+        "wf_silver_playtech_coderemex_playerpaymentadjustments": {
+          "id": "210828772041155",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerpaymentadjustments.yml"
+        },
+        "wf_silver_playtech_coderemex_playerpayments": {
+          "id": "202297063601146",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerpayments.yml"
+        },
+        "wf_silver_playtech_coderemex_playerpmaccounts": {
+          "id": "266988038204155",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerpmaccounts.yml"
+        },
+        "wf_silver_playtech_coderemex_playerregulationstatuses": {
+          "id": "56982779188155",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerregulationstatuses.yml"
+        },
+        "wf_silver_playtech_coderemex_playerresponsiblegaminglimits": {
+          "id": "688257901377103",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerresponsiblegaminglimits.yml"
+        },
+        "wf_silver_playtech_coderemex_playerriskprofiles": {
+          "id": "291564268189322",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerriskprofiles.yml"
+        },
+        "wf_silver_playtech_coderemex_playerselfexclusions": {
+          "id": "1092779389213901",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerselfexclusions.yml"
+        },
+        "wf_silver_playtech_coderemex_playerstc": {
+          "id": "611421540160852",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playerstc.yml"
+        },
+        "wf_silver_playtech_coderemex_playertags": {
+          "id": "1059378430564698",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_playertags.yml"
+        },
+        "wf_silver_playtech_coderemex_provinces": {
+          "id": "772441482402827",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_provinces.yml"
+        },
+        "wf_silver_playtech_coderemex_regions": {
+          "id": "489728526814330",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_regions.yml"
+        },
+        "wf_silver_playtech_coderemex_sites": {
+          "id": "517176319875155",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_sites.yml"
+        },
+        "wf_silver_playtech_coderemex_walletactionfacts": {
+          "id": "471919512013451",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_walletactionfacts.yml"
+        },
+        "wf_silver_playtech_coderemex_walletactiontypes": {
+          "id": "257325441286015",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_walletactiontypes.yml"
+        },
+        "wf_silver_playtech_coderemex_walletgameactionfacts": {
+          "id": "981322433609324",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_walletgameactionfacts.yml"
+        },
+        "wf_silver_playtech_coderemex_walletgameactiontypes": {
+          "id": "516659501749666",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_walletgameactiontypes.yml"
+        },
+        "wf_silver_playtech_coderemex_wallethourlystats": {
+          "id": "655961654763484",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_coderemex_wallethourlystats.yml"
+        },
+        "wf_silver_playtech_der_basebfhourlystats": {
+          "id": "694334794923251",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_basebfhourlystats.yml"
+        },
+        "wf_silver_playtech_der_billingsettings": {
+          "id": "583160706241624",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_billingsettings.yml"
+        },
+        "wf_silver_playtech_der_bin2bank": {
+          "id": "860165061328449",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_bin2bank.yml"
+        },
+        "wf_silver_playtech_der_bonusactions": {
+          "id": "865775330323061",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_bonusactions.yml"
+        },
+        "wf_silver_playtech_der_bonushourlystats": {
+          "id": "28637099189215",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_bonushourlystats.yml"
+        },
+        "wf_silver_playtech_der_businesscontexts": {
+          "id": "871859765502719",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_businesscontexts.yml"
+        },
+        "wf_silver_playtech_der_casinoclientskins": {
+          "id": "210700770037653",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_casinoclientskins.yml"
+        },
+        "wf_silver_playtech_der_casinos": {
+          "id": "637993793820290",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_casinos.yml"
+        },
+        "wf_silver_playtech_der_clientchannels": {
+          "id": "52335049264968",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_clientchannels.yml"
+        },
+        "wf_silver_playtech_der_clientparameters": {
+          "id": "768983602967447",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_clientparameters.yml"
+        },
+        "wf_silver_playtech_der_context": {
+          "id": "231716357469797",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_context.yml"
+        },
+        "wf_silver_playtech_der_countries": {
+          "id": "157838309472089",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_countries.yml"
+        },
+        "wf_silver_playtech_der_currencies": {
+          "id": "450397542238584",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_currencies.yml"
+        },
+        "wf_silver_playtech_der_currencyrates": {
+          "id": "347892019753362",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_currencyrates.yml"
+        },
+        "wf_silver_playtech_der_depositgroups": {
+          "id": "644269885830783",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_depositgroups.yml"
+        },
+        "wf_silver_playtech_der_devicecontexts": {
+          "id": "503475831235092",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_devicecontexts.yml"
+        },
+        "wf_silver_playtech_der_devices": {
+          "id": "759880481045064",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_devices.yml"
+        },
+        "wf_silver_playtech_der_faileddepositattempts": {
+          "id": "90366854305774",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_faileddepositattempts.yml"
+        },
+        "wf_silver_playtech_der_failedloginattempts": {
+          "id": "104385944830573",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_failedloginattempts.yml"
+        },
+        "wf_silver_playtech_der_forgottenplayers": {
+          "id": "980073709252388",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_forgottenplayers.yml"
+        },
+        "wf_silver_playtech_der_gamelist": {
+          "id": "131724482506364",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_gamelist.yml"
+        },
+        "wf_silver_playtech_der_games": {
+          "id": "969583681033838",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_games.yml"
+        },
+        "wf_silver_playtech_der_gamingvenues": {
+          "id": "526701198474824",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_gamingvenues.yml"
+        },
+        "wf_silver_playtech_der_languages": {
+          "id": "197164948591581",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_languages.yml"
+        },
+        "wf_silver_playtech_der_ledgerentriesfacts": {
+          "id": "515830134545416",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_ledgerentriesfacts.yml"
+        },
+        "wf_silver_playtech_der_ledgerentrytypes": {
+          "id": "720533313598504",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_ledgerentrytypes.yml"
+        },
+        "wf_silver_playtech_der_merchants": {
+          "id": "595842829477404",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_merchants.yml"
+        },
+        "wf_silver_playtech_der_networks": {
+          "id": "381678549529963",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_networks.yml"
+        },
+        "wf_silver_playtech_der_paymentmethods": {
+          "id": "183212733892239",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_paymentmethods.yml"
+        },
+        "wf_silver_playtech_der_paymentrequests": {
+          "id": "882086301031712",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_paymentrequests.yml"
+        },
+        "wf_silver_playtech_der_player_account": {
+          "id": "706401013097903",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_account.yml"
+        },
+        "wf_silver_playtech_der_player_custom": {
+          "id": "424356762363531",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_custom.yml"
+        },
+        "wf_silver_playtech_der_player_decrypted": {
+          "id": "81300268257166",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_decrypted.yml"
+        },
+        "wf_silver_playtech_der_player_network": {
+          "id": "515801812771861",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_network.yml"
+        },
+        "wf_silver_playtech_der_player_personal": {
+          "id": "652955987398152",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_personal.yml"
+        },
+        "wf_silver_playtech_der_player_signup": {
+          "id": "586802591655290",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_signup.yml"
+        },
+        "wf_silver_playtech_der_player_tracking": {
+          "id": "520876089404353",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_tracking.yml"
+        },
+        "wf_silver_playtech_der_player_verification": {
+          "id": "15748098223327",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_player_verification.yml"
+        },
+        "wf_silver_playtech_der_playeraccounts": {
+          "id": "552753880648091",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playeraccounts.yml"
+        },
+        "wf_silver_playtech_der_playerchanges": {
+          "id": "350001038076424",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerchanges.yml"
+        },
+        "wf_silver_playtech_der_playercommunicationoptouts": {
+          "id": "451045523778532",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playercommunicationoptouts.yml"
+        },
+        "wf_silver_playtech_der_playercommunicationprefs": {
+          "id": "19679970107227",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playercommunicationprefs.yml"
+        },
+        "wf_silver_playtech_der_playerloginsessions": {
+          "id": "948042681430082",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerloginsessions.yml"
+        },
+        "wf_silver_playtech_der_playerloginsessions_extrainfo": {
+          "id": "644408918490792",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerloginsessions_extrainfo.yml"
+        },
+        "wf_silver_playtech_der_playerpaymentadjustments": {
+          "id": "98681566309348",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerpaymentadjustments.yml"
+        },
+        "wf_silver_playtech_der_playerpayments": {
+          "id": "122848324266326",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerpayments.yml"
+        },
+        "wf_silver_playtech_der_playerpmaccounts": {
+          "id": "407500397416327",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerpmaccounts.yml"
+        },
+        "wf_silver_playtech_der_playerregulationstatuses": {
+          "id": "932020407136352",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerregulationstatuses.yml"
+        },
+        "wf_silver_playtech_der_playerresponsiblegaminglimits": {
+          "id": "167841135293998",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerresponsiblegaminglimits.yml"
+        },
+        "wf_silver_playtech_der_playerriskprofiles": {
+          "id": "703703230922840",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerriskprofiles.yml"
+        },
+        "wf_silver_playtech_der_playerselfexclusions": {
+          "id": "534677503046520",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerselfexclusions.yml"
+        },
+        "wf_silver_playtech_der_playerstc": {
+          "id": "903185937487134",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playerstc.yml"
+        },
+        "wf_silver_playtech_der_playertags": {
+          "id": "147766995590570",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_playertags.yml"
+        },
+        "wf_silver_playtech_der_provinces": {
+          "id": "352123070268458",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_provinces.yml"
+        },
+        "wf_silver_playtech_der_regions": {
+          "id": "274660522516691",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_regions.yml"
+        },
+        "wf_silver_playtech_der_sites": {
+          "id": "846294606803726",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_sites.yml"
+        },
+        "wf_silver_playtech_der_walletactionfacts": {
+          "id": "754738514540882",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_walletactionfacts.yml"
+        },
+        "wf_silver_playtech_der_walletactiontypes": {
+          "id": "348803576371820",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_walletactiontypes.yml"
+        },
+        "wf_silver_playtech_der_walletgameactionfacts": {
+          "id": "853050961399710",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_walletgameactionfacts.yml"
+        },
+        "wf_silver_playtech_der_walletgameactiontypes": {
+          "id": "318675751729131",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_walletgameactiontypes.yml"
+        },
+        "wf_silver_playtech_der_wallethourlystats": {
+          "id": "1005170338870059",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_der_wallethourlystats.yml"
+        },
+        "wf_silver_playtech_genbet_api_bonus_awarded": {
+          "id": "484295427006951",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_bonus_awarded.yml"
+        },
+        "wf_silver_playtech_genbet_api_bonus_completed": {
+          "id": "819420252145786",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_bonus_completed.yml"
+        },
+        "wf_silver_playtech_genbet_api_bonus_expiry": {
+          "id": "60733946989063",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_bonus_expiry.yml"
+        },
+        "wf_silver_playtech_genbet_api_bonus_optin": {
+          "id": "858068205568541",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_bonus_optin.yml"
+        },
+        "wf_silver_playtech_genbet_api_bonus_started": {
+          "id": "1001666730834013",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_bonus_started.yml"
+        },
+        "wf_silver_playtech_genbet_api_campaigns": {
+          "id": "496625628481474",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_campaigns.yml"
+        },
+        "wf_silver_playtech_genbet_api_cust_rate_change_segmentos": {
+          "id": "252530653699056",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_cust_rate_change_segmentos.yml"
+        },
+        "wf_silver_playtech_genbet_api_customer": {
+          "id": "1094201225381577",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_customer.yml"
+        },
+        "wf_silver_playtech_genbet_api_custratechange": {
+          "id": "681684931707391",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_custratechange.yml"
+        },
+        "wf_silver_playtech_genbet_api_event_settled": {
+          "id": "686250432658327",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_event_settled.yml"
+        },
+        "wf_silver_playtech_genbet_api_placed_bets": {
+          "id": "399296609061207",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_placed_bets.yml"
+        },
+        "wf_silver_playtech_genbet_api_placed_bets_feed": {
+          "id": "711472722781531",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_placed_bets_feed.yml"
+        },
+        "wf_silver_playtech_genbet_api_resettled_bets": {
+          "id": "374177813224355",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_resettled_bets.yml"
+        },
+        "wf_silver_playtech_genbet_api_settled_bets": {
+          "id": "335959737851308",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_settled_bets.yml"
+        },
+        "wf_silver_playtech_genbet_api_split_resettled_bets": {
+          "id": "612431765945698",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_api_split_resettled_bets.yml"
+        },
+        "wf_silver_playtech_genbet_bonus": {
+          "id": "25968620568049",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_bonus.yml"
+        },
+        "wf_silver_playtech_genbet_campaigns": {
+          "id": "870401551960847",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_campaigns.yml"
+        },
+        "wf_silver_playtech_genbet_cust_rate_change_segmentos": {
+          "id": "129487894683035",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_cust_rate_change_segmentos.yml"
+        },
+        "wf_silver_playtech_genbet_customer": {
+          "id": "82272512767118",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_customer.yml"
+        },
+        "wf_silver_playtech_genbet_custratechange": {
+          "id": "334142963853252",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_custratechange.yml"
+        },
+        "wf_silver_playtech_genbet_event_settlled": {
+          "id": "527051194405854",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_event_settlled.yml"
+        },
+        "wf_silver_playtech_genbet_maestras": {
+          "id": "113259359061021",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_maestras.yml"
+        },
+        "wf_silver_playtech_genbet_placed_bets": {
+          "id": "1118935688259168",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_placed_bets.yml"
+        },
+        "wf_silver_playtech_genbet_placed_bets_feed": {
+          "id": "910784475265339",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_placed_bets_feed.yml"
+        },
+        "wf_silver_playtech_genbet_resettlled_bets": {
+          "id": "481282449519120",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_resettlled_bets.yml"
+        },
+        "wf_silver_playtech_genbet_settled_bets": {
+          "id": "853238554788099",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_settled_bets.yml"
+        },
+        "wf_silver_playtech_genbet_split_resettlled_bets": {
+          "id": "812154043378010",
+          "relative_path": "../../workflows/playtech/wf_silver_playtech_genbet_split_resettlled_bets.yml"
+        },
+        "wf_silver_staging_bgt": {
+          "id": "508707162583594",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt.yml"
+        },
+        "wf_silver_staging_bgt_madrid": {
+          "id": "123563246192387",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_madrid.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_leg_tickets_madrid": {
+          "id": "167426047896473",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_madrid.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_leg_tickets_valencia": {
+          "id": "930699467163341",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_valencia.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_leg_tickets_victoria": {
+          "id": "355610597478006",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_leg_tickets_victoria.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_transactions_madrid": {
+          "id": "521111533336434",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_madrid.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_transactions_valencia": {
+          "id": "48573512815250",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_valencia.yml"
+        },
+        "wf_silver_staging_bgt_sports_bet_transactions_victoria": {
+          "id": "942582043735827",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_bet_transactions_victoria.yml"
+        },
+        "wf_silver_staging_bgt_sports_shop_madrid": {
+          "id": "1089097219799001",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_madrid.yml"
+        },
+        "wf_silver_staging_bgt_sports_shop_valencia": {
+          "id": "762669137834575",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_valencia.yml"
+        },
+        "wf_silver_staging_bgt_sports_shop_victoria": {
+          "id": "260966717099667",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_sports_shop_victoria.yml"
+        },
+        "wf_silver_staging_bgt_valencia": {
+          "id": "745832207782592",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_valencia.yml"
+        },
+        "wf_silver_staging_bgt_victoria": {
+          "id": "1074045191775118",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_victoria.yml"
+        },
+        "wf_silver_staging_bgt_viena": {
+          "id": "575404699382824",
+          "relative_path": "../../workflows/silver_staging/bgt/wf_silver_staging_bgt_viena.yml"
+        },
+        "wf_silver_staging_esp_nivel_0": {
+          "id": "401236535981777",
+          "relative_path": "../../workflows/silver_staging/esp/wf_silver_staging_esp_nivel_0.yml"
+        },
+        "wf_silver_staging_esp_nivel_1": {
+          "id": "330457266683870",
+          "relative_path": "../../workflows/silver_staging/esp/wf_silver_staging_esp_nivel_1.yml"
+        },
+        "wf_silver_staging_playtech": {
+          "id": "849499349905464",
+          "relative_path": "../../workflows/silver_staging/playtech/wf_silver_staging_playtech.yml"
+        }
+      }
+    },
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

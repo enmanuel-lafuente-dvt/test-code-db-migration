@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    wf_bronze_genbet_api_custratechange:
+      name: wf_bronze_genbet_api_custratechange
+      tasks:
+      - task_key: incremental_bronze_iteration
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet_api/cust_rate_change
+          source: WORKSPACE
+        job_cluster_key: small_custratechange
+      job_clusters:
+      - job_cluster_key: small_custratechange
+        new_cluster: ${var.small_cluster_job}
+      tags:
+        BBDD: PLAYTECH
+        Incremental: ''
+        Origen: GENBET API
+      queue:
+        enabled: true
+      parameters:
+      - name: EXECUTION_MODE
+        default: half_hourly
+      - name: EXECUTION_DATE
+        default: ''
+      - name: DAYS_TO_PROCESS
+        default: '0'
+      - name: HOUR_START
+        default: '0'
+      - name: HOUR_END
+        default: '23'

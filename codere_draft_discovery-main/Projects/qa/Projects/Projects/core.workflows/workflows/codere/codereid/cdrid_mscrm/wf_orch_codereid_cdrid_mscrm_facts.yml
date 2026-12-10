@@ -1,0 +1,102 @@
+resources:
+  jobs:
+    wf_orch_codereid_cdrid_mscrm_facts:
+      name: wf_orch_codereid_cdrid_mscrm_facts
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 6 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_ajustesaldobase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_ajustesaldobase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_docverificationbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_docverificationbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_limitchangerequestbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_limitchangerequestbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_limitchangesbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_limitchangesbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_statuschangereasonbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_statuschangereasonbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_bettingactivitybase
+          depends_on:
+            - task_key: monitoring
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_bettingactivitybase.id}
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_logintracebase
+          depends_on:
+            - task_key: monitoring
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_logintracebase.id}
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_transactionbase
+          depends_on:
+            - task_key: monitoring
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_transactionbase.id}
+      job_clusters:
+        - job_cluster_key: small_codereid_cdrid_mscrm_facts
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: CDRID_MSCRM
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: CDRID_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

@@ -1,0 +1,2185 @@
+WEBVTT
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-0
+00:00:00.720 --> 00:00:03.925
+Vale,
+pues esto vamos a ver hoy capabron fe y
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-1
+00:00:03.925 --> 00:00:07.271
+silver.
+Dentro del SharePoint está el documento
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-2
+00:00:07.271 --> 00:00:10.965
+técnico general.
+Está algo desfasado porque no se ha
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-3
+00:00:10.965 --> 00:00:14.659
+actualizado.
+Lo creo la primera arquitecta Paloma en
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-4
+00:00:14.659 --> 00:00:18.980
+en enero del año pasado,
+donde aparecen nomenclaturas viejas,
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-5
+00:00:18.980 --> 00:00:24.277
+pero para poder ver lo que es la
+arquitectura de fuentes de origen y demás,
+
+3adaca5d-b224-4be8-92d1-9411e546b1e6-6
+00:00:24.277 --> 00:00:25.880
+aún está aún es válido.
+
+8814d083-57b7-48c2-b17a-37b197fc2c09-0
+00:00:29.480 --> 00:00:37.936
+Y vamos a ver la capa de BGT en los
+repositorios. Lo que se ha llamado CORE.
+
+8814d083-57b7-48c2-b17a-37b197fc2c09-1
+00:00:37.936 --> 00:00:45.843
+Nombre pertenece a apuestas deportivas,
+la Library, la Master Data Rep,
+
+8814d083-57b7-48c2-b17a-37b197fc2c09-2
+00:00:45.843 --> 00:00:54.520
+PGT Doing Online y Playtec Online y los
+Workflows. Este data quality es nuevo.
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-0
+00:00:54.920 --> 00:00:59.515
+Este no pertenece a lo que se crean las
+apuestas deportivas. Esto es,
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-1
+00:00:59.515 --> 00:01:04.440
+es algo que se ha creado, digamos,
+me parece que este mes luego veréis que
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-2
+00:01:04.440 --> 00:01:08.248
+hacia abajo ya aparece todo más DBX,
+barra baja y nombre.
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-3
+00:01:08.248 --> 00:01:13.106
+Esto ya son nuevas nomenclaturas que se
+crearon y nuevas historias que se
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-4
+00:01:13.106 --> 00:01:16.324
+hicieron,
+pero esto aquí no hay nada de apuestas
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-5
+00:01:16.324 --> 00:01:19.541
+deportivas de lo que se está usando
+actualmente.
+
+6117d40b-0b0f-407f-b3ba-94893617e4c9-6
+00:01:19.541 --> 00:01:24.400
+Aquí tenemos las 3 fuentes de origen
+principales, DGT Dynamics y Playtec.
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-0
+00:01:26.200 --> 00:01:32.018
+Dentro de de BGT aquí hay que destacar
+que se ha quedado mezclado lo que es el
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-1
+00:01:32.018 --> 00:01:37.247
+nuevo framework del viejo Framework.
+Todo lo que aparezca el nombre de
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-2
+00:01:37.247 --> 00:01:43.360
+Guillermo pertenecerá al nuevo framework,
+pero el nuevo framework actualmente está
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-3
+00:01:43.360 --> 00:01:46.895
+pausado.
+Lo que corre en producción es el viejo
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-4
+00:01:46.895 --> 00:01:50.577
+framework.
+Aquí tenéis bueno configuración de los
+
+e99d35fa-ad40-4c1e-8457-7d240b262e99-5
+00:01:50.577 --> 00:01:52.640
+bundles Q a Migration están.
+
+a20f8aab-b990-43ff-8aae-b61063e39355-0
+00:01:53.440 --> 00:02:00.662
+Todos los scripts que se han creado para
+la validación de las tablas para
+
+a20f8aab-b990-43ff-8aae-b61063e39355-1
+00:02:00.662 --> 00:02:06.616
+automatizar la validación de las tablas,
+y si entramos aquí,
+
+a20f8aab-b990-43ff-8aae-b61063e39355-2
+00:02:06.616 --> 00:02:14.424
+tenemos los scripts que se usan para se
+usan para la capa bronce y para la capa
+
+a20f8aab-b990-43ff-8aae-b61063e39355-3
+00:02:14.424 --> 00:02:19.206
+Server.
+En todos los repositorios veréis que hay
+
+a20f8aab-b990-43ff-8aae-b61063e39355-4
+00:02:19.206 --> 00:02:20.280
+un constat.
+
+9107e634-d5af-4a89-84d7-62e782a19fa0-0
+00:02:20.440 --> 00:02:26.852
+Que se usa sobre todo para definir el
+entorno que estamos usando.
+
+9107e634-d5af-4a89-84d7-62e782a19fa0-1
+00:02:26.852 --> 00:02:34.334
+El entorno se decide una variable en el
+cluster y así sabemos en qué entorno
+
+9107e634-d5af-4a89-84d7-62e782a19fa0-2
+00:02:34.334 --> 00:02:39.484
+estamos atacando.
+SQL connections es porque se ataca
+
+9107e634-d5af-4a89-84d7-62e782a19fa0-3
+00:02:39.484 --> 00:02:45.800
+directamente a Pia Pia API a los a las
+fuentes de origen de BGT.
+
+cdd545a6-8b0c-46f9-a987-084fe575ef88-0
+00:02:49.440 --> 00:02:55.488
+Por ejemplo, aquí esto es de aquí abajo,
+todo lo que sea ETL en el prefijo ETL
+
+cdd545a6-8b0c-46f9-a987-084fe575ef88-1
+00:02:55.488 --> 00:02:59.087
+pertenece al nuevo framework.
+Así que aquí no,
+
+cdd545a6-8b0c-46f9-a987-084fe575ef88-2
+00:02:59.087 --> 00:03:03.604
+no voy a entrar porque tampoco lo conozco.
+Lo que conozco,
+
+cdd545a6-8b0c-46f9-a987-084fe575ef88-3
+00:03:03.604 --> 00:03:09.652
+lo que está aquí dentro y aquí se divide
+PGT en 3 en cuatro licencias, Madrid,
+
+cdd545a6-8b0c-46f9-a987-084fe575ef88-4
+00:03:09.652 --> 00:03:11.720
+Valencia, Victoria y Viena.
+
+e4aba495-637a-4430-bccf-17214987608e-0
+00:03:15.240 --> 00:03:20.223
+Dentro de cada carpeta lo que tenemos son
+los llamados rappers, es decir,
+
+e4aba495-637a-4430-bccf-17214987608e-1
+00:03:20.223 --> 00:03:24.667
+son notebooks de parámetros,
+son simples notebooks de parámetros,
+
+e4aba495-637a-4430-bccf-17214987608e-2
+00:03:24.667 --> 00:03:29.651
+todos tienen la misma estructura.
+¿Qué conexión van a usar? El el origen,
+
+e4aba495-637a-4430-bccf-17214987608e-3
+00:03:29.651 --> 00:03:33.556
+el destino y unas transformaciones.
+Digamos más que nada,
+
+e4aba495-637a-4430-bccf-17214987608e-4
+00:03:33.556 --> 00:03:38.607
+una lógica que igual solo se ha podido
+hacer en librería directamente y no
+
+e4aba495-637a-4430-bccf-17214987608e-5
+00:03:38.607 --> 00:03:41.840
+duplicarla en todos los notebook de
+parámetros.
+
+10901748-943c-42c3-a626-0f52346884b9-0
+00:03:42.880 --> 00:03:48.301
+Pero todo es idéntico.
+Aquí están todas las tablas que se
+
+10901748-943c-42c3-a626-0f52346884b9-1
+00:03:48.301 --> 00:03:55.871
+migraron y se están cargando actualmente
+YY por cada licencia, es decir, dentro.
+
+10901748-943c-42c3-a626-0f52346884b9-2
+00:03:55.871 --> 00:04:01.292
+Aquí solamente vamos a encontrar
+notebooks de parámetros.
+
+10901748-943c-42c3-a626-0f52346884b9-3
+00:04:01.292 --> 00:04:07.181
+Luego esto de aquí son,
+digamos la lógica que se usa para para
+
+10901748-943c-42c3-a626-0f52346884b9-4
+00:04:07.181 --> 00:04:10.920
+trabajar. Digamos lo que es la pipeline.
+
+f4cc97f5-263e-412b-9dba-b8533e176b27-0
+00:04:13.640 --> 00:04:19.352
+Un check record check point es más que
+nada, revisa si existe check point o no.
+
+f4cc97f5-263e-412b-9dba-b8533e176b27-1
+00:04:19.352 --> 00:04:24.707
+Un generate ID Range es porque en BGT
+cuando se hizo la migración no había
+
+f4cc97f5-263e-412b-9dba-b8533e176b27-2
+00:04:24.707 --> 00:04:28.777
+campos de fecha,
+así que se tuvo que hacer por campos de
+
+f4cc97f5-263e-412b-9dba-b8533e176b27-3
+00:04:28.777 --> 00:04:34.061
+IDY hacía procesos badges y ya máximo
+mínimo IDS que existen entonces los
+
+f4cc97f5-263e-412b-9dba-b8533e176b27-4
+00:04:34.061 --> 00:04:39.559
+divide en x badges y va atacando main by
+block process es el que se utiliza.
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-0
+00:04:40.280 --> 00:04:43.525
+Es el main,
+digamos que se utiliza para trabajar una
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-1
+00:04:43.525 --> 00:04:48.240
+migración a baches y luego está el Main
+Standard process que es que es el se
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-2
+00:04:48.240 --> 00:04:52.281
+utiliza para los incrementales.
+Estos al final son los notebooks,
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-3
+00:04:52.281 --> 00:04:54.975
+digamos que se alimentan de los
+parámetros,
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-4
+00:04:54.975 --> 00:04:58.588
+se alimentan de los parámetros que le
+pasan los notebooks.
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-5
+00:04:58.588 --> 00:05:01.527
+Aquí los rappers y escribe la lógica de
+bronce,
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-6
+00:05:01.527 --> 00:05:06.425
+al final es atacamos a origen y traemos,
+atacamos y traemos Atracamos y traemos
+
+43c9d7f7-8685-4b0e-9f79-b9c8dd1f62e0-7
+00:05:06.425 --> 00:05:09.120
+luego de bronce a silver lo que hacemos
+es.
+
+3ac6303d-b0d7-4acc-a50c-ba4423ba7978-0
+00:05:09.560 --> 00:05:12.631
+Y dejar la tabla limpia de bronce sin
+duplicados.
+
+3ac6303d-b0d7-4acc-a50c-ba4423ba7978-1
+00:05:12.631 --> 00:05:15.335
+Quedándonos siempre con el dato más
+actual,
+
+3ac6303d-b0d7-4acc-a50c-ba4423ba7978-2
+00:05:15.335 --> 00:05:20.127
+hemos la de duplicación de datos y nos
+quedamos con el dato siempre más fino,
+
+3ac6303d-b0d7-4acc-a50c-ba4423ba7978-3
+00:05:20.127 --> 00:05:23.383
+más actual.
+Para poder ver un poco visualmente vamos
+
+3ac6303d-b0d7-4acc-a50c-ba4423ba7978-4
+00:05:23.383 --> 00:05:28.360
+a ver un workflow y para que podáis ver
+cómo sería esto plasmado en un workflow.
+
+a4db6fb9-8552-4ee5-b208-b404ba967741-0
+00:06:17.440 --> 00:06:22.534
+Esos nuevos que veis que habéis visto.
+Estos son la forma que se utilizan.
+
+a4db6fb9-8552-4ee5-b208-b404ba967741-1
+00:06:22.534 --> 00:06:27.968
+Este es un no un workflow de emigración.
+Es un no es un workflow de emigración,
+
+a4db6fb9-8552-4ee5-b208-b404ba967741-2
+00:06:27.968 --> 00:06:32.723
+pero también de incrementar,
+porque las primeras instrucciones que se
+
+a4db6fb9-8552-4ee5-b208-b404ba967741-3
+00:06:32.723 --> 00:06:38.224
+dieron en ese documento técnico era que
+el mismo workflow tenía que ser capaz de
+
+a4db6fb9-8552-4ee5-b208-b404ba967741-4
+00:06:38.224 --> 00:06:42.640
+emigrar, un histórico,
+a ser un incremental. Por eso esta forma.
+
+289809a9-6dd8-471e-840f-3bd11eb8926b-0
+00:06:43.040 --> 00:06:47.495
+Tenía su check Mode, es decir,
+si venía full, tenía una condición,
+
+289809a9-6dd8-471e-840f-3bd11eb8926b-1
+00:06:47.495 --> 00:06:52.616
+si no venía full, podía ser incremental.
+Revisaba si existía el check point,
+
+289809a9-6dd8-471e-840f-3bd11eb8926b-2
+00:06:52.616 --> 00:06:56.340
+si no existía el check point,
+entonces se iba por aquí.
+
+289809a9-6dd8-471e-840f-3bd11eb8926b-3
+00:06:56.340 --> 00:07:00.995
+Si no se iba al incremental trunca.
+La tabla genera ID rangos de IDY.
+
+289809a9-6dd8-471e-840f-3bd11eb8926b-4
+00:07:00.995 --> 00:07:04.320
+Aquí lo que hace es un proceso batch en
+paralelo.
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-0
+00:07:05.000 --> 00:07:11.925
+Primero intentamos hacerlo a 8,
+pero en 8 procesos badges sobrecargábamos
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-1
+00:07:11.925 --> 00:07:17.634
+el sistema origen,
+así que se tuvo que reducir en muchos a 4
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-2
+00:07:17.634 --> 00:07:23.624
+o 3. Pero esta es la forma,
+digamos visual de los notebooks que
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-3
+00:07:23.624 --> 00:07:29.239
+habéis visto en BGT.
+Digamos que este aquí sería digamos el
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-4
+00:07:29.239 --> 00:07:33.357
+repo de BGT.
+¿Alguna duda respecto a B G T?
+
+45c43cb2-5e2b-4560-adf6-d3b6397ef85a-5
+00:07:33.357 --> 00:07:36.820
+Yo probablemente la única duda es si.
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-0
+00:07:38.160 --> 00:07:43.642
+Porque he visto en BGT que hay como la
+capa silver, creo en producción.
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-1
+00:07:43.642 --> 00:07:47.069
+¿Una vez te hice una consulta, no?
+¿Gonzalo,
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-2
+00:07:47.069 --> 00:07:50.800
+de dónde puedo ver exactamente lo que
+puedo ver?
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-3
+00:07:50.800 --> 00:07:55.826
+Por ejemplo en BGT en el origen me decías
+que era la capa silver.
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-4
+00:07:55.826 --> 00:08:01.233
+Entonces entiendo que estas estos
+pipelines realmente son para por por
+
+f2a95629-f4e8-43dd-b2fe-30eadbb84f27-5
+00:08:01.233 --> 00:08:02.680
+ejemplo, hacer una.
+
+9023b29b-12eb-4101-9281-2cb502328aeb-0
+00:08:03.400 --> 00:08:09.657
+Una ingesta tal cual de yo que sé de user
+service o de payment Service Transactions,
+
+9023b29b-12eb-4101-9281-2cb502328aeb-1
+00:08:09.657 --> 00:08:13.558
+por ejemplo.
+¿Entonces este payment que me acabas de
+
+9023b29b-12eb-4101-9281-2cb502328aeb-2
+00:08:13.558 --> 00:08:19.006
+mostrar SDI reemplaza un paquete SIS o es
+la ingesta literal de los vale?
+
+9023b29b-12eb-4101-9281-2cb502328aeb-3
+00:08:19.006 --> 00:08:24.674
+Eso que eso que te acabo de mostrar la
+ingesta literal de la tabla de better
+
+9023b29b-12eb-4101-9281-2cb502328aeb-4
+00:08:24.674 --> 00:08:26.000
+result properties.
+
+379377ab-da38-4bc4-9e0d-469805fbb66c-0
+00:08:26.720 --> 00:08:32.930
+Para la la para la tanto,
+la para la carga de inmigración.
+
+379377ab-da38-4bc4-9e0d-469805fbb66c-1
+00:08:32.930 --> 00:08:38.931
+La carga de incremental al final se hizo
+de otra manera.
+
+379377ab-da38-4bc4-9e0d-469805fbb66c-2
+00:08:38.931 --> 00:08:46.089
+Eso es lo tenía pensado mostrar,
+digamos cuando viésemos workflows.
+
+379377ab-da38-4bc4-9e0d-469805fbb66c-3
+00:08:46.089 --> 00:08:54.721
+Pero la carga incremental de BGT que se
+está lanzando actualmente es esta de aquí
+
+379377ab-da38-4bc4-9e0d-469805fbb66c-4
+00:08:54.721 --> 00:09:02.090
+y se divide en por licencia y luego se
+subdivide por Betting Service.
+
+a1fff5fb-e51d-485a-a763-ae81ba4d2903-0
+00:09:02.720 --> 00:09:10.118
+Pues bonus general payment y user service
+atacan a es aquí se mezcla tanto está
+
+a1fff5fb-e51d-485a-a763-ae81ba4d2903-1
+00:09:10.118 --> 00:09:17.701
+brunce y silver a la vez lo que se está
+atacando es ataca bronce y luego se carga
+
+a1fff5fb-e51d-485a-a763-ae81ba4d2903-2
+00:09:17.701 --> 00:09:25.377
+el sylver se ataca bronce y se y luego se
+mete en sylver estos son al final atacan
+
+a1fff5fb-e51d-485a-a763-ae81ba4d2903-3
+00:09:25.377 --> 00:09:32.775
+también rappers directamente pero lo que
+hace es B bueno voy a voy a acercar un
+
+a1fff5fb-e51d-485a-a763-ae81ba4d2903-4
+00:09:32.775 --> 00:09:34.810
+poco más b definition.
+
+5d269b49-8e42-400d-a794-22c0059dd921-0
+00:09:35.280 --> 00:09:40.590
+Bronce B definition Silver Bronce BR su
+propia vez es silver, ataca y guarda,
+
+5d269b49-8e42-400d-a794-22c0059dd921-1
+00:09:40.590 --> 00:09:45.219
+ataca y guarda y estos son los
+incrementales que se están lanzando.
+
+5d269b49-8e42-400d-a794-22c0059dd921-2
+00:09:45.219 --> 00:09:50.733
+El primer workslow que he mostrado sería
+como la visión general para que tengáis
+
+5d269b49-8e42-400d-a794-22c0059dd921-3
+00:09:50.733 --> 00:09:55.498
+contexto de para qué escada,
+de para qué hay tanto notebook por aquí,
+
+5d269b49-8e42-400d-a794-22c0059dd921-4
+00:09:55.498 --> 00:10:01.081
+pero en la parte incremental solamente se
+se utilizan los rappers de parámetros y
+
+5d269b49-8e42-400d-a794-22c0059dd921-5
+00:10:01.081 --> 00:10:03.600
+el main standar process este de aquí.
+
+db78b50b-e722-404e-b584-a258328eb851-0
+00:10:04.120 --> 00:10:08.813
+Solamente esta de aquí,
+tanto en bronce como en Silver. Es decir,
+
+db78b50b-e722-404e-b584-a258328eb851-1
+00:10:08.813 --> 00:10:14.217
+todo sigue la misma estructura en bronce
+y en Silver reapers de parámetros.
+
+db78b50b-e722-404e-b584-a258328eb851-2
+00:10:14.217 --> 00:10:19.977
+Aquí también tenéis toda la parafernalia
+de notebooks para cargas incrementales,
+
+db78b50b-e722-404e-b584-a258328eb851-3
+00:10:19.977 --> 00:10:25.168
+bueno y bloques, pero al final,
+en una carga incremental de cada 6 horas
+
+db78b50b-e722-404e-b584-a258328eb851-4
+00:10:25.168 --> 00:10:29.008
+o cada 30 minutos,
+lo que se quiera es los rappers de
+
+db78b50b-e722-404e-b584-a258328eb851-5
+00:10:29.008 --> 00:10:31.639
+parámetros y el many standar process.
+
+c3dcd381-13db-4e8e-bc8a-8f0694367b12-0
+00:10:36.000 --> 00:10:40.448
+¿Vale entonces CORE perdón por
+interrumpir core.
+
+c3dcd381-13db-4e8e-bc8a-8f0694367b12-1
+00:10:40.448 --> 00:10:47.439
+Rep barra baja BGT realmente replica
+literalmente las tablas de BGT, verdad?
+
+c3dcd381-13db-4e8e-bc8a-8f0694367b12-2
+00:10:47.439 --> 00:10:52.160
+Sí, core.
+Rep BGT replica las tablas de BGT del SQL
+
+c3dcd381-13db-4e8e-bc8a-8f0694367b12-3
+00:10:52.160 --> 00:10:55.520
+Server tanto en broce como en Silver.
+
+32db3313-4b16-4b96-9489-2b181fcf2b83-0
+00:11:00.960 --> 00:11:08.124
+¿Gracias, esa era mi pregunta, vale,
+perfecto, vosotros Alex Vicent,
+
+32db3313-4b16-4b96-9489-2b181fcf2b83-1
+00:11:08.124 --> 00:11:12.797
+tenéis algo? Alguna duda,
+yo por ahora dime,
+
+32db3313-4b16-4b96-9489-2b181fcf2b83-2
+00:11:12.797 --> 00:11:17.573
+dime no que yo por ahora no. ¿Ah, vale,
+vale?
+
+32db3313-4b16-4b96-9489-2b181fcf2b83-3
+00:11:17.573 --> 00:11:25.880
+Ahora pasamos a playtek más o menos tiene
+la una estructura parecida al de BGT.
+
+66405f5e-f34c-4073-998a-188bb24400a9-0
+00:11:26.240 --> 00:11:32.370
+Playtek para que tengáis el contexto es
+la última fuente de origen que se empezó,
+
+66405f5e-f34c-4073-998a-188bb24400a9-1
+00:11:32.370 --> 00:11:36.855
+así que se intentó seguir el mismo patrón
+de Dynamics YBGT,
+
+66405f5e-f34c-4073-998a-188bb24400a9-2
+00:11:36.855 --> 00:11:41.490
+ya que se había decidido si x estructura
+en BGTY en Dynamics.
+
+66405f5e-f34c-4073-998a-188bb24400a9-3
+00:11:41.490 --> 00:11:47.246
+Al empezar la última fuente playtek,
+pues ya se se tuvo que seguir el patrón
+
+66405f5e-f34c-4073-998a-188bb24400a9-4
+00:11:47.246 --> 00:11:50.760
+que ya estaba aquí.
+Hay una documentación API.
+
+f2c5277f-9164-4a68-8529-d195e7491445-0
+00:11:53.400 --> 00:12:00.640
+La lo mismo que hay para para para temas
+de configuración de banders los códigos
+
+f2c5277f-9164-4a68-8529-d195e7491445-1
+00:12:00.640 --> 00:12:07.611
+de de la validación de la migración y
+para que tengáis un poco visualmente en
+
+f2c5277f-9164-4a68-8529-d195e7491445-2
+00:12:07.611 --> 00:12:12.885
+BGT. Actualmente,
+tanto en la migración del histórico como
+
+f2c5277f-9164-4a68-8529-d195e7491445-3
+00:12:12.885 --> 00:12:17.712
+del incremental atacamos a la misma
+fuente de origen.
+
+f2c5277f-9164-4a68-8529-d195e7491445-4
+00:12:17.712 --> 00:12:22.360
+¿Pero qué pasa en playtech?
+¿No es así en playtech?
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-0
+00:12:27.960 --> 00:12:31.400
+En playtest digamos que cambia la
+historia.
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-1
+00:12:31.400 --> 00:12:35.465
+Tenemos los datos históricos en un Lego
+Federation,
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-2
+00:12:35.465 --> 00:12:40.860
+pero los datos del incremental vienen de
+de otras fuentes de origen,
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-3
+00:12:40.860 --> 00:12:47.272
+porque donde está datos históricos esto
+algún día se apagará y quedarán los datos
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-4
+00:12:47.272 --> 00:12:51.572
+del incremental.
+Los datos del incremental vienen de 2
+
+fd7a033f-ee75-43d5-9e27-c55794d50e71-5
+00:12:51.572 --> 00:12:55.559
+sitios donde la parte superior viene de
+un my SQL.
+
+1b28a184-eb42-46da-b458-c83300e43895-0
+00:12:55.960 --> 00:13:01.714
+Que solamente almacena los últimos 3 días
+de datos y luego vienen datos de la API
+
+1b28a184-eb42-46da-b458-c83300e43895-1
+00:13:01.714 --> 00:13:05.223
+de Genbet,
+por eso tenéis esa documentación de la
+
+1b28a184-eb42-46da-b458-c83300e43895-2
+00:13:05.223 --> 00:13:08.240
+API.
+Se llama API pero al final veo que es
+
+1b28a184-eb42-46da-b458-c83300e43895-3
+00:13:08.240 --> 00:13:12.451
+como es un scrapper,
+es tú llamas a un end point y este end
+
+1b28a184-eb42-46da-b458-c83300e43895-4
+00:13:12.451 --> 00:13:17.152
+point te devuelve 1 c, s,
+V de datos CCSV datos tiene pintas en un
+
+1b28a184-eb42-46da-b458-c83300e43895-5
+00:13:17.152 --> 00:13:20.310
+scrapper,
+etcétera que se almacena el vuelo,
+
+1b28a184-eb42-46da-b458-c83300e43895-6
+00:13:20.310 --> 00:13:23.960
+el vuelo en un volumen y luego se escribe
+en tabla.
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-0
+00:13:25.080 --> 00:13:28.431
+La parte de play t,
+que es por una parte tenemos el
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-1
+00:13:28.431 --> 00:13:32.492
+incremental cargando,
+pero Por otra parte tuvimos que hacer la
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-2
+00:13:32.492 --> 00:13:37.520
+migración del histórico en la capa por 11,
+lo tenemos por separado, es decir,
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-3
+00:13:37.520 --> 00:13:41.580
+la migración del histórico. Están en una,
+en unos directorios,
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-4
+00:13:41.580 --> 00:13:45.899
+en unos esquemas y luego la la.
+La parte incremental está en otros
+
+ac364736-f73f-4007-b0f6-7c4b62d9c0c9-5
+00:13:45.899 --> 00:13:48.800
+esquemas y luego se unifican la capa
+silver.
+
+e1243da6-5b77-4c56-9770-8d66eebeff78-0
+00:13:49.280 --> 00:13:57.873
+La capa silver es donde se unifica tanto
+la migración del histórico como el
+
+e1243da6-5b77-4c56-9770-8d66eebeff78-1
+00:13:57.873 --> 00:14:03.074
+incremental que se está cargando
+diariamente.
+
+e1243da6-5b77-4c56-9770-8d66eebeff78-2
+00:14:03.074 --> 00:14:10.989
+Si entramos a ver la estructura,
+aquí tenemos un un constance con los
+
+e1243da6-5b77-4c56-9770-8d66eebeff78-3
+00:14:10.989 --> 00:14:18.226
+secrets de la de la API,
+el entorno y unas funciones aposta que
+
+e1243da6-5b77-4c56-9770-8d66eebeff78-4
+00:14:18.226 --> 00:14:20.940
+existen para estas APIS.
+
+c64fd863-b5c2-4f08-86de-a0b89ffad6bd-0
+00:14:23.800 --> 00:14:31.977
+Luego está constant MAP gembet y se debe
+a que la API de gembet devuelve unos
+
+c64fd863-b5c2-4f08-86de-a0b89ffad6bd-1
+00:14:31.977 --> 00:14:36.904
+nombres,
+pero luego la migración del histórico
+
+c64fd863-b5c2-4f08-86de-a0b89ffad6bd-2
+00:14:36.904 --> 00:14:39.840
+tenía otros nombres puestos.
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-0
+00:14:40.680 --> 00:14:45.146
+Así que para la capa silver tenemos que
+unificar los nombres de de la del
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-1
+00:14:45.146 --> 00:14:48.888
+histórico con los que vienen de la API,
+y aquí está, digamos,
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-2
+00:14:48.888 --> 00:14:51.906
+el mapping de cada campo con su tipado,
+etcétera.
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-3
+00:14:51.906 --> 00:14:56.493
+Y así cuando llega la capa silver,
+todo llega con el mismo nombre unificado
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-4
+00:14:56.493 --> 00:15:00.416
+o con el mismo tipado para que no haya
+pérdida de datos y demás,
+
+6086450f-95c9-4360-b7dc-e19b8e20baf4-5
+00:15:00.416 --> 00:15:04.400
+ya que muchas veces espar te te da un
+error de estos silenciosos.
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-0
+00:15:05.040 --> 00:15:10.053
+Se hace la la ingesta de datos,
+pero te dice que hay un error y se y se
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-1
+00:15:10.053 --> 00:15:13.325
+pierden datos,
+así que está todo tipado con su
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-2
+00:15:13.325 --> 00:15:17.711
+respectivo respectivo código para que no
+se pierda esos datos.
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-3
+00:15:17.711 --> 00:15:22.655
+Luego tenemos la capa bronce,
+la capa sylber y es más o menos la misma
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-4
+00:15:22.655 --> 00:15:28.364
+estructura que hemos visto en BGT aquí en
+vez de un generate date ID Rage tenemos
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-5
+00:15:28.364 --> 00:15:32.542
+un generate date Rage,
+es decir que si generamos rangos por
+
+0134e95b-3e0c-40c4-a8c1-95b88b4f6bb2-6
+00:15:32.542 --> 00:15:32.960
+fecha.
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-0
+00:15:34.120 --> 00:15:39.181
+Tenemos el main by blog process y el main
+API Ingesting, es decir,
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-1
+00:15:39.181 --> 00:15:43.789
+la API tiene su propio main,
+ya que la API tiene sus propias
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-2
+00:15:43.789 --> 00:15:47.717
+características,
+pero por lo demás es idéntico a es
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-3
+00:15:47.717 --> 00:15:51.797
+idéntico a, B, G,
+T aquí también destacan que tenemos
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-4
+00:15:51.797 --> 00:15:56.405
+distintos Roppers,
+tenemos los roppers de la migración y los
+
+1abcf988-ffe4-451a-a1e5-da57de0bb38f-5
+00:15:56.405 --> 00:16:01.240
+roppers del incremental coderemex es.
+El incremental perdón es.
+
+dc5360ea-687c-448b-b329-0e2b97bd8721-0
+00:16:02.560 --> 00:16:09.543
+Sí es el incremental de la parte de Del
+my SQL de 3 días.
+
+dc5360ea-687c-448b-b329-0e2b97bd8721-1
+00:16:09.543 --> 00:16:18.815
+Der es los reapers de la parte del
+histórico que correspondería al my SQL de
+
+dc5360ea-687c-448b-b329-0e2b97bd8721-2
+00:16:18.815 --> 00:16:24.835
+3 días,
+que en bet API corresponde al incremental
+
+dc5360ea-687c-448b-b329-0e2b97bd8721-3
+00:16:24.835 --> 00:16:26.040
+de la API.
+
+2e78d202-5359-478f-8bb5-326ea31a5f59-0
+00:16:27.040 --> 00:16:34.037
+Y aquí sería los guapers pertenecientes a
+la API de Gumbert que atacamos al
+
+2e78d202-5359-478f-8bb5-326ea31a5f59-1
+00:16:34.037 --> 00:16:40.759
+histórico YY sería y aquí las tablas
+estáticas porque hay ciertas tablas
+
+2e78d202-5359-478f-8bb5-326ea31a5f59-2
+00:16:40.759 --> 00:16:48.309
+estáticas que copiamos que tienen que ir
+a la capassion y digamos esta aquí sería
+
+2e78d202-5359-478f-8bb5-326ea31a5f59-3
+00:16:48.309 --> 00:16:51.439
+digamos la el entorno de pleitech.
+
+497656c9-8f48-4e37-90cb-68b39a149d3b-0
+00:16:54.960 --> 00:17:00.924
+¿Tenéis alguna duda? ¿Alguna pregunta?
+Vale si no,
+
+497656c9-8f48-4e37-90cb-68b39a149d3b-1
+00:17:00.924 --> 00:17:06.304
+pues pasamos a la parte de Dynamics
+Dynamics.
+
+497656c9-8f48-4e37-90cb-68b39a149d3b-2
+00:17:06.304 --> 00:17:14.023
+Aquí ya no tiene bronce y silver Dynamics
+solamente tiene silver.
+
+497656c9-8f48-4e37-90cb-68b39a149d3b-3
+00:17:14.023 --> 00:17:19.519
+Solamente ataca a origen y almacena en
+Silver.
+
+03571a95-e26f-4035-b926-39e61a554b60-0
+00:17:19.880 --> 00:17:26.255
+No hay que atacar a un origen,
+hacer una migración a bronce y de bronce,
+
+03571a95-e26f-4035-b926-39e61a554b60-1
+00:17:26.255 --> 00:17:33.242
+hacer una duplicación de datos a silver,
+sino que Dynamics directamente ataca a
+
+03571a95-e26f-4035-b926-39e61a554b60-2
+00:17:33.242 --> 00:17:38.570
+almacena en silver.
+En principio Dynamics solamente bueno se
+
+03571a95-e26f-4035-b926-39e61a554b60-3
+00:17:38.570 --> 00:17:44.160
+creó en un principio para los CRMS de
+Codere ID, Cava y casino.
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-0
+00:17:44.920 --> 00:17:49.824
+Pero al final fueron apareciendo los
+ficheros de traders,
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-1
+00:17:49.824 --> 00:17:55.490
+apareció también cosmos,
+apareció también este directorio y se fue
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-2
+00:17:55.490 --> 00:18:02.085
+todo poniendo como en Dynamics Dynamic y
+tenemos un poco distintas fuentes de
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-3
+00:18:02.085 --> 00:18:06.314
+origen.
+Como veis es la misma estructura que DGTY
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-4
+00:18:06.314 --> 00:18:10.372
+Playtek.
+Dentro de cada carpeta tenemos los los
+
+33f31e43-c189-4342-a7ac-17a7edffa16a-5
+00:18:10.372 --> 00:18:13.840
+wrappers de parámetros cada 1 lo que hay.
+
+c9181e26-af5c-49cc-81db-d454db823167-0
+00:18:16.560 --> 00:18:23.642
+Cada tabla que se que se está cargando
+con sus rappers de parámetros y luego
+
+c9181e26-af5c-49cc-81db-d454db823167-1
+00:18:23.642 --> 00:18:29.988
+tenemos idéntico a, B, G, T y playtek,
+sus check record, checkpoint,
+
+c9181e26-af5c-49cc-81db-d454db823167-2
+00:18:29.988 --> 00:18:34.771
+check Dynamics generated Range, etcétera.
+Es decir,
+
+c9181e26-af5c-49cc-81db-d454db823167-3
+00:18:34.771 --> 00:18:41.577
+es la misma estructura que se está
+siguiendo tanto en BGT como en Playtek
+
+c9181e26-af5c-49cc-81db-d454db823167-4
+00:18:41.577 --> 00:18:46.359
+las carpetas tenéis todos los rapers de
+parámetros.
+
+bf184c86-1b25-4b78-9a1a-267a61645700-0
+00:18:47.400 --> 00:18:51.261
+Y aquí tenéis, digamos,
+la lógica que se está usando de los
+
+bf184c86-1b25-4b78-9a1a-267a61645700-1
+00:18:51.261 --> 00:18:54.286
+códigos para las pipelans aquí en
+Dynamics no,
+
+bf184c86-1b25-4b78-9a1a-267a61645700-2
+00:18:54.286 --> 00:18:59.564
+no voy a meterme ya más porque ya hemos
+visto BGTYPYT como su funcionamiento aquí
+
+bf184c86-1b25-4b78-9a1a-267a61645700-3
+00:18:59.564 --> 00:19:03.747
+interno es el mismo. Es decir,
+al final fueron copia, fueron no,
+
+bf184c86-1b25-4b78-9a1a-267a61645700-4
+00:19:03.747 --> 00:19:07.287
+un copia pega,
+pero un copia muy parecido de lo que se
+
+bf184c86-1b25-4b78-9a1a-267a61645700-5
+00:19:07.287 --> 00:19:12.178
+está haciendo de un sitio a otro.
+Se intentó seguir una estructura bastante
+
+bf184c86-1b25-4b78-9a1a-267a61645700-6
+00:19:12.178 --> 00:19:14.559
+homogénea en las 3 fuentes de origen.
+
+ed34836f-c2ca-4dad-a9b8-5fe9987e60c5-0
+00:19:16.480 --> 00:19:23.369
+Y después de de core in online pasamos a
+la Library este core.
+
+ed34836f-c2ca-4dad-a9b8-5fe9987e60c5-1
+00:19:23.369 --> 00:19:31.134
+Library digamos que es el que se usa en
+todos los notebooks de lógica.
+
+ed34836f-c2ca-4dad-a9b8-5fe9987e60c5-2
+00:19:31.134 --> 00:19:38.680
+Aquí dentro tenemos las funciones que se
+usan en la API de Gend Bet.
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-0
+00:19:40.880 --> 00:19:44.938
+Las funciones Delta,
+que es la de la de crear una un
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-1
+00:19:44.938 --> 00:19:50.911
+checkpoint, registrar el checkpoint,
+insertar, crear todos los merds y demás.
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-2
+00:19:50.911 --> 00:19:54.510
+Todo está aquí.
+Creado con sus configuraciones
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-3
+00:19:54.510 --> 00:19:58.339
+específicas.
+Hay muchas funciones pues que se les
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-4
+00:19:58.339 --> 00:20:02.780
+configura X para x,
+como esto de auto un Compact optimize
+
+c7fa380b-0a24-45c0-a747-122cb281aa50-5
+00:20:02.780 --> 00:20:03.240
+right.
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-0
+00:20:03.600 --> 00:20:07.904
+Etcétera.
+Todo ya está aquí preparado directamente
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-1
+00:20:07.904 --> 00:20:12.545
+en los notebooks.
+Lo que veréis es que llamamos a esta
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-2
+00:20:12.545 --> 00:20:16.680
+función,
+pero esta función ya está aquí definida
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-3
+00:20:16.680 --> 00:20:22.672
+con sus con sus optimizaciones.
+Esta es la que se está usando para BGT
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-4
+00:20:22.672 --> 00:20:27.314
+para la lectura de BGT y esta son para
+mandar alertas.
+
+5593d8f1-be45-43e0-8c5d-39dcf4298a1e-5
+00:20:27.314 --> 00:20:32.799
+Y Estas son las las de los blogs que se
+crearon en un principio.
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-0
+00:20:37.360 --> 00:20:42.193
+Al final aquí también pone un poco, sí,
+por encima,
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-1
+00:20:42.193 --> 00:20:47.213
+porque al final esto es echar más que
+nada y ya está.
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-2
+00:20:47.213 --> 00:20:53.162
+¿Si te hace falta ver que esta función,
+qué x función qué hace?
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-3
+00:20:53.162 --> 00:20:59.763
+Pues hay que ir a la librería,
+buscar dónde está y ver dónde está toda
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-4
+00:20:59.763 --> 00:21:06.641
+la definición de la función. Vale,
+luego vamos a ver los workflows. Vale,
+
+db1f274c-5925-4bef-9644-8cf268e7f71d-5
+00:21:06.641 --> 00:21:08.780
+los workf al final son.
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-0
+00:21:09.040 --> 00:21:13.005
+Unos son los objetos,
+no son los Jobs que estamos lanzando
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-1
+00:21:13.005 --> 00:21:17.239
+dentro de data Brik,
+y lo trabajamos de esta manera para poder
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-2
+00:21:17.239 --> 00:21:21.540
+pasarlo de entorno a entorno cuando lo
+pasamos. De esta manera,
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-3
+00:21:21.540 --> 00:21:26.783
+lo que hacemos es que sea el propio
+service principal, que sea como el autor,
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-4
+00:21:26.783 --> 00:21:30.613
+el creador y el que lanza el workflow en
+cuestión en sí.
+
+14547626-1fef-4a52-b2cc-4deec5b5dd88-5
+00:21:30.613 --> 00:21:33.840
+Cada workflow está parametrizado de
+manera que.
+
+a0ebf636-2d22-4d28-8001-2e2ece4f8f68-0
+00:21:44.200 --> 00:21:49.710
+Aquí vemos que cada workflow tiene todas
+sus tareas, pero tiene parámetros.
+
+a0ebf636-2d22-4d28-8001-2e2ece4f8f68-1
+00:21:49.710 --> 00:21:53.117
+Esto nos permite pasarlo de entorno a
+entorno.
+
+a0ebf636-2d22-4d28-8001-2e2ece4f8f68-2
+00:21:53.117 --> 00:21:57.322
+Ahora luego vemos dónde están estos
+parámetros definidos,
+
+a0ebf636-2d22-4d28-8001-2e2ece4f8f68-3
+00:21:57.322 --> 00:22:01.600
+pero al estar esto parametrizado nos
+permite, por ejemplo,
+
+a0ebf636-2d22-4d28-8001-2e2ece4f8f68-4
+00:22:01.600 --> 00:22:03.920
+que le digamos que esta se cree.
+
+45288897-245c-484d-9189-c42a4743a761-0
+00:22:04.520 --> 00:22:12.478
+Un small, este código por ejemplo,
+se crea un small plasterjob el el small
+
+45288897-245c-484d-9189-c42a4743a761-1
+00:22:12.478 --> 00:22:19.057
+clusterjob ya está definido,
+ataca al al PULL cluster con sus
+
+45288897-245c-484d-9189-c42a4743a761-2
+00:22:19.057 --> 00:22:27.864
+propiedades, etcétera y ya se define así,
+al final este yaml no es más que esto de
+
+45288897-245c-484d-9189-c42a4743a761-3
+00:22:27.864 --> 00:22:35.080
+aquí un yaml es esto de aquí es como veis
+1 y otro es esta la idea.
+
+45288897-245c-484d-9189-c42a4743a761-4
+00:22:35.080 --> 00:22:38.370
+Luego tienen esta forma visual.
+
+cf44b57e-6c31-4aca-bae7-0571c9585908-0
+00:22:38.920 --> 00:22:46.169
+Pero para modificarlo se tiene que
+modificar, como si modificases un yamel.
+
+cf44b57e-6c31-4aca-bae7-0571c9585908-1
+00:22:46.169 --> 00:22:52.750
+Todo lo que respecta a a apuestas
+deportivas, que sería BGT, codere,
+
+cf44b57e-6c31-4aca-bae7-0571c9585908-2
+00:22:52.750 --> 00:22:57.996
+file traders, silver staging,
+gold products y playtek.
+
+cf44b57e-6c31-4aca-bae7-0571c9585908-3
+00:22:57.996 --> 00:23:02.765
+Estos son los que pertenece a
+apuestasdeportivas.
+
+cf44b57e-6c31-4aca-bae7-0571c9585908-4
+00:23:02.765 --> 00:23:08.870
+Luego otros equipos se han ido añadiendo
+más workfults y demás.
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-0
+00:23:09.240 --> 00:23:15.053
+Sé que es ahora mismo han se han creado
+nuevos repositorios de Workflows porque
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-1
+00:23:15.053 --> 00:23:18.977
+se está separando,
+pero actualmente queda esto junto.
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-2
+00:23:18.977 --> 00:23:23.700
+Si entramos a codere tenemos la misma
+categoría de kavak casino,
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-3
+00:23:23.700 --> 00:23:27.115
+Coderei di cosmos y luego tenemos
+incremental.
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-4
+00:23:27.115 --> 00:23:32.928
+Al final vimos que era más interesante
+tener como la migración del histórico en
+
+7ed92487-8a71-45a8-b57a-87b8a05100e6-5
+00:23:32.928 --> 00:23:34.600
+una clase de workflows.
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-0
+00:23:34.960 --> 00:23:38.782
+Más pesados, más robustos,
+más de de generación de fechas,
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-1
+00:23:38.782 --> 00:23:42.994
+procesos batches y demás.
+Pero luego tenemos siempre una carpeta
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-2
+00:23:42.994 --> 00:23:47.918
+llamada incremental que son los Workforce
+que se están lanzando actualmente
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-3
+00:23:47.918 --> 00:23:52.194
+diariamente en en producción,
+que son estos de aquí donde está la
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-4
+00:23:52.194 --> 00:23:56.276
+carpeta incremental son los que se están
+lanzando actualmente,
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-5
+00:23:56.276 --> 00:24:01.265
+son son solamente tareas que llaman al
+rapper y el rapper llama al Mail y ya
+
+f12aa5e4-c003-442c-8f2f-ef52e63e78b4-6
+00:24:01.265 --> 00:24:04.440
+está para disminuir también la carga de
+cómputo.
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-0
+00:24:05.080 --> 00:24:09.734
+Hay que destacar que no se puede
+compartir un clusterjob entre workflow y
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-1
+00:24:09.734 --> 00:24:12.628
+workflow.
+Cada clusterjob tiene su propio ay,
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-2
+00:24:12.628 --> 00:24:16.779
+cada cada workflow tiene su propio
+clusterjob. No hay una manera,
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-3
+00:24:16.779 --> 00:24:21.308
+digamos en data bricks de hacer,
+de de tener un clusterjob para esto de
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-4
+00:24:21.308 --> 00:24:24.202
+aquí.
+Para eso tendríamos que tener todas las
+
+e8808b95-7561-4d4e-93ee-5e72af9ebcc6-5
+00:24:24.202 --> 00:24:29.360
+tareas juntas. Pero si lo juntamos todo,
+también se nos queda un workflow enorme.
+
+183121fd-500f-4302-8813-0ae10fdd6f61-0
+00:24:31.040 --> 00:24:37.483
+¿Aquí ya ya hay que jugar un poco no?
+¿Qué cantidad de tareas quiero tener por
+
+183121fd-500f-4302-8813-0ae10fdd6f61-1
+00:24:37.483 --> 00:24:42.214
+workflow ya por cómputo?
+Esto lo que hablamos básicamente
+
+183121fd-500f-4302-8813-0ae10fdd6f61-2
+00:24:42.214 --> 00:24:48.576
+distribuir computo en base adaptable y ya
+pues luego vamos a environment y en
+
+183121fd-500f-4302-8813-0ae10fdd6f61-3
+00:24:48.576 --> 00:24:55.183
+Environment tenemos las definiciones de
+clusters para desarrollo y sus variables
+
+183121fd-500f-4302-8813-0ae10fdd6f61-4
+00:24:55.183 --> 00:24:59.342
+en desarrollo,
+producción YQ a todo sigue la misma
+
+183121fd-500f-4302-8813-0ae10fdd6f61-5
+00:24:59.342 --> 00:25:00.240
+estructura.
+
+c2d5ff7e-2a78-42b9-a6eb-5de7993f64a5-0
+00:25:00.800 --> 00:25:06.734
+Aquí están los clusters,
+aquí está definido qué es un un smooth
+
+c2d5ff7e-2a78-42b9-a6eb-5de7993f64a5-1
+00:25:06.734 --> 00:25:11.370
+cluster, un medium,
+un cluster y un lach cluster.
+
+c2d5ff7e-2a78-42b9-a6eb-5de7993f64a5-2
+00:25:11.370 --> 00:25:18.418
+Las definiciones que tiene tanto en
+producción como en Q a luego entramos a
+
+c2d5ff7e-2a78-42b9-a6eb-5de7993f64a5-3
+00:25:18.418 --> 00:25:23.332
+al datablish.
+Yammer y aquí definimos dónde está los
+
+c2d5ff7e-2a78-42b9-a6eb-5de7993f64a5-4
+00:25:23.332 --> 00:25:29.360
+ficheros que son las variables que os he
+mostrado anteriormente.
+
+9316f2d8-d201-48ac-af20-e94023a513cb-0
+00:25:31.000 --> 00:25:37.057
+También se definen aquí el tipo de
+variable y se definen aquí también las
+
+9316f2d8-d201-48ac-af20-e94023a513cb-1
+00:25:37.057 --> 00:25:41.559
+variables de pausa and pause o todo tipo
+de variables.
+
+9316f2d8-d201-48ac-af20-e94023a513cb-2
+00:25:41.559 --> 00:25:47.862
+Se define aquí y entonces desde los
+jamers ya defines la variable que tienen
+
+9316f2d8-d201-48ac-af20-e94023a513cb-3
+00:25:47.862 --> 00:25:53.592
+que tomar de aquí y es idéntico para
+desarrollo como para producción,
+
+9316f2d8-d201-48ac-af20-e94023a513cb-4
+00:25:53.592 --> 00:25:58.339
+como para actuar. Eso sí,
+si ahora metéis cosas nuevas en
+
+9316f2d8-d201-48ac-af20-e94023a513cb-5
+00:25:58.339 --> 00:25:59.240
+desarrollo.
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-0
+00:26:00.280 --> 00:26:05.343
+Tened cuenta que las variables que
+definéis aquí tenéis que definirlas
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-1
+00:26:05.343 --> 00:26:10.549
+también en Q a y en producción.
+Porque cuando porque si luego tenéis que
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-2
+00:26:10.549 --> 00:26:15.542
+hacer un cambio en producción,
+si subís todo hacia producción os va a
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-3
+00:26:15.542 --> 00:26:20.534
+explotar porque empiece ese.
+Le le falta una variable a los workflows
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-4
+00:26:20.534 --> 00:26:23.529
+de.
+Aquí intentan atacar a la variable de
+
+11505e04-24c2-4a4c-a42d-d8d65f07a4db-5
+00:26:23.529 --> 00:26:27.880
+producción de pero no la encuentran y
+entonces os va a caer.
+
+42659369-ec03-4be7-98c2-61641df8ed6a-0
+00:26:28.520 --> 00:26:33.480
+Así que siempre que defináis algo nuevo
+en desarrollo,
+
+42659369-ec03-4be7-98c2-61641df8ed6a-1
+00:26:33.480 --> 00:26:41.055
+tenéis que definirlo al mismo tiempo en Q
+a y en producción. ¿Una pregunta de esto,
+
+42659369-ec03-4be7-98c2-61641df8ed6a-2
+00:26:41.055 --> 00:26:45.294
+Gonzalo?
+Los clusters que están aquí definidos
+
+42659369-ec03-4be7-98c2-61641df8ed6a-3
+00:26:45.294 --> 00:26:52.418
+mete un momento a 1 de ellos a a 1 G p
+single motor driver scans para aquí que
+
+42659369-ec03-4be7-98c2-61641df8ed6a-4
+00:26:52.418 --> 00:26:57.920
+es la instancia que tiene a nivel de
+cluster dentro de cada.
+
+fdf1dbdc-d91f-479f-9c18-ff2e1de6f873-0
+00:26:58.880 --> 00:27:04.201
+Sí, eso es eso es tenéis al pool ID. Vale,
+vale, vale, vale,
+
+fdf1dbdc-d91f-479f-9c18-ff2e1de6f873-1
+00:27:04.201 --> 00:27:11.092
+nada más vale si cada PULL que tienes
+definido que son de una tipología, vale,
+
+fdf1dbdc-d91f-479f-9c18-ff2e1de6f873-2
+00:27:11.092 --> 00:27:17.024
+pues tienes IDY los bueno,
+y luego aquí también están las variables
+
+fdf1dbdc-d91f-479f-9c18-ff2e1de6f873-3
+00:27:17.024 --> 00:27:21.560
+de Del entorno de data bricks estaba por
+aquí aquí.
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-0
+00:27:22.080 --> 00:27:26.647
+Aquí también le tienes que decir a qué
+host tiene que ir.
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-1
+00:27:26.647 --> 00:27:31.765
+Cada edad de desarrollo está aquí,
+pero claro, producir es otro.
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-2
+00:27:31.765 --> 00:27:36.017
+¿Y cuál es otro?
+Tanto como los service principales y
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-3
+00:27:36.017 --> 00:27:39.876
+demás. Aquí está todo definido,
+tanto variables,
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-4
+00:27:39.876 --> 00:27:45.939
+entorno o service principal y demás
+también se definen aquí en las variables
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-5
+00:27:45.939 --> 00:27:50.742
+de correo, es decir,
+todo toda variable se define aquí en el
+
+be2947b0-83f2-45f3-bdcb-6bca8c9aa184-6
+00:27:50.742 --> 00:27:52.160
+datablish. Yammer.
+
+b57ec03b-03c8-46ee-b70e-230133c2c9f5-0
+00:27:56.480 --> 00:28:00.842
+¿Vale alguna duda que tengáis aquí de
+Workflows? No,
+
+b57ec03b-03c8-46ee-b70e-230133c2c9f5-1
+00:28:00.842 --> 00:28:05.698
+básicamente a ver lo que hemos hecho.
+Lo he hecho Gonzalo.
+
+b57ec03b-03c8-46ee-b70e-230133c2c9f5-2
+00:28:05.698 --> 00:28:10.142
+Es un poco la la pasta de la prestación
+de workflows.
+
+b57ec03b-03c8-46ee-b70e-230133c2c9f5-3
+00:28:10.142 --> 00:28:16.644
+Es más encajar los flujos en base al
+cómputo vale porque ha sido un trabajo de
+
+b57ec03b-03c8-46ee-b70e-230133c2c9f5-4
+00:28:16.644 --> 00:28:20.760
+ajustar,
+vale en base a la ejecución de los Jobs.
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-0
+00:28:21.880 --> 00:28:26.611
+Clusters vale que podemos ejecutar para
+que sea lo más óptimo posible. Sí,
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-1
+00:28:26.611 --> 00:28:31.279
+vale que luego nos encontraremos
+situaciones que hemos visto, pues bueno,
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-2
+00:28:31.279 --> 00:28:35.757
+de performance, del origen,
+de tiempos que se estiran. Vale, sí, vale,
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-3
+00:28:35.757 --> 00:28:38.974
+al final,
+al final no sé si si habéis entrado ya o
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-4
+00:28:38.974 --> 00:28:42.633
+no a la reunión,
+pero al final para que tengáis en cuenta
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-5
+00:28:42.633 --> 00:28:45.598
+es todo lo que se está lanzando en
+producción.
+
+c166438e-f717-46f4-ad62-4bfe37c42f93-6
+00:28:45.598 --> 00:28:47.680
+Actualmente lleva estos prefijos.
+
+2903c19c-c930-4f7a-801f-62d7220ff166-0
+00:28:49.600 --> 00:28:54.334
+Workflow orquestación incremental,
+es decir, aquí está como el incremental.
+
+2903c19c-c930-4f7a-801f-62d7220ff166-1
+00:28:54.334 --> 00:28:59.193
+Una cosa son los workflows que hay de
+migración y las otras son los workflows
+
+2903c19c-c930-4f7a-801f-62d7220ff166-2
+00:28:59.193 --> 00:29:02.681
+que hay de incrementar. Sí,
+lo has comentado antes. Sí,
+
+2903c19c-c930-4f7a-801f-62d7220ff166-3
+00:29:02.681 --> 00:29:07.665
+la parte de modelo histórico y la parte
+de ejecución instrumental parametrizado
+
+2903c19c-c930-4f7a-801f-62d7220ff166-4
+00:29:07.665 --> 00:29:10.593
+por como indicamos,
+sabes o por el checkpoint,
+
+2903c19c-c930-4f7a-801f-62d7220ff166-5
+00:29:10.593 --> 00:29:13.957
+sea automático o que tú puedas lanzar
+mejor madrugar.
+
+2903c19c-c930-4f7a-801f-62d7220ff166-6
+00:29:13.957 --> 00:29:16.200
+Un workflow con parámetros derechos.
+
+4145f07b-6b08-4deb-96f5-0df5a4c82a58-0
+00:29:19.600 --> 00:29:25.595
+Vale, pues si no hay más dudas de bundles,
+pasaríamos a ver lo que queda que es el
+
+4145f07b-6b08-4deb-96f5-0df5a4c82a58-1
+00:29:25.595 --> 00:29:30.796
+de Master Data en Master data.
+Actualmente está tanto la capa gold como
+
+4145f07b-6b08-4deb-96f5-0df5a4c82a58-2
+00:29:30.796 --> 00:29:36.141
+la capa cyber static en migración.
+Esta es una carpeta que se está usando
+
+4145f07b-6b08-4deb-96f5-0df5a4c82a58-3
+00:29:36.141 --> 00:29:40.403
+para la migración de dimensiones y la
+migración de hechos.
+
+4145f07b-6b08-4deb-96f5-0df5a4c82a58-4
+00:29:40.403 --> 00:29:44.160
+Aquí tenemos la migración de todas las
+dimensiones.
+
+42eddc52-af84-4727-a20e-ecf33233e089-0
+00:29:44.880 --> 00:29:48.696
+Con su orquestador y la validación de
+migración, es decir,
+
+42eddc52-af84-4727-a20e-ecf33233e089-1
+00:29:48.696 --> 00:29:53.676
+está todo automatizado ya y luego está la
+migración de hechos que esto se ha
+
+42eddc52-af84-4727-a20e-ecf33233e089-2
+00:29:53.676 --> 00:29:56.716
+decidido hacer para no sobrecargar el
+sistema.
+
+42eddc52-af84-4727-a20e-ecf33233e089-3
+00:29:56.716 --> 00:30:01.826
+Es más rentable hacer una migración de la
+de hechos y tenerla almacenada en un
+
+42eddc52-af84-4727-a20e-ecf33233e089-4
+00:30:01.826 --> 00:30:07.066
+esquema que creado que se ha creado en Q
+a y así atacamos toda toda la migración
+
+42eddc52-af84-4727-a20e-ecf33233e089-5
+00:30:07.066 --> 00:30:11.400
+para hacer las validaciones que están
+atacando cada vez al origen.
+
+6e8e5587-4f4b-4468-a60b-f4f475810069-0
+00:30:16.120 --> 00:30:21.761
+Aquí Q a migration están las pruebas que
+se están haciendo tanto de Staging como
+
+6e8e5587-4f4b-4468-a60b-f4f475810069-1
+00:30:21.761 --> 00:30:25.104
+de Gold,
+y luego ya entramos aquí y tenemos los
+
+6e8e5587-4f4b-4468-a60b-f4f475810069-2
+00:30:25.104 --> 00:30:30.258
+códigos. El de Silver Stelling,
+que es como la capa intermedia que hay de
+
+6e8e5587-4f4b-4468-a60b-f4f475810069-3
+00:30:30.258 --> 00:30:35.690
+la capa sylver a la capa gold es una capa
+intermedia donde se crean distintas
+
+6e8e5587-4f4b-4468-a60b-f4f475810069-4
+00:30:35.690 --> 00:30:39.800
+transformaciones, sobre todo de DGT,
+que es muy que es un.
+
+6f3d07aa-8e68-4ed0-842c-b4e0dca337f3-0
+00:30:40.200 --> 00:30:46.803
+Son son las formaciones muy pesadas.
+¿Está todo aquí? Sí, Juan Carlos,
+
+6f3d07aa-8e68-4ed0-842c-b4e0dca337f3-1
+00:30:46.803 --> 00:30:54.336
+esta capa silver staging es la que está
+en el servidor de staging, no, es decir,
+
+6f3d07aa-8e68-4ed0-842c-b4e0dca337f3-2
+00:30:54.336 --> 00:31:01.125
+no, sí es, es es parecida. ¿Sí, vamos,
+entra a mantener la filosofía que
+
+6f3d07aa-8e68-4ed0-842c-b4e0dca337f3-3
+00:31:01.125 --> 00:31:06.240
+teníamos en el Server de apuestas? Sí,
+vale, es decir.
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-0
+00:31:07.000 --> 00:31:10.675
+Aquí están, o sea,
+después de pasar a este al bronce,
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-1
+00:31:10.675 --> 00:31:16.326
+entre comillas no que es la replicación,
+pasamos a hacer estos esos ya a ver estos
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-2
+00:31:16.326 --> 00:31:19.934
+paquetes, sí,
+justamente que que que ya empiezan a a
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-3
+00:31:19.934 --> 00:31:24.903
+pasar esas capas y luego este in para
+luego ir al la gold que es el data
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-4
+00:31:24.903 --> 00:31:28.511
+warehouse.
+Mapeando un poco lo que hemos visto hasta
+
+1d32f629-f8f9-4f98-93e7-623833a98ca4-5
+00:31:28.511 --> 00:31:32.800
+ahora. Pablo, sí, sí, correcto, vale,
+muchas gracias, gracias.
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-0
+00:31:34.640 --> 00:31:37.949
+Vale, pues aquí tenéis,
+aquí están los códigos,
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-1
+00:31:37.949 --> 00:31:43.672
+todo está dividido por sub esquema y aquí
+sí que están las transformaciones y aquí
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-2
+00:31:43.672 --> 00:31:48.981
+está la emulación de los paquetes,
+I s la DGTP, tickets, Spark pair, resort,
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-3
+00:31:48.981 --> 00:31:53.050
+transacción, etcétera.
+Tanto de Dynamics la que está aquí.
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-4
+00:31:53.050 --> 00:31:56.497
+Hay una transformación de la din Hall,
+la online.
+
+ee8ba39d-9e72-4268-a43a-7e4ebcf3dfa2-5
+00:31:56.497 --> 00:32:01.600
+Aquí en online se hace se encuentran
+transformaciones de la din customer.
+
+b3b838cf-8762-4ab0-878e-a789bfc6dcf1-0
+00:32:04.320 --> 00:32:10.734
+De playtec todo lo que hay de playtec,
+las tablas estáticas que se encuentran
+
+b3b838cf-8762-4ab0-878e-a789bfc6dcf1-1
+00:32:10.734 --> 00:32:15.011
+tanto de BGT como de Playtec YY el tema
+de traders,
+
+b3b838cf-8762-4ab0-878e-a789bfc6dcf1-2
+00:32:15.011 --> 00:32:21.755
+el de los ficheros de traders y escribe y
+luego está todo el dato de todo perdón,
+
+b3b838cf-8762-4ab0-878e-a789bfc6dcf1-3
+00:32:21.755 --> 00:32:26.854
+todos los códigos de las de la capa gold,
+dimensiones, facts,
+
+b3b838cf-8762-4ab0-878e-a789bfc6dcf1-4
+00:32:26.854 --> 00:32:33.680
+facts y una alza y una vista que se creó
+también aquí están todas las dimensiones.
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-0
+00:32:38.880 --> 00:32:43.303
+¿Y las tablas de hechos?
+Lo que está fuera de un lado Sport book
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-1
+00:32:43.303 --> 00:32:46.773
+es porque estas 3 son tantos por book
+como online.
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-2
+00:32:46.773 --> 00:32:52.149
+Estos códigos lo que hacen es leer el
+leer el origen que será staging o silver
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-3
+00:32:52.149 --> 00:32:56.641
+dependiendo del código.
+Y luego lo escribe en Gold Clasificándolo
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-4
+00:32:56.641 --> 00:33:02.221
+por país y por esquemas por book o Online.
+Estas como admiten online y Sport book
+
+ca2bcd88-e46a-478c-b4b4-55a6879249d4-5
+00:33:02.221 --> 00:33:05.760
+que están aquí afuera pero ya luego
+dentro tenemos.
+
+3633470f-157b-492a-91b6-83e458bcf4e7-0
+00:33:08.800 --> 00:33:12.810
+La capa de online,
+todo lo que se hace dentro de online
+
+3633470f-157b-492a-91b6-83e458bcf4e7-1
+00:33:12.810 --> 00:33:16.606
+solamente y todo lo que se hace dentro de
+sportbook.
+
+3633470f-157b-492a-91b6-83e458bcf4e7-2
+00:33:16.606 --> 00:33:22.335
+Qué es lo que estamos ahora actualmente
+que que estamos terminando de validar y
+
+3633470f-157b-492a-91b6-83e458bcf4e7-3
+00:33:22.335 --> 00:33:28.350
+más o menos este hasta aquí sería como un
+resumen de todo lo que hay en el sistema.
+
+3633470f-157b-492a-91b6-83e458bcf4e7-4
+00:33:28.350 --> 00:33:32.719
+Hemos visto bronce silver,
+los las fuentes de origen de BGT,
+
+3633470f-157b-492a-91b6-83e458bcf4e7-5
+00:33:32.719 --> 00:33:34.080
+Playtek y Dynamics.
+
+99f0a98b-2e01-430e-a0ad-d6400842da75-0
+00:33:34.400 --> 00:33:42.179
+La librería los workflows y la capa de
+Master data dudas, preguntas,
+
+99f0a98b-2e01-430e-a0ad-d6400842da75-1
+00:33:42.179 --> 00:33:51.424
+cosa que queráis revisar o profundizar el
+tema de la API de play Tech imagino que
+
+99f0a98b-2e01-430e-a0ad-d6400842da75-2
+00:33:51.424 --> 00:34:00.669
+estará en la documentación. No lo miro,
+pero los tokens y demás para conectar con
+
+99f0a98b-2e01-430e-a0ad-d6400842da75-3
+00:34:00.669 --> 00:34:07.659
+la API tienen caducidad.
+Tal no sé si es un usuario que bueno
+
+99f0a98b-2e01-430e-a0ad-d6400842da75-4
+00:34:07.659 --> 00:34:08.900
+cuenta una.
+
+3168b913-c452-44b6-a142-f8bb69633108-0
+00:34:09.120 --> 00:34:12.490
+A ver, escúchame.
+La parte de Playtest es un usuario
+
+3168b913-c452-44b6-a142-f8bb69633108-1
+00:34:12.490 --> 00:34:15.987
+password que gestiona la aplicación vale
+cada 90 días,
+
+3168b913-c452-44b6-a142-f8bb69633108-2
+00:34:15.987 --> 00:34:18.786
+si mal recuerdo tiene una expiración,
+vale,
+
+3168b913-c452-44b6-a142-f8bb69633108-3
+00:34:18.786 --> 00:34:22.029
+esto está almacenado en los keywords,
+con lo cual,
+
+3168b913-c452-44b6-a142-f8bb69633108-4
+00:34:22.029 --> 00:34:25.463
+lo que no puede ocurrir ocurrió hace unos
+días. Vale,
+
+3168b913-c452-44b6-a142-f8bb69633108-5
+00:34:25.463 --> 00:34:30.550
+este caduca no empieza a fallar, vale,
+y tenemos que hacer una una update de la
+
+3168b913-c452-44b6-a142-f8bb69633108-6
+00:34:30.550 --> 00:34:33.730
+password.
+Se puede hacer dos dos modos accediendo
+
+3168b913-c452-44b6-a142-f8bb69633108-7
+00:34:33.730 --> 00:34:35.320
+al portal propio de Gent.
+
+fa84c100-01b4-4026-a333-a58c16724a87-0
+00:34:36.040 --> 00:34:40.721
+Y con el mismo usuario te va a forzar a
+que cambia el password, vale,
+
+fa84c100-01b4-4026-a333-a58c16724a87-1
+00:34:40.721 --> 00:34:45.536
+se lo cambia o abrir el ticket vale para
+que lo cambie el que gestiona,
+
+fa84c100-01b4-4026-a333-a58c16724a87-2
+00:34:45.536 --> 00:34:49.816
+digamos el portal en este caso, vale,
+entonces aquí ya os digo,
+
+fa84c100-01b4-4026-a333-a58c16724a87-3
+00:34:49.816 --> 00:34:54.163
+nos ocurrió hace un par de días.
+Esto estaba en lo que teníamos,
+
+fa84c100-01b4-4026-a333-a58c16724a87-4
+00:34:54.163 --> 00:34:58.978
+pero lo hicimos en producción,
+primero en la parte de data y luego pues
+
+fa84c100-01b4-4026-a333-a58c16724a87-5
+00:34:58.978 --> 00:35:03.994
+lo lo aplicamos en los keyboards
+correspondientes de de los entornos de de
+
+fa84c100-01b4-4026-a333-a58c16724a87-6
+00:35:03.994 --> 00:35:05.799
+data. Abrir, vale, gracias.
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-0
+00:35:08.120 --> 00:35:11.412
+Se comporta la gente que es forma que es
+sencilla.
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-1
+00:35:11.412 --> 00:35:15.093
+Básicamente no es una pila al uso que
+hayamos un método,
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-2
+00:35:15.093 --> 00:35:20.000
+lo único que tiene son como URLS,
+básicamente donde es bocas la URL pasando
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-3
+00:35:20.000 --> 00:35:25.101
+de probar menos a nivel get no post vale
+la información que quieras utilizar a
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-4
+00:35:25.101 --> 00:35:29.169
+nivel de filtros a añadiendo siempre el
+usuario de Apple vale,
+
+3585e8e1-389f-47d9-8031-21c6de9b571a-5
+00:35:29.169 --> 00:35:33.560
+entonces automáticamente entras ya te
+descargas el fichero un poco.
+
+ce512f23-f476-4e5e-baee-c6cc6169dee3-0
+00:35:34.200 --> 00:35:40.777
+Sí, arcaico, pero bueno, sabe,
+no es un método de post,
+
+ce512f23-f476-4e5e-baee-c6cc6169dee3-1
+00:35:40.777 --> 00:35:49.821
+sino un método get que lo pones y lo
+Lanzas y funciona. Vale, vale, gracias.
+
+ce512f23-f476-4e5e-baee-c6cc6169dee3-2
+00:35:49.821 --> 00:35:56.046
+¿Alguna duda,
+alguna pregunta más o algo que queráis
+
+ce512f23-f476-4e5e-baee-c6cc6169dee3-3
+00:35:56.046 --> 00:36:02.036
+revisar? Gonzalo,
+eso era un tema de Microsoft que
+
+ce512f23-f476-4e5e-baee-c6cc6169dee3-4
+00:36:02.036 --> 00:36:05.560
+finalmente no sé en qué quedó.
+
+c8ceb608-01da-4daa-b82b-f6b653f62e9b-0
+00:36:07.720 --> 00:36:14.762
+Que no podíamos replicar exactamente ese
+hashing para 1 de los de los campos,
+
+c8ceb608-01da-4daa-b82b-f6b653f62e9b-1
+00:36:14.762 --> 00:36:19.638
+el campo mexo, sí,
+los campos que están hechos con el
+
+c8ceb608-01da-4daa-b82b-f6b653f62e9b-2
+00:36:19.638 --> 00:36:25.327
+hashing de de este específico de esta
+librería que hay en SIS.
+
+c8ceb608-01da-4daa-b82b-f6b653f62e9b-3
+00:36:25.327 --> 00:36:31.196
+Esto estaba Pablo Hablándolo con data
+bricks, pero se quedó ahí.
+
+c8ceb608-01da-4daa-b82b-f6b653f62e9b-4
+00:36:31.196 --> 00:36:35.440
+Eso en principio,
+pues no ha habido un avance.
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-0
+00:36:35.760 --> 00:36:40.236
+Y tenemos que ver soluciones,
+porque si nos lleva a tapa dos por nada
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-1
+00:36:40.236 --> 00:36:43.114
+habrá que hacer otro tipo de bucarao.
+Bueno,
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-2
+00:36:43.114 --> 00:36:46.631
+entonces esto se ha quedado como algo que
+nos analizó.
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-3
+00:36:46.631 --> 00:36:51.364
+La gente de atabrix se quedó ahí.
+Les pedí más ayuda a nivel más técnica,
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-4
+00:36:51.364 --> 00:36:55.009
+a ver si notaban ellos un esfuerzo
+técnico Por su parte.
+
+ba68d57a-fe28-4c09-84f7-bca88d5cb55b-5
+00:36:55.009 --> 00:36:57.120
+¿Pero se ha quedado ahí entonces?
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-0
+00:36:58.200 --> 00:37:01.639
+No sé,
+se me puede hacer muy buscar soluciones,
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-1
+00:37:01.639 --> 00:37:04.791
+es decir,
+hasta que no quitemos el sistema,
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-2
+00:37:04.791 --> 00:37:10.308
+pues podemos regenerarlo con el sí y
+luego cambiarlo a un sistema que genere
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-3
+00:37:10.308 --> 00:37:14.033
+esa clave.
+Pero la situación es un poco como estaba
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-4
+00:37:14.033 --> 00:37:19.192
+generando a nivel binario byte el fast s
+porque difería un poco. O sea,
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-5
+00:37:19.192 --> 00:37:22.344
+el algoritmo que aplicamos era el
+correcto.
+
+197a1d7b-af88-44a1-97ca-154d0b58e512-6
+00:37:22.344 --> 00:37:27.360
+Esto cuando yo decimos el tema es cómo
+guardaríamos los los binarios.
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-0
+00:37:28.280 --> 00:37:33.416
+Y cómo los lee, por así decirlo,
+el sistema para luego hasta aplicar el el
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-1
+00:37:33.416 --> 00:37:36.360
+FAS.
+Entonces ahí era un poco más complejo
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-2
+00:37:36.360 --> 00:37:41.086
+simular ese ese almacenamiento de binario
+vale y poder digamos esto,
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-3
+00:37:41.086 --> 00:37:44.167
+utilizarlo para hacer el fast vale,
+ya digo,
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-4
+00:37:44.167 --> 00:37:49.646
+de momento no tenemos pipas de plata
+abrir. Sí creo que esto no estaba tampoco,
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-5
+00:37:49.646 --> 00:37:52.933
+o sea,
+estaba como un análisis que nos hicieron
+
+edffe6c3-d9e7-49c4-97a0-6eed017bef93-6
+00:37:52.933 --> 00:37:54.440
+ahí un correo de esto.
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-0
+00:37:55.280 --> 00:37:59.443
+YY luego bueno,
+pues el equipo de El equipo de Cubeta,
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-1
+00:37:59.443 --> 00:38:04.667
+nada que ver si tienen herramientas para
+hacerlo, vale, es lo mismo,
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-2
+00:38:04.667 --> 00:38:10.799
+había así importante y luego lo lo que
+ganamos todo el día con con la gestión de
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-3
+00:38:10.799 --> 00:38:16.629
+los cambios que ha habido ante el el
+proyecto que se ha tenido por parte del
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-4
+00:38:16.629 --> 00:38:20.414
+equipo de apuestas durante la fase de
+validación,
+
+7a329dc6-6437-4f5a-8a74-ad1e9857bc09-5
+00:38:20.414 --> 00:38:24.199
+que ya se ha integrado en la parte de
+desarrollo.
+
+ab782e06-705e-47cf-8705-d0c74b71eb80-0
+00:38:24.640 --> 00:38:28.840
+¿Y que habría que ver listados para ver
+cómo adaptarlos, pero poco más, EH?

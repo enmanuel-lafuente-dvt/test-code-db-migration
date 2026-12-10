@@ -1,0 +1,193 @@
+resources:
+  jobs:
+    wf_main_bolt_ury:
+      name: wf_main_bolt_ury
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 0 0 8 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_bolt_ury}
+
+      tasks:
+        # =====================================================================
+        # CADENA 1: fabricantes (full)
+        # =====================================================================
+        - task_key: bronze_fabricantes
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/bronze/product/fabricantes
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    bronze
+              write_mode:               full
+              base_target_catalog_name: bronze_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        fabricantes
+              primary_keys:             cod_fab
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_fabricantes
+          depends_on:
+            - task_key: bronze_fabricantes
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/silver/product/fabricantes
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              base_target_catalog_name: silver_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        fabricantes
+              primary_keys:             cod_fab
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # CADENA 2: salas (full)
+        # =====================================================================
+        - task_key: bronze_salas
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/bronze/product/salas
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    bronze
+              write_mode:               full
+              base_target_catalog_name: bronze_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        salas
+              primary_keys:             cod_sala
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_salas
+          depends_on:
+            - task_key: bronze_salas
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/silver/product/salas
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              base_target_catalog_name: silver_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        salas
+              primary_keys:             cod_sala
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # CADENA 3: tematicas (full)
+        # =====================================================================
+        - task_key: bronze_tematicas
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/bronze/product/tematicas
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    bronze
+              write_mode:               full
+              base_target_catalog_name: bronze_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        tematicas
+              primary_keys:             cod_tematica
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_tematicas
+          depends_on:
+            - task_key: bronze_tematicas
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/silver/product/tematicas
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              base_target_catalog_name: silver_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        tematicas
+              primary_keys:             cod_tematica
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # CADENA 4: indicescalculadosonlinehora (incremental)
+        # =====================================================================
+        - task_key: bronze_indicescalculadosonlinehora
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/bronze/product/indicescalculadosonlinehora
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    bronze
+              write_mode:               incremental
+              base_target_catalog_name: bronze_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        indicescalculadosonlinehora
+              primary_keys:             nro_maq,FechaHora
+              metadata_keys:            _ingestion_timestamp
+              checkpoint_key:           FechaHora
+              checkpoint_type:          timestamp
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_indicescalculadosonlinehora
+          depends_on:
+            - task_key: bronze_indicescalculadosonlinehora
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bolt}/silver/product/indicescalculadosonlinehora
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               incremental
+              base_target_catalog_name: silver_bolt
+              target_schema_name:       slotsbi
+              target_table_name:        indicescalculadosonlinehora
+              primary_keys:             nro_maq,FechaHora
+              metadata_keys:            _ingestion_timestamp
+              checkpoint_key:           FechaHora
+              checkpoint_type:          timestamp
+            source: WORKSPACE
+          job_cluster_key: small_bolt_ury
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_bolt_ury
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: bolt
+        BBDD: LHF
+        Region: URY
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

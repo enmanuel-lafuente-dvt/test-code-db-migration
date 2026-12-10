@@ -1,0 +1,35 @@
+resources:
+  jobs:
+    wf_bronze_playtechcodereonlinemx_stg_genbet_stg_maestras:
+      name: wf_bronze_playtechcodereonlinemx_stg_genbet_stg_maestras
+      tasks:
+      - task_key: incremental
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/genbet/master_tables_full_load
+          source: WORKSPACE
+        job_cluster_key: small_maestras
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      job_clusters:
+      - job_cluster_key: small_maestras
+        new_cluster: ${var.small_cluster_job}
+      tags:
+        BBDD: PLAYTECH
+        Carga: FULL LOAD
+        Origen: GENBET
+        tipo_carga: MASTERS
+      queue:
+        enabled: true
+      parameters:
+      - name: DST_CATALOG
+        default: bronze_playtech
+      - name: DST_SCHEMA
+        default: genbet
+      - name: DST_SCHEMA_CHECKPOINT
+        default: config
+      - name: REPORT_NAME
+        default: CAMPAIGNS
+      - name: SRC_CATALOG
+        default: lhf_playtechcodereonlinemx_stg
+      - name: SRC_SCHEMA
+        default: genbet_stg

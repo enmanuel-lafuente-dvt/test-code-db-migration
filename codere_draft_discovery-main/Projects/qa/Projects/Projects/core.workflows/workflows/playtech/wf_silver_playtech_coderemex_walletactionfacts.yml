@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    wf_silver_playtech_coderemex_walletactionfacts:
+      name: wf_silver_playtech_coderemex_walletactionfacts
+      tasks:
+      - task_key: incremental
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/coderemex/walletactionfacts
+          source: WORKSPACE
+        job_cluster_key: small_coderemx_walletactionfacts
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      job_clusters:
+      - job_cluster_key: small_coderemx_walletactionfacts
+        new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: PLAYTECH
+        Modo: Incremental
+        Origen: CODEREMEX
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: MODE
+        default: Incremental

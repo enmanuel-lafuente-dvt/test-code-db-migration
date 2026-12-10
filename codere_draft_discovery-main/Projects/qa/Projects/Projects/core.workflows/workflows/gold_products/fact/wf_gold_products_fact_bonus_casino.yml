@@ -1,0 +1,96 @@
+resources:
+  jobs:
+    wf_gold_products_fact_bonus_casino:
+      name: wf_gold_products_fact_bonus_casino
+      tasks:
+        - task_key: fact_casino_bonus_transactions_arg
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_casino_bonus_transactions
+            base_parameters:
+              COUNTRY: ARG
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bonus_casino
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_casino_bonus_transactions_col
+          depends_on:
+            - task_key: fact_casino_bonus_transactions_arg
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_casino_bonus_transactions
+            base_parameters:
+              COUNTRY: COL
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bonus_casino
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_casino_bonus_transactions_esp
+          depends_on:
+            - task_key: fact_casino_bonus_transactions_col
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_casino_bonus_transactions
+            base_parameters:
+              COUNTRY: ESP
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bonus_casino
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_casino_bonus_transactions_mex
+          depends_on:
+            - task_key: fact_casino_bonus_transactions_esp
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_casino_bonus_transactions
+            base_parameters:
+              COUNTRY: MEX
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bonus_casino
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_casino_bonus_transactions_pan
+          depends_on:
+            - task_key: fact_casino_bonus_transactions_mex
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_casino_bonus_transactions
+            base_parameters:
+              COUNTRY: PAN
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bonus_casino
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: wf_gold_products_fact_casino_game_transactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_casino_game_transactions.id}
+      job_clusters:
+        - job_cluster_key: large_gold_products_fact_bonus_casino
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: online
+        Historico: "false"
+        Origen: silver_staging
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

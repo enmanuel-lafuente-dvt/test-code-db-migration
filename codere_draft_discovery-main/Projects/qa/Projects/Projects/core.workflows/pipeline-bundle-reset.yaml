@@ -1,0 +1,153 @@
+trigger: none  # NUNCA se lanza automáticamente
+               # YAML PARA BORRAR TODOS LOS WF's
+stages:
+
+# ===================== RESET DEV =====================
+- stage: resetDev
+  displayName: 'RESET Bundle DEV'
+  variables:
+    - group: OnDevelopment
+  jobs:
+  - job: reset_dev
+    displayName: 'Destroy + Redeploy DEV'
+    timeoutInMinutes: 60
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - checkout: self
+      displayName: 'Checkout del código'
+
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - task: AzureCLI@2
+      displayName: 'DESTROY + DEPLOY bundle DEV'
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: dev"
+          cd enviroments/dev
+
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          echo ">>> Validando bundle..."
+          databricks bundle validate -t dev
+
+          echo ">>> Destruyendo bundle antiguo..."
+          databricks bundle destroy -t dev --auto-approve
+
+          echo ">>> Desplegando bundle limpio..."
+          databricks bundle deploy -t dev
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true
+
+# ===================== RESET QA =====================
+- stage: resetQA
+  displayName: 'RESET Bundle QA'
+  variables:
+    - group: OnPreproduction
+  jobs:
+  - job: reset_qa
+    displayName: 'Destroy + Redeploy QA'
+    timeoutInMinutes: 60
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - checkout: self
+      displayName: 'Checkout del código'
+
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - task: AzureCLI@2
+      displayName: 'DESTROY + DEPLOY bundle QA'
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: qa"
+          cd enviroments/qa
+
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          echo ">>> Validando bundle..."
+          databricks bundle validate -t qa
+
+          echo ">>> Destruyendo bundle antiguo..."
+          databricks bundle destroy -t qa --auto-approve
+
+          echo ">>> Desplegando bundle limpio..."
+          databricks bundle deploy -t qa
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true
+
+# ===================== RESET PRD =====================
+- stage: resetPrd
+  displayName: 'RESET Bundle PRD'
+  variables:
+    - group: OnProduction
+  jobs:
+  - job: reset_prd
+    displayName: 'Destroy + Redeploy PRD'
+    timeoutInMinutes: 60
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - checkout: self
+      displayName: 'Checkout del código'
+
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - task: AzureCLI@2
+      displayName: 'DESTROY + DEPLOY bundle PRD'
+      inputs:
+        azureSubscription: 'sc-dbx-pro-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: prd"
+          cd enviroments/prd
+
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          echo ">>> Validando bundle..."
+          databricks bundle validate -t prd
+
+          echo ">>> Destruyendo bundle antiguo..."
+          databricks bundle destroy -t prd --auto-approve
+
+          echo ">>> Desplegando bundle limpio..."
+          databricks bundle deploy -t prd
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true

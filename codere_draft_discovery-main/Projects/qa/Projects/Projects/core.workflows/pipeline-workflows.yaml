@@ -1,0 +1,160 @@
+trigger:
+  batch: true
+  branches:
+    include:
+      - development
+      - sandbox
+      - production
+  paths:
+    exclude:
+      - README.md
+
+stages:
+# ===================== DEV =====================
+- stage: toDevelopment
+  displayName: 'Deploy Development'
+  variables:
+   - group: OnDevelopment
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/development')
+  jobs:
+  - job: development
+    displayName: 'Deploy Development'
+    timeoutInMinutes: 30
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - script: |
+        echo "Entorno detectado: $(ENV)"
+      displayName: Show selected environment
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - checkout: self
+      displayName: 'Checkout del código'
+    - task: AzureCLI@2
+      displayName: Deploy bundle desde carpeta de entorno
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: $(ENV)"
+          cd enviroments/$(ENV)
+          
+          export BUNDLE_VAR_instance_pool_id=$(DRIVER_INSTANCE_POOL_ID)
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          databricks bundle validate -t $(ENV)
+          databricks bundle deploy -t $(ENV)
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true
+# ===================== QA =====================
+- stage: toQA
+  displayName: 'Deploy QA'
+  variables:
+   - group: OnPreproduction
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/sandbox')
+  jobs:
+  - job: preproduction
+    displayName: 'Deploy QA'
+    timeoutInMinutes: 30
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - checkout: self
+      persistCredentials: true
+      displayName: 'Checkout'
+    - script: |
+        echo "Entorno detectado: $(ENV)"
+      displayName: Show selected environment
+
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - task: AzureCLI@2
+      displayName: Deploy bundle desde carpeta de entorno
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: $(ENV)"
+          cd enviroments/$(ENV)
+          
+          export BUNDLE_VAR_instance_pool_id=$(DRIVER_INSTANCE_POOL_ID)
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          databricks bundle validate -t $(ENV)
+          databricks bundle deploy -t $(ENV)
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true
+# ===================== PRO =====================
+- stage: toProduction
+  displayName: 'Deploy Production'
+  variables:
+   - group: OnProduction
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/production')
+  jobs:
+  - job: production
+    displayName: 'Deploy Production'
+    timeoutInMinutes: 30
+    pool: codereaa-dbx-managed-pool
+    steps:
+    - checkout: self
+      persistCredentials: true
+      displayName: 'Checkout'
+    - script: |
+        echo "Entorno detectado: $(ENV)"
+      displayName: Show selected environment
+
+    - bash: |
+        echo "Instalando Databricks CLI..."
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+
+        echo "Configurando Databricks CLI..."
+        file=~/.databrickscfg
+        [ -f $file ] && rm $file
+
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host = $(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - task: AzureCLI@2
+      displayName: Deploy bundle desde carpeta de entorno
+      inputs:
+        azureSubscription: 'sc-dbx-pro-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo "Entorno: $(ENV)"
+          cd enviroments/$(ENV)
+          
+          export BUNDLE_VAR_instance_pool_id=$(DRIVER_INSTANCE_POOL_ID)
+          export BUNDLE_VAR_tag_env=$(ENV)
+          export BUNDLE_VAR_run_as=$(RUN_AS)
+
+          databricks bundle validate -t $(ENV)
+          databricks bundle deploy -t $(ENV)
+        workingDirectory: $(System.DefaultWorkingDirectory)
+        keepAzSessionActive: true

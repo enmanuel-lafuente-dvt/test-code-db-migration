@@ -1,0 +1,42 @@
+resources:
+  jobs:
+    wf_gold_products_fact_balances:
+      name: wf_gold_products_fact_balances
+      tasks:
+        - task_key: wf_gold_products_sportbook_fact_customercard_balances_col
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_customercard_balances_col.id}
+        - task_key: wf_gold_products_sportbook_fact_customercard_balances_esp
+          depends_on:
+            - task_key: wf_gold_products_sportbook_fact_customercard_balances_col
+          run_if: ALL_DONE
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_customercard_balances_esp.id}
+        - task_key: wf_gold_products_sportbook_fact_customercard_balances_mex
+          depends_on:
+            - task_key: wf_gold_products_sportbook_fact_customercard_balances_esp
+          run_if: ALL_DONE
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_customercard_balances_mex.id}
+        - task_key: wf_gold_products_sportbook_fact_customercard_balances_pan
+          depends_on:
+            - task_key: wf_gold_products_sportbook_fact_customercard_balances_mex
+          run_if: ALL_DONE
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_customercard_balances_pan.id}
+        - task_key: wf_gold_products_sportbook_fact_terminal_balances_esp
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_terminal_balances_esp.id}
+      tags:
+        BBDD: sportbook
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,72 @@
+resources:
+  jobs:
+    wf_silver_staging_bgt_madrid:
+      name: wf_silver_staging_bgt_madrid
+      tasks:
+        - task_key: bgt_sport_bet_ticket_madrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_ticket
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_madrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bgt_sport_bet_tickets_resolved_madrid
+          depends_on:
+            - task_key: bgt_sport_bet_ticket_madrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_tickets_resolved
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_madrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bgt_sport_bet_tickets_paid_madrid
+          depends_on:
+            - task_key: bgt_sport_bet_tickets_resolved_madrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sport_bet_tickets_paid
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_madrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_staging_bgt_sports_bet_transactions_madrid
+          depends_on:
+            - task_key: bgt_sport_bet_tickets_paid_madrid
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_bet_transactions_madrid.id}
+        - task_key: wf_silver_staging_bgt_sports_shop_madrid
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_bet_transactions_madrid
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_shop_madrid.id}
+        - task_key: wf_silver_staging_bgt_sports_bet_leg_tickets_madrid
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_shop_madrid
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_sports_bet_leg_tickets_madrid.id}
+        - task_key: bgt_sports_bet_leg_transactions_madrid
+          depends_on:
+            - task_key: wf_silver_staging_bgt_sports_bet_leg_tickets_madrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_transactions
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_madrid
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_silver_staging_bgt_madrid
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: bgt_madrid
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: LICENSE
+          default: madrid
+        - name: MODE
+          default: Incremental

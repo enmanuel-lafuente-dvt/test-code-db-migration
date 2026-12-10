@@ -1,0 +1,1987 @@
+WEBVTT
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-0
+00:00:04.960 --> 00:00:08.262
+Vale,
+ayer vimos lo todos los repositorios que
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-1
+00:00:08.262 --> 00:00:12.899
+engloban apuestas deportivas,
+pero para los que no estabais ayer,
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-2
+00:00:12.899 --> 00:00:18.590
+un breve resumen es todo lo que incluye.
+Core corresponde a apuestas deportivas.
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-3
+00:00:18.590 --> 00:00:23.508
+Todo lo que incluye core. Nombre,
+entonces sería apuestas deportivas,
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-4
+00:00:23.508 --> 00:00:28.427
+excepto el core. Data Quality.
+Esto es algo nuevo que ha aparecido en
+
+4d5ebba4-cf9c-41fa-8f11-4b566adaae74-5
+00:00:28.427 --> 00:00:29.200
+septiembre.
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-0
+00:00:29.640 --> 00:00:33.549
+Pero Library Master Data,
+PGT Dean Online play Tec Online y
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-1
+00:00:33.549 --> 00:00:36.416
+Workflows corresponde a
+apuestasdeportivas,
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-2
+00:00:36.416 --> 00:00:41.107
+excepto workflows que se está también
+compartiendo con otros proyectos.
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-3
+00:00:41.107 --> 00:00:45.863
+Aquí se almacenan lo que son los Jobs,
+los bunders y lo demás contenemos
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-4
+00:00:45.863 --> 00:00:51.076
+contienen los códigos de cada fuente de
+origen playtec Dynamics YBGTY en Master
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-5
+00:00:51.076 --> 00:00:54.268
+data estaría al tanto la la capa sylver
+staging,
+
+8542c4cc-31f1-4d96-b142-ce432cdc7487-6
+00:00:54.268 --> 00:00:58.959
+que se ha llamado una capa de
+transformación intermedia, y la capa Old.
+
+ea50f07e-4a99-4272-9b63-dede346b357d-0
+00:00:59.600 --> 00:01:07.901
+Y la Library es donde están, digamos,
+las funciones comunes que estamos usando
+
+ea50f07e-4a99-4272-9b63-dede346b357d-1
+00:01:07.901 --> 00:01:15.467
+en todos los los demás códigos.
+Vamos a ver un ejemplo de BGT dentro de
+
+ea50f07e-4a99-4272-9b63-dede346b357d-2
+00:01:15.467 --> 00:01:21.457
+los códigos de BGT,
+la idea de todos los de de todos los
+
+ea50f07e-4a99-4272-9b63-dede346b357d-3
+00:01:21.457 --> 00:01:28.918
+repositorios digamos que van a que tienen
+la misma estructura, bronce,
+
+ea50f07e-4a99-4272-9b63-dede346b357d-4
+00:01:28.918 --> 00:01:30.599
+silver y dentro.
+
+8072f972-b689-41d7-aabd-6438afee5da5-0
+00:01:31.040 --> 00:01:37.420
+Tienen las licencias que trabajamos de
+BGT, Madrid, Valencia, Victoria y Viena.
+
+8072f972-b689-41d7-aabd-6438afee5da5-1
+00:01:37.420 --> 00:01:42.205
+Dentro de Madrid tenemos los subdominios
+de Betty Services,
+
+8072f972-b689-41d7-aabd-6438afee5da5-2
+00:01:42.205 --> 00:01:48.028
+Volume General Payment Users y dentro
+tenemos los códigos de las tablas.
+
+8072f972-b689-41d7-aabd-6438afee5da5-3
+00:01:48.028 --> 00:01:51.696
+¿A qué me refiero?
+Los códigos de las tablas.
+
+8072f972-b689-41d7-aabd-6438afee5da5-4
+00:01:51.696 --> 00:01:57.200
+Estos son reapers, es decir,
+tienen unos parámetros que nos indican.
+
+7506b17f-f7ed-4ad9-89d9-a32643869cd5-0
+00:01:58.000 --> 00:02:03.901
+La conexión que debe de tomar para
+conectar a la al SQL Server que secret
+
+7506b17f-f7ed-4ad9-89d9-a32643869cd5-1
+00:02:03.901 --> 00:02:09.723
+debe piar de databrics los esquemas de
+origen y los esquemas de destino,
+
+7506b17f-f7ed-4ad9-89d9-a32643869cd5-2
+00:02:09.723 --> 00:02:15.466
+ya dependiendo si es una tabla de alta
+volumetría o de baja volumetría,
+
+7506b17f-f7ed-4ad9-89d9-a32643869cd5-3
+00:02:15.466 --> 00:02:21.208
+va a tener aquí unas pequeñas
+transformaciones y por último lo que hace
+
+7506b17f-f7ed-4ad9-89d9-a32643869cd5-4
+00:02:21.208 --> 00:02:23.920
+es llamar a los notebooks finales.
+
+46a2b7cf-d708-435f-8782-1a8b7d069acf-0
+00:02:25.520 --> 00:02:31.821
+Que notebooks finales la idea de de la
+forma de trabajar aquí es que los rappers
+
+46a2b7cf-d708-435f-8782-1a8b7d069acf-1
+00:02:31.821 --> 00:02:37.578
+llaman a estos códigos de aquí,
+check record checkpoint generate ID Range
+
+46a2b7cf-d708-435f-8782-1a8b7d069acf-2
+00:02:37.578 --> 00:02:41.857
+main by blood process main Standard,
+process register,
+
+46a2b7cf-d708-435f-8782-1a8b7d069acf-3
+00:02:41.857 --> 00:02:45.280
+checkpoint update de Lock y Trumkey
+Tables.
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-0
+00:02:50.120 --> 00:02:54.214
+La idea es,
+primero se tenía que hacer una migración
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-1
+00:02:54.214 --> 00:02:58.849
+de muy alta volumetría y se decidió
+hacerla por un proceso.
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-2
+00:02:58.849 --> 00:03:03.639
+Baches BGT por ejemplo,
+se como no tenía campos de fecha para
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-3
+00:03:03.639 --> 00:03:07.347
+trabajar,
+pues se decidió hacerse por badges de
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-4
+00:03:07.347 --> 00:03:11.055
+itis.
+Para que podáis ver visualmente esto como
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-5
+00:03:11.055 --> 00:03:16.385
+está plasmado en un workflow,
+tengo aquí 1 preparado que sería el de
+
+f4b90617-8d38-4bbf-8679-84b9bc6283fe-6
+00:03:16.385 --> 00:03:18.240
+para BT result Property.
+
+fcc42bde-2d2c-43c5-8902-9d0f83d1467e-0
+00:03:19.240 --> 00:03:26.186
+Bronce y silver tiene la misma estructura,
+así que viendo bronce silver es casi
+
+fcc42bde-2d2c-43c5-8902-9d0f83d1467e-1
+00:03:26.186 --> 00:03:31.830
+idéntico este. Este workflow empieza,
+digamos con un check Mode,
+
+fcc42bde-2d2c-43c5-8902-9d0f83d1467e-2
+00:03:31.830 --> 00:03:38.689
+porque un check Mode tenemos estos museos.
+Trabajan con 3 tipos de parámetros,
+
+fcc42bde-2d2c-43c5-8902-9d0f83d1467e-3
+00:03:38.689 --> 00:03:44.507
+by date full o incremental by date.
+Sería cuando queremos hacer un
+
+fcc42bde-2d2c-43c5-8902-9d0f83d1467e-4
+00:03:44.507 --> 00:03:47.720
+reprocesamiento de datos de X fechas.
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-0
+00:03:48.800 --> 00:03:55.056
+Se buscaría aquí el parámetro date fin y
+date INI se cambiaría y se pondría las
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-1
+00:03:55.056 --> 00:03:59.670
+fechas inicial y final que se quiere
+reprocesar y ya está,
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-2
+00:03:59.670 --> 00:04:05.927
+y aquí se cambiaría el modo a by date.
+Entonces dentro wolful trabajaría de una
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-3
+00:04:05.927 --> 00:04:11.948
+manera de reprocesamiento de datos
+incremental sería para el día a día entre
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-4
+00:04:11.948 --> 00:04:15.389
+comillas,
+porque luego hicimos otro tipo de
+
+c7ded655-2e2a-4c98-ba08-49d189ccca2a-5
+00:04:15.389 --> 00:04:18.440
+incremental y luego está la carga full.
+
+0f137c09-1ad0-49d7-967d-7ad16136089b-0
+00:04:19.200 --> 00:04:26.460
+Una carga full directamente trunca la
+tabla que haya genera los rangos de ITSY.
+
+0f137c09-1ad0-49d7-967d-7ad16136089b-1
+00:04:26.460 --> 00:04:33.901
+¿Esta caja de aquí es para que sea tipo
+unfor que se hace en los Jobs data bricks
+
+0f137c09-1ad0-49d7-967d-7ad16136089b-2
+00:04:33.901 --> 00:04:41.252
+se hace sí podrías pinchar un momento en
+1 de los parámetros en la parte del del
+
+0f137c09-1ad0-49d7-967d-7ad16136089b-3
+00:04:41.252 --> 00:04:48.240
+modo del del reprocesamiento incrementar
+o full? ¿Dónde perdona Juan Carlos?
+
+8617d587-eed4-412f-b372-b88cbcc1e2d5-0
+00:04:48.520 --> 00:04:52.943
+Tenías hay unos parámetros de carga que
+es diario,
+
+8617d587-eed4-412f-b372-b88cbcc1e2d5-1
+00:04:52.943 --> 00:04:59.101
+que es el incremental por fecha y el full
+puedes mostrarme nuevamente.
+
+8617d587-eed4-412f-b372-b88cbcc1e2d5-2
+00:04:59.101 --> 00:05:04.304
+Eso por favor hace hace poco lo estás
+mostraste parámetros,
+
+8617d587-eed4-412f-b372-b88cbcc1e2d5-3
+00:05:04.304 --> 00:05:10.549
+vamos al modo incremental, pincha ahí.
+¿Si yo lo quiero cambiar a full,
+
+8617d587-eed4-412f-b372-b88cbcc1e2d5-4
+00:05:10.549 --> 00:05:15.840
+qué es lo que tengo que hacer?
+Escribir full full y darle a.
+
+ae58f068-ce0d-4519-a290-e7608f60cf29-0
+00:05:17.360 --> 00:05:26.911
+Yo by yo deshabilitaría la opción full
+porque si alguien pone full nos machaca
+
+ae58f068-ce0d-4519-a290-e7608f60cf29-1
+00:05:26.911 --> 00:05:33.681
+todo, sí. O sea,
+yo no sé si en producción teóricamente
+
+ae58f068-ce0d-4519-a290-e7608f60cf29-2
+00:05:33.681 --> 00:05:40.935
+solamente va a haber muy poca gente
+capacitada para lanzar.
+
+ae58f068-ce0d-4519-a290-e7608f60cf29-3
+00:05:40.935 --> 00:05:44.200
+Eso es lo que quería saber.
+
+020c0a25-8c15-404f-a330-f18be550776b-0
+00:05:44.640 --> 00:05:47.915
+En producción lo va a lanzar todo El
+Mundo,
+
+020c0a25-8c15-404f-a330-f18be550776b-1
+00:05:47.915 --> 00:05:52.083
+según tengo entendido que producción se
+va a organizar,
+
+020c0a25-8c15-404f-a330-f18be550776b-2
+00:05:52.083 --> 00:05:57.592
+de manera que serán cuatro elegidos,
+no los que sean capaces de acceder a
+
+020c0a25-8c15-404f-a330-f18be550776b-3
+00:05:57.592 --> 00:06:02.356
+producción y tocarlo.
+Eso lo veo complicado. Aparte te comento,
+
+020c0a25-8c15-404f-a330-f18be550776b-4
+00:06:02.356 --> 00:06:07.120
+te comento porque nosotros manejamos en
+en apuestas deportivas.
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-0
+00:06:09.680 --> 00:06:13.530
+Logicales que bueno,
+ustedes son de logicales me parece,
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-1
+00:06:13.530 --> 00:06:17.042
+creo recordar,
+tenemos un servicio de Guardia en el
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-2
+00:06:17.042 --> 00:06:20.825
+servicio de Guardia,
+nosotros podemos reprocesar datos,
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-3
+00:06:20.825 --> 00:06:24.810
+recargar datos,
+si es que tenemos alguna incidencia, vale,
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-4
+00:06:24.810 --> 00:06:29.809
+tú imagínate que yo estoy un sábado y
+tengo que recargar una tabla de BGT
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-5
+00:06:29.809 --> 00:06:35.010
+porque sin los datos de BGT yo no hago
+nada, no, no hago absolutamente nada,
+
+92ba0a85-c5bb-4f3b-9c3e-ce7618663dc8-6
+00:06:35.010 --> 00:06:37.240
+entonces tengo que tener permiso.
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-0
+00:06:38.280 --> 00:06:43.961
+Para poder recargar datos ahora otra cosa
+es que los permisos que yo tenga me
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-1
+00:06:43.961 --> 00:06:49.206
+permita ejecutar un modo full que yo
+insisto, lo deshabilitaría. ¿Vale,
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-2
+00:06:49.206 --> 00:06:52.702
+es que aún no he llegado ahora?
+Ahora continúo.
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-3
+00:06:52.702 --> 00:06:58.020
+Estos son los primeros Workforce que se
+crearon para hacer la migración,
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-4
+00:06:58.020 --> 00:07:03.410
+pero luego vimos que las instrucciones
+que se habían dado por parte de de
+
+501edbec-bc2c-4b85-a26b-474dc90ac43d-5
+00:07:03.410 --> 00:07:08.000
+arquitectura no eran correctas.
+Digamos esto es ineficazmente.
+
+88c2aed8-2752-487b-ab6d-e2d356375c31-0
+00:07:08.520 --> 00:07:13.915
+Es muy eficaz a nivel computacional para
+tener esto en forma incremental,
+
+88c2aed8-2752-487b-ab6d-e2d356375c31-1
+00:07:13.915 --> 00:07:17.270
+aunque esté preparado para forma
+incremental.
+
+88c2aed8-2752-487b-ab6d-e2d356375c31-2
+00:07:17.270 --> 00:07:23.176
+No se está lanzando esto al incremental.
+El incrementar se está lanzando de aquí
+
+88c2aed8-2752-487b-ab6d-e2d356375c31-3
+00:07:23.176 --> 00:07:23.760
+tenemos.
+
+202911e2-f316-461b-a4f9-6d2247a417cd-0
+00:07:46.840 --> 00:07:50.756
+Tenemos esto de aquí,
+tenemos lo tenemos divididos por
+
+202911e2-f316-461b-a4f9-6d2247a417cd-1
+00:07:50.756 --> 00:07:54.459
+subdominio y dentro tenemos las subtareas
+como tal.
+
+202911e2-f316-461b-a4f9-6d2247a417cd-2
+00:07:54.459 --> 00:08:00.227
+Ya no es esos workflows y estos son los
+que funcionan con incremental o by date.
+
+202911e2-f316-461b-a4f9-6d2247a417cd-3
+00:08:00.227 --> 00:08:05.852
+¿Esos son los que van a estar disponibles
+para las guardias y para cualquiera,
+
+202911e2-f316-461b-a4f9-6d2247a417cd-4
+00:08:05.852 --> 00:08:10.410
+verdad? Sí, sí, sí, Ah,
+esto esto de aquí y entonces ya digamos
+
+202911e2-f316-461b-a4f9-6d2247a417cd-5
+00:08:10.410 --> 00:08:12.759
+eliges un full o un by date aquí.
+
+4691495b-e549-49fa-a417-af2cec0fbaa5-0
+00:08:13.200 --> 00:08:18.532
+Ya eliges la tabla, por ejemplo,
+Big definition ha caído en bronce. Puedes,
+
+4691495b-e549-49fa-a417-af2cec0fbaa5-1
+00:08:18.532 --> 00:08:22.252
+no tienes,
+no tienes la opción de full aquí no vale,
+
+4691495b-e549-49fa-a417-af2cec0fbaa5-2
+00:08:22.252 --> 00:08:27.584
+aquí no notaría un full ni un borrado de
+tabla, es decir, aquí no, aquí no,
+
+4691495b-e549-49fa-a417-af2cec0fbaa5-3
+00:08:27.584 --> 00:08:32.917
+aquí no notaría un truck table, aquí no,
+no está habilitado el Truck table,
+
+4691495b-e549-49fa-a417-af2cec0fbaa5-4
+00:08:32.917 --> 00:08:33.760
+por ejemplo.
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-0
+00:08:34.200 --> 00:08:38.411
+Es aquí en el otro,
+si haces un fuzzy que te mete un trum key
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-1
+00:08:38.411 --> 00:08:43.030
+table y borras toda la tabla YY la has
+liado, pero hay un recovery,
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-2
+00:08:43.030 --> 00:08:48.328
+entiendes lo que te está permitiendo
+Delta table en data bricks que si pasase
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-3
+00:08:48.328 --> 00:08:53.422
+eso te permite como una and drop,
+te puedes recuperar toda la tabla que ha
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-4
+00:08:53.422 --> 00:08:58.788
+sido borrada durante un periodo de tiempo.
+YY han calculado cuánto tiempo va a
+
+565a7b2c-8bf8-4518-a693-2b099fcc1ded-5
+00:08:58.788 --> 00:09:03.000
+demorar hacer una una and drop de 9000
+millones de registros.
+
+39a77c32-7664-42c6-89b9-833460a738a3-0
+00:09:04.520 --> 00:09:08.354
+No, no tenemos agua, sí, sí, sí, pero no,
+no creas,
+
+39a77c32-7664-42c6-89b9-833460a738a3-1
+00:09:08.354 --> 00:09:14.106
+no tarda mucho dentro del del del no,
+no tarda mucho porque ya lo he probado,
+
+39a77c32-7664-42c6-89b9-833460a738a3-2
+00:09:14.106 --> 00:09:19.268
+no, no, no tarda mucho el andro,
+el andro va muy rápido si es dentro.
+
+39a77c32-7664-42c6-89b9-833460a738a3-3
+00:09:19.268 --> 00:09:23.471
+El problema es si tenemos que atacar a
+origen de bronce.
+
+39a77c32-7664-42c6-89b9-833460a738a3-4
+00:09:23.471 --> 00:09:29.001
+A origen es donde está habiendo el mayor
+problema y el y digamos el mayor,
+
+39a77c32-7664-42c6-89b9-833460a738a3-5
+00:09:29.001 --> 00:09:32.320
+el mayor cuello de botella,
+atacar a origen.
+
+10dad491-02ab-4650-9554-2481ae73da63-0
+00:09:32.520 --> 00:09:37.634
+Porque pasamos en medio de un firewall y
+aquí se mete buen rato en bronce. Y no,
+
+10dad491-02ab-4650-9554-2481ae73da63-1
+00:09:37.634 --> 00:09:41.044
+no hay una forma de optimizarle mucho
+aquí, es decir,
+
+10dad491-02ab-4650-9554-2481ae73da63-2
+00:09:41.044 --> 00:09:45.716
+tenemos un firewall en medio más atacamos
+unas máquinas que están más que
+
+10dad491-02ab-4650-9554-2481ae73da63-3
+00:09:45.716 --> 00:09:48.937
+colapsadas, pero dentro de data bricks no,
+no hay.
+
+10dad491-02ab-4650-9554-2481ae73da63-4
+00:09:48.937 --> 00:09:53.988
+No está habiendo mucho problema de de de
+en ese sentido de tiempo y el andro se
+
+10dad491-02ab-4650-9554-2481ae73da63-5
+00:09:53.988 --> 00:09:57.145
+hace rápido. Vale, vale, nada,
+te dejo continuar.
+
+10dad491-02ab-4650-9554-2481ae73da63-6
+00:09:57.145 --> 00:09:59.040
+Era simplemente una inquietud.
+
+1b4e801b-a834-4843-89ae-806cb563f0a9-0
+00:09:59.840 --> 00:10:03.836
+No, sí, sí, todo,
+todo pregunta Juan Carlos.
+
+1b4e801b-a834-4843-89ae-806cb563f0a9-1
+00:10:03.836 --> 00:10:10.942
+Así es como para ver si esto se ha se ha
+solucionado o no o por si se tiene que
+
+1b4e801b-a834-4843-89ae-806cb563f0a9-2
+00:10:10.942 --> 00:10:15.650
+que hacer algo, hacer algún español.
+Ahora muy bien,
+
+1b4e801b-a834-4843-89ae-806cb563f0a9-3
+00:10:15.650 --> 00:10:23.111
+vale aquí el workflow tradicional que ver
+que veréis que hay 1 por cada tabla tiene
+
+1b4e801b-a834-4843-89ae-806cb563f0a9-4
+00:10:23.111 --> 00:10:29.240
+su check Mode, si hacemos un full,
+entonces vamos a borrar la tabla.
+
+b12eb647-0cbf-429a-95a7-9900fe5a542f-0
+00:10:30.120 --> 00:10:35.592
+Generaríamos la los ID de nuevos atacando
+a origen que haría un máximo un mínimo y
+
+b12eb647-0cbf-429a-95a7-9900fe5a542f-1
+00:10:35.592 --> 00:10:39.746
+haría procesos badges.
+Y aquí sería el bloque Byte actions que
+
+b12eb647-0cbf-429a-95a7-9900fe5a542f-2
+00:10:39.746 --> 00:10:45.153
+va escribiendo en badges sobre la tabla y
+por último hace un redister checkpoint.
+
+b12eb647-0cbf-429a-95a7-9900fe5a542f-3
+00:10:45.153 --> 00:10:50.098
+El redister Checkpoint lo que está
+haciendo es ya aquí llamamos checkpoint
+
+b12eb647-0cbf-429a-95a7-9900fe5a542f-4
+00:10:50.098 --> 00:10:53.000
+digamos al último dato que hemos
+ingestado.
+
+8979f8d1-bcc2-4d09-9aaf-2be98bb98b82-0
+00:10:53.960 --> 00:10:58.181
+Tenemos una tabla donde almacenamos el
+último check point y así,
+
+8979f8d1-bcc2-4d09-9aaf-2be98bb98b82-1
+00:10:58.181 --> 00:11:03.183
+cada vez que atacamos a origen ya
+pillamos como el incremental no, es decir,
+
+8979f8d1-bcc2-4d09-9aaf-2be98bb98b82-2
+00:11:03.183 --> 00:11:06.560
+el último,
+el último dato que hemos ingestado en en
+
+8979f8d1-bcc2-4d09-9aaf-2be98bb98b82-3
+00:11:06.560 --> 00:11:10.132
+nuestro servicio.
+¿Y qué diferencia hay contra origen?
+
+8979f8d1-bcc2-4d09-9aaf-2be98bb98b82-4
+00:11:10.132 --> 00:11:14.160
+Siempre extraemos ese Delta.
+Vamos a ver un poco los códigos.
+
+70dedb6e-5e9e-4d10-8547-4131a76acae6-0
+00:11:39.800 --> 00:11:45.791
+Al final veréis que los códigos tenemos
+importamos unjutil. Log, unjutil,
+
+70dedb6e-5e9e-4d10-8547-4131a76acae6-1
+00:11:45.791 --> 00:11:50.974
+funciónjutil, Delta SQL.
+Estos son funciones propias de nuestra
+
+70dedb6e-5e9e-4d10-8547-4131a76acae6-2
+00:11:50.974 --> 00:11:56.237
+librería customizada aquí importamos un
+constance, el constance.
+
+70dedb6e-5e9e-4d10-8547-4131a76acae6-3
+00:11:56.237 --> 00:11:59.881
+Lo que estamos es parametrizando el
+entorno,
+
+70dedb6e-5e9e-4d10-8547-4131a76acae6-4
+00:11:59.881 --> 00:12:03.119
+ya que estos como estos códigos van son.
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-0
+00:12:04.520 --> 00:12:09.197
+Son un se usan para todos los entornos,
+pues está todo parametrizado por su
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-1
+00:12:09.197 --> 00:12:12.213
+entorno y lo que hacemos es mediante el
+cluster.
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-2
+00:12:12.213 --> 00:12:16.829
+El cluster tiene una variable y cada
+cluster de un entorno tiene la propia
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-3
+00:12:16.829 --> 00:12:20.706
+variable del entorno.
+¿Entonces así buscamos qué entorno es el
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-4
+00:12:20.706 --> 00:12:23.537
+correcto?
+Pillamos los parámetros que estamos
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-5
+00:12:23.537 --> 00:12:27.661
+pasando en el por el workflow,
+los widgets, la conexión, etcétera.
+
+0759695c-d0a6-434e-b7ae-766d965d7a57-6
+00:12:27.661 --> 00:12:32.399
+Creamos la tabla de checkpoint porque si
+no, se crea la tabla de checkpoint.
+
+5ea3b388-b8a2-449d-a0f7-0a67a5c0105f-0
+00:12:33.400 --> 00:12:41.360
+Un create destination tevo por si no se
+crea y el truncate por si se se debía de
+
+5ea3b388-b8a2-449d-a0f7-0a67a5c0105f-1
+00:12:41.360 --> 00:12:49.321
+truncar si no existía rediser checkpoint
+up Blade Update lock pero es que la una
+
+5ea3b388-b8a2-449d-a0f7-0a67a5c0105f-2
+00:12:49.321 --> 00:12:56.102
+estructura parecida al final todos tienen
+una cabecera muy parecida,
+
+5ea3b388-b8a2-449d-a0f7-0a67a5c0105f-3
+00:12:56.102 --> 00:13:02.884
+importar funciones, importar costas,
+importar logs los parámetros de
+
+5ea3b388-b8a2-449d-a0f7-0a67a5c0105f-4
+00:13:02.884 --> 00:13:04.260
+configuración.
+
+47758647-2c7b-4336-a1bf-ac09985d45dd-0
+00:13:05.000 --> 00:13:09.621
+Y entonces ya sería como el núcleo de
+este código.
+
+47758647-2c7b-4336-a1bf-ac09985d45dd-1
+00:13:09.621 --> 00:13:15.964
+El otro tenía trum key tables.
+Este es el de actualizar los chatbots.
+
+47758647-2c7b-4336-a1bf-ac09985d45dd-2
+00:13:15.964 --> 00:13:23.123
+El main estándar process es 1 de los
+notebooks que se utiliza para escribir en
+
+47758647-2c7b-4336-a1bf-ac09985d45dd-3
+00:13:23.123 --> 00:13:27.563
+tablas,
+donde los rappers de parámetros llaman a
+
+47758647-2c7b-4336-a1bf-ac09985d45dd-4
+00:13:27.563 --> 00:13:34.360
+estos main esto al final lo que hace es
+cabecera idéntica utills constans.
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-0
+00:13:34.680 --> 00:13:39.781
+Logs y a los widgets que le pasa al
+rapper de parámetros con el source
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-1
+00:13:39.781 --> 00:13:45.457
+esquemas source Tables o School Table.
+Lo que os he mostrado anteriormente que
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-2
+00:13:45.457 --> 00:13:49.121
+teníamos muchos notebooks con el nombre
+de tablas,
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-3
+00:13:49.121 --> 00:13:52.642
+pues estos son los que le pasa a los
+parámetros.
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-4
+00:13:52.642 --> 00:13:58.606
+Aquí también tiene la parte de checkpoint
+por si acaso se lanzase de otra manera y
+
+b7f074fb-834d-4ffb-862e-e3ca4a3f67ff-5
+00:13:58.606 --> 00:14:01.480
+no existe ese o checkpoint lee la tabla.
+
+a638b97d-3634-42af-9a53-611c453a62f4-0
+00:14:04.080 --> 00:14:09.741
+Y escriben, tabla,
+luego está el el byte Block process.
+
+a638b97d-3634-42af-9a53-611c453a62f4-1
+00:14:09.741 --> 00:14:18.133
+Este está preparado para poderse lanzar
+en badges para cuando se repasen los itis.
+
+a638b97d-3634-42af-9a53-611c453a62f4-2
+00:14:18.133 --> 00:14:26.019
+Los es tienen la misma estructura util.
+Constance Logs Widgets le pasamos los
+
+a638b97d-3634-42af-9a53-611c453a62f4-3
+00:14:26.019 --> 00:14:29.760
+widgets de los rappers de parámetros.
+
+4b380d84-3367-42cd-8e4b-81b77ee5db7a-0
+00:14:32.080 --> 00:14:39.943
+Y aquí ya lee los parámetros que hemos
+creado dentro del workflow que estaría
+
+4b380d84-3367-42cd-8e4b-81b77ee5db7a-1
+00:14:39.943 --> 00:14:44.380
+aquí.
+Aquí podemos ver un momento aquí como
+
+4b380d84-3367-42cd-8e4b-81b77ee5db7a-2
+00:14:44.380 --> 00:14:48.816
+veis estamos llamando bar resul
+properties,
+
+4b380d84-3367-42cd-8e4b-81b77ee5db7a-3
+00:14:48.816 --> 00:14:56.075
+que es el rapper de parámetros,
+porque el el rapper de parámetros llama
+
+4b380d84-3367-42cd-8e4b-81b77ee5db7a-4
+00:14:56.075 --> 00:15:04.040
+al madeban by Block Closet y aquí luego
+tenemos los parámetros. Es un foreach.
+
+93b22ff7-c740-40d5-ba89-720b18248880-0
+00:15:04.640 --> 00:15:08.488
+Pilla los rangos que le pasa la anterior,
+digamos cajita,
+
+93b22ff7-c740-40d5-ba89-720b18248880-1
+00:15:08.488 --> 00:15:13.796
+no los parámetros que se le pasa y aquí
+la concurrencia. Al final, por ejemplo,
+
+93b22ff7-c740-40d5-ba89-720b18248880-2
+00:15:13.796 --> 00:15:18.241
+recuerdo que esta dio bastantes problemas
+y se tuvo que bajar a 1.
+
+93b22ff7-c740-40d5-ba89-720b18248880-3
+00:15:18.241 --> 00:15:23.682
+Había algunas que pasábamos a 8 baches,
+otras a cuatro y otras por ejemplo esta 1
+
+93b22ff7-c740-40d5-ba89-720b18248880-4
+00:15:23.682 --> 00:15:29.056
+porque esta tabla era pesada y daba muy
+problemas en origen y teníamos que ir de
+
+93b22ff7-c740-40d5-ba89-720b18248880-5
+00:15:29.056 --> 00:15:29.720
+en 1 en 1.
+
+924c83c5-3bdf-45b3-b6e8-be58bacfaa24-0
+00:15:31.640 --> 00:15:36.421
+Pero estoy hablando cuando se hizo la la
+migración full,
+
+924c83c5-3bdf-45b3-b6e8-be58bacfaa24-1
+00:15:36.421 --> 00:15:42.545
+ahora en incremental está siendo tú mucho
+más fluido este este workflow.
+
+924c83c5-3bdf-45b3-b6e8-be58bacfaa24-2
+00:15:42.545 --> 00:15:49.257
+Si en vez de hacer una carga full es una
+carga by date o una carga incremental,
+
+924c83c5-3bdf-45b3-b6e8-be58bacfaa24-3
+00:15:49.257 --> 00:15:53.032
+pasaría por el check por el load
+checkpoint.
+
+924c83c5-3bdf-45b3-b6e8-be58bacfaa24-4
+00:15:53.032 --> 00:15:59.240
+Por aquí por si acaso no existía un
+checkpoint y el main standar process.
+
+12802e87-53cc-493b-8e93-09b9e4776af3-0
+00:15:59.520 --> 00:16:02.725
+Es decir,
+los códigos que os he estado mostrando
+
+12802e87-53cc-493b-8e93-09b9e4776af3-1
+00:16:02.725 --> 00:16:07.303
+sirven para las dos partes,
+una para trabajar con carga incremental y
+
+12802e87-53cc-493b-8e93-09b9e4776af3-2
+00:16:07.303 --> 00:16:12.274
+la otra para trabajar con carga by by
+blocks. Pero esto es como la primera,
+
+12802e87-53cc-493b-8e93-09b9e4776af3-3
+00:16:12.274 --> 00:16:16.068
+digamos forma que se hizo para hacer
+cargas de migración.
+
+12802e87-53cc-493b-8e93-09b9e4776af3-4
+00:16:16.068 --> 00:16:21.366
+Luego cuando vimos que esto no era muy
+eficiente computacionalmente para tenerlo
+
+12802e87-53cc-493b-8e93-09b9e4776af3-5
+00:16:21.366 --> 00:16:24.309
+en paralelo,
+es cuando se decidió hacer esto
+
+12802e87-53cc-493b-8e93-09b9e4776af3-6
+00:16:24.309 --> 00:16:25.159
+directamente.
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-0
+00:16:27.680 --> 00:16:34.830
+Estos ve define todos estos rappers lo
+que están llamando es al Main Standard
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-1
+00:16:34.830 --> 00:16:38.771
+Process.
+Nos llama directamente y pilla un
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-2
+00:16:38.771 --> 00:16:45.005
+checkpoint y ya está. Es decir,
+esto es mucho más simple que lo que
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-3
+00:16:45.005 --> 00:16:51.880
+estaba mostrándose anteriormente y es lo
+que está actualmente en marcha si
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-4
+00:16:51.880 --> 00:16:57.288
+buscamos todo lo que tenemos con este
+prefijo de workflow.
+
+433ed1e2-0a1d-4100-8592-1501cd840f1d-5
+00:16:57.288 --> 00:16:59.580
+Orquestación incremental.
+
+c4ff1be1-8bca-40c4-8526-8822866d60d0-0
+00:17:00.720 --> 00:17:06.479
+Tenemos Madrid y sus subdominios,
+vale PGT Valencia, sus subdominios,
+
+c4ff1be1-8bca-40c4-8526-8822866d60d0-1
+00:17:06.479 --> 00:17:12.320
+victoria, sus subdominios, Viena.
+Luego tenemos cosas de Cava, casino,
+
+c4ff1be1-8bca-40c4-8526-8822866d60d0-2
+00:17:12.320 --> 00:17:16.434
+Podere,
+Pretech y todo tiene la misma estructura.
+
+c4ff1be1-8bca-40c4-8526-8822866d60d0-3
+00:17:16.434 --> 00:17:20.960
+DGT, todo es idéntico.
+Luego podemos ver algo de Cava.
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-0
+00:17:37.200 --> 00:17:43.283
+Cada tenía una una cosística especial que
+hay que atacar a una base de datos donde
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-1
+00:17:43.283 --> 00:17:47.535
+se revisa si está activa o no.
+Si está activa deja pasar,
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-2
+00:17:47.535 --> 00:17:53.252
+si no está activa manda una alerta de
+correo, por eso está esta caja primero,
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-3
+00:17:53.252 --> 00:17:56.844
+es decir,
+si está es o k pasamos a la siguiente,
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-4
+00:17:56.844 --> 00:18:01.901
+si no es o k se manda a correo,
+pero todo sigue la misma estructura.
+
+02b609d7-0bfe-4d62-8ebc-86397b67627b-5
+00:18:01.901 --> 00:18:05.640
+Vamos aquí,
+vamos a ver este rapper de parámetros.
+
+51e1ab3d-216a-435d-a884-d96638d9db44-0
+00:18:28.680 --> 00:18:32.851
+El GD desigual importamos las librerías,
+el constance,
+
+51e1ab3d-216a-435d-a884-d96638d9db44-1
+00:18:32.851 --> 00:18:36.871
+los parámetros suprimar y key,
+el incremental field,
+
+51e1ab3d-216a-435d-a884-d96638d9db44-2
+00:18:36.871 --> 00:18:42.407
+la configuración de los blogs,
+una transformación de fechas y llamamos a
+
+51e1ab3d-216a-435d-a884-d96638d9db44-3
+00:18:42.407 --> 00:18:48.474
+Main Standard process el Men Standard
+process. Ya lo hemos visto anteriormente.
+
+51e1ab3d-216a-435d-a884-d96638d9db44-4
+00:18:48.474 --> 00:18:54.542
+Para el GT, el de Cava es muy similar,
+algunas veces tiene una pequeña sutileza
+
+51e1ab3d-216a-435d-a884-d96638d9db44-5
+00:18:54.542 --> 00:18:55.679
+de cambios por.
+
+0b646525-5e94-43ae-9d1c-05c499f0e3b6-0
+00:18:56.200 --> 00:19:04.420
+Por el tipo de fuente de datos,
+sus datos a trabajar.
+
+0b646525-5e94-43ae-9d1c-05c499f0e3b6-1
+00:19:04.420 --> 00:19:15.990
+Pero todo tiene la misma estructura.
+Todo porflox que si hay que reprocesar
+
+0b646525-5e94-43ae-9d1c-05c499f0e3b6-2
+00:19:15.990 --> 00:19:24.820
+iríamos aquí aquí pay date poner las
+fechas que queramos.
+
+d362a4cd-39b3-4527-9edc-3422aff2e0be-0
+00:19:32.400 --> 00:19:38.434
+Y darle a run y también seleccionar la
+que queramos. Si no queremos todo,
+
+d362a4cd-39b3-4527-9edc-3422aff2e0be-1
+00:19:38.434 --> 00:19:42.349
+solamente seleccionamos lo lo que nos
+interesa,
+
+d362a4cd-39b3-4527-9edc-3422aff2e0be-2
+00:19:42.349 --> 00:19:46.590
+control y seleccionamos las cajas que nos
+interese,
+
+d362a4cd-39b3-4527-9edc-3422aff2e0be-3
+00:19:46.590 --> 00:19:51.320
+reprocesar y le damos y reprocesaríamos
+esas en cuestión.
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-0
+00:20:02.520 --> 00:20:07.575
+Vale, hasta aquí tenéis alguna duda.
+¿Sé que al final son códigos y hasta que
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-1
+00:20:07.575 --> 00:20:11.334
+1 no se ponga es cuando hasta no no
+surgen las dudas, no,
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-2
+00:20:11.334 --> 00:20:15.806
+al final tú estás escuchando una
+conversación, todo parece correcto,
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-3
+00:20:15.806 --> 00:20:19.111
+pero hasta que no te pones no,
+no salen las dudas,
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-4
+00:20:19.111 --> 00:20:23.778
+pero tenéis alguna duda o algo que
+queráis ver más a fondo para mañana?
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-5
+00:20:23.778 --> 00:20:28.509
+Sí que voy a sacar un proceso SIS,
+un código de stage y compararlo más o
+
+23777d33-949d-46ca-a4a3-7d00582ab2eb-6
+00:20:28.509 --> 00:20:30.000
+menos para ver la idea.
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-0
+00:20:30.440 --> 00:20:36.059
+¿Pero si lo que es la capa bronce y sirve,
+os surge alguna duda,
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-1
+00:20:36.059 --> 00:20:40.123
+alguna cosa que queréis revisar o que
+chirríe?
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-2
+00:20:40.123 --> 00:20:45.829
+Porque en el si tenéis x problema para
+ver aquí cómo se atacaría.
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-3
+00:20:45.829 --> 00:20:52.486
+¿La verdad que eso creo particularmente
+que eso lo veremos más adelante, no?
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-4
+00:20:52.486 --> 00:20:57.760
+Como bien dices tú,
+ahora estamos escuchando todo lo que nos
+
+1d0fdf9a-71ca-41bf-a6e4-d60dddbc9ffd-5
+00:20:57.760 --> 00:20:59.230
+estás comentando.
+
+cd70d02e-abb9-4dd6-8785-7322058eb733-0
+00:21:00.000 --> 00:21:03.377
+Entiendo que los procesos internos,
+es decir,
+
+cd70d02e-abb9-4dd6-8785-7322058eb733-1
+00:21:03.377 --> 00:21:07.196
+los los procedimientos almacenados,
+son los mismos.
+
+cd70d02e-abb9-4dd6-8785-7322058eb733-2
+00:21:07.196 --> 00:21:12.703
+¿Las vistas en el caso que se usaban
+algunas vistas por ahí para cargar el
+
+cd70d02e-abb9-4dd6-8785-7322058eb733-3
+00:21:12.703 --> 00:21:18.577
+dato, también son son muy similares, no?
+Sí se ha mantenido lo más fiel posible
+
+cd70d02e-abb9-4dd6-8785-7322058eb733-4
+00:21:18.577 --> 00:21:20.120
+todos los procedures.
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-0
+00:21:22.320 --> 00:21:27.873
+Algo se ha cambiado porque, por ejemplo,
+en Spark es más eficiente hacer otro tipo
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-1
+00:21:27.873 --> 00:21:30.884
+de queries, no un lateral join,
+por ejemplo,
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-2
+00:21:30.884 --> 00:21:35.099
+que algunas veces hemos encontrado y
+demás. ¿Pero lo que pasa,
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-3
+00:21:35.099 --> 00:21:38.043
+sabes cuál es el el problema con todo
+esto?
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-4
+00:21:38.043 --> 00:21:41.589
+¿Que esto ha sido heredado de de aquí y
+de allá, no?
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-5
+00:21:41.589 --> 00:21:45.671
+Y no ha habido mucho tiempo para
+optimizarlo como es debido.
+
+3f70b378-b5dc-4774-8af8-b7c6d3c7e377-6
+00:21:45.671 --> 00:21:48.079
+Entiendo que ustedes han largado el.
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-0
+00:21:49.160 --> 00:21:54.060
+Digamos un procedimiento almacenado de
+una vista. La lógica no la cambian,
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-1
+00:21:54.060 --> 00:21:57.981
+pero sí digamos que tratan de optimizar
+la la consulta, no.
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-2
+00:21:57.981 --> 00:22:01.836
+Si SQL tiene algunos procesos para
+optimizar, se optimiza.
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-3
+00:22:01.836 --> 00:22:05.691
+Eso es lo que nosotros vamos haciendo
+poco a poco también,
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-4
+00:22:05.691 --> 00:22:10.265
+pero sobre todo así es como ahora
+conocemos cargas full en Q a porque
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-5
+00:22:10.265 --> 00:22:15.558
+cuando estamos desarrollando no teníamos
+datos por un tema de infra que teníamos
+
+9b64c28b-ecb7-4040-a87b-4f912da06640-6
+00:22:15.558 --> 00:22:18.759
+un firewall en medio.
+Ahora sí que vemos que es.
+
+c270d851-eae0-460a-9c7f-731554bc1bb7-0
+00:22:19.760 --> 00:22:23.678
+Que sí, que vamos optimizando cosas.
+Pero al final es esto.
+
+c270d851-eae0-460a-9c7f-731554bc1bb7-1
+00:22:23.678 --> 00:22:27.204
+Todos los procedules se han la idea,
+se ha mantenido,
+
+c270d851-eae0-460a-9c7f-731554bc1bb7-2
+00:22:27.204 --> 00:22:31.645
+algunas cosas se han cambiado para para
+agilizar, pero por ejemplo,
+
+c270d851-eae0-460a-9c7f-731554bc1bb7-3
+00:22:31.645 --> 00:22:36.608
+a nivel general todo lo que tenéis en
+caché en los procesos YS al final ese
+
+c270d851-eae0-460a-9c7f-731554bc1bb7-4
+00:22:36.608 --> 00:22:40.200
+caché se ha hecho para leer una tabla y
+crear x datos.
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-0
+00:22:40.760 --> 00:22:45.134
+Igual nosotros lo que hemos hecho es
+primero hacer todo lo que sería el Código
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-1
+00:22:45.134 --> 00:22:48.567
+fuerte de procedures y al final un
+enriquecimiento de tablas.
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-2
+00:22:48.567 --> 00:22:52.831
+Cruzas contra las tablas dimensionales
+contra x Tablas y Enriqueces la tabla
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-3
+00:22:52.831 --> 00:22:56.430
+final un poco, digamos.
+Igual se ha cambiado ese orden en vez de
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-4
+00:22:56.430 --> 00:22:59.808
+hacer el caché al principio se al final
+no se hace un caché,
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-5
+00:22:59.808 --> 00:23:02.798
+sino que se lee de de origen y se
+enriquece la tabla.
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-6
+00:23:02.798 --> 00:23:05.567
+Pero al final hemos llegado a el mismo
+resultado.
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-7
+00:23:05.567 --> 00:23:08.114
+Más o menos son parecidos a los procesos
+SIS,
+
+86a88dd8-fb1d-46e1-97e8-9349ce20d6c5-8
+00:23:08.114 --> 00:23:10.439
+pero a veces ha cambiado un poco el orden.
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-0
+00:23:11.040 --> 00:23:16.447
+Tengo entendido en SIS las tablas caché
+se utilizaban luego para un lookup.
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-1
+00:23:16.447 --> 00:23:22.423
+La la diferencia es que en el en la tabla
+caché, una vez que la pones en el lookup,
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-2
+00:23:22.423 --> 00:23:26.123
+el lookup te entregue el primer dato que
+encuentre.
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-3
+00:23:26.123 --> 00:23:30.463
+Imagínate que es tienes un registro que
+está 3 cuatro veces.
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-4
+00:23:30.463 --> 00:23:36.083
+Al lookup le interesa la o sea te pide el
+primer registro y te lo da cuando tú
+
+d9aa46c9-477f-4681-87b8-e1fb963cfcc9-5
+00:23:36.083 --> 00:23:37.079
+metías un LED.
+
+bf4b3f8e-615e-473a-8cfc-565367aef68b-0
+00:23:37.480 --> 00:23:42.165
+Si encuentras cuatro en la tabla que
+estás leyendo, te pone cuatro filas.
+
+bf4b3f8e-615e-473a-8cfc-565367aef68b-1
+00:23:42.165 --> 00:23:46.977
+Ese era un poco el tema del ducap.
+Ahí hemos pillado muchos duplicados. Sí,
+
+bf4b3f8e-615e-473a-8cfc-565367aef68b-2
+00:23:46.977 --> 00:23:49.890
+sí, sí,
+hemos nos ha dado muchos duplicados y
+
+bf4b3f8e-615e-473a-8cfc-565367aef68b-3
+00:23:49.890 --> 00:23:52.360
+muchos problemas duplicados. Los ducap.
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-0
+00:23:53.480 --> 00:23:58.972
+Sí que hemos tenido que quitar duplicados,
+haciendo ordenamientos no y quedándonos
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-1
+00:23:58.972 --> 00:24:03.075
+con el más reciente,
+porque el Lookup tampoco sigue un orden,
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-2
+00:24:03.075 --> 00:24:07.576
+sino que pilla un aleatorio.
+Así que ahí sí que hemos nosotros, sí,
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-3
+00:24:07.576 --> 00:24:11.348
+pero claro, no se ha sacado como claro,
+claro, nosotros.
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-4
+00:24:11.348 --> 00:24:14.921
+Al final lo que se ha hecho es la clásica
+Row number,
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-5
+00:24:14.921 --> 00:24:19.421
+no de de buscar la más reciente y ya está
+y se queda ese y ya está.
+
+05796fc7-826b-4bd5-a79a-bb82df8f91ad-6
+00:24:19.421 --> 00:24:22.399
+Así es como hemos emulado el lookup del
+SIS.
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-0
+00:24:23.320 --> 00:24:25.729
+Sí,
+esos son los problemas que nos hemos ido
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-1
+00:24:25.729 --> 00:24:29.530
+encontrando de duplicados. Vale,
+pues porque había un lookup esto o lo
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-2
+00:24:29.530 --> 00:24:33.171
+otro revisar otra vez si serán lookups,
+pues entonces hacemos esto.
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-3
+00:24:33.171 --> 00:24:37.294
+Esto no lo pudimos ver en el entorno de
+desarrollo porque no teníamos datos,
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-4
+00:24:37.294 --> 00:24:41.630
+no tenemos datos porque había un firewall
+que había puesto infra y fueron ya más
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-5
+00:24:41.630 --> 00:24:45.700
+temas de infra y ahora en Q as cuando
+haciendo las pruebas de carga full es
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-6
+00:24:45.700 --> 00:24:49.929
+cuando estamos viendo duplicados y demás
+estamos como es corrigiendo todos los
+
+ccf4e0fb-1cf5-4419-b82d-8820dc2eae59-7
+00:24:49.929 --> 00:24:50.840
+lookups correcto.
+
+54e2b2d8-c92c-4588-a70d-6d00b2b1b2fd-0
+00:25:01.480 --> 00:25:07.850
+Alguna cosa más que queráis preguntar lo
+que os gustaría ver,
+
+54e2b2d8-c92c-4588-a70d-6d00b2b1b2fd-1
+00:25:07.850 --> 00:25:14.630
+lo que hemos Buenos días,
+lo que hemos estado viendo hasta ahora.
+
+54e2b2d8-c92c-4588-a70d-6d00b2b1b2fd-2
+00:25:14.630 --> 00:25:20.281
+Gonzalo ha sido la primera parte de
+ingesta de bronce.
+
+54e2b2d8-c92c-4588-a70d-6d00b2b1b2fd-3
+00:25:20.281 --> 00:25:26.960
+En principio no vegt por BGTY Cava
+Silvers, que que es idéntico.
+
+98a39562-dd17-47c5-859d-cb0f32551e16-0
+00:25:27.880 --> 00:25:33.959
+Sigue la misma estructura si queréis que
+muestra ahora algo de silver,
+
+98a39562-dd17-47c5-859d-cb0f32551e16-1
+00:25:33.959 --> 00:25:40.295
+prosigue la misma misma estructura.
+¿Si crees que vamos a algo de Silver,
+
+98a39562-dd17-47c5-859d-cb0f32551e16-2
+00:25:40.295 --> 00:25:45.261
+sí como para ir viendo,
+vale la parte de incremental, no?
+
+98a39562-dd17-47c5-859d-cb0f32551e16-3
+00:25:45.261 --> 00:25:50.741
+Una pregunta básica,
+ahí es cuando termina, por ejemplo, o sea,
+
+98a39562-dd17-47c5-859d-cb0f32551e16-4
+00:25:50.741 --> 00:25:56.906
+cómo se orquestan las capas.
+Cuando termina bronce se dispara un nuevo,
+
+98a39562-dd17-47c5-859d-cb0f32551e16-5
+00:25:56.906 --> 00:26:00.159
+es decir, se dispara por código el yo.
+
+9a847086-74f3-4317-a87a-e7075c6adedf-0
+00:26:00.520 --> 00:26:09.700
+De Silver y posteriormente Silver
+Stalling y Gold o cómo funciona lo que
+
+9a847086-74f3-4317-a87a-e7075c6adedf-1
+00:26:09.700 --> 00:26:18.503
+está actualmente en incremental está
+block de Silver junto bronce bet
+
+9a847086-74f3-4317-a87a-e7075c6adedf-2
+00:26:18.503 --> 00:26:27.935
+definitions, Silver Bette Definitions,
+bronce bet resul prop ertes silver,
+
+9a847086-74f3-4317-a87a-e7075c6adedf-3
+00:26:27.935 --> 00:26:36.110
+BT Resul Prop ertes bronce, bet bet,
+Ty blex, silver B, Ty blex.
+
+2908c3cb-3e25-453b-a291-a0832048617f-0
+00:26:36.560 --> 00:26:40.068
+Tener una forma,
+hacerlo así y no saturar tanto el
+
+2908c3cb-3e25-453b-a291-a0832048617f-1
+00:26:40.068 --> 00:26:44.539
+servidor, atacando tantas capas,
+tantas tablas, bronce a la vez,
+
+2908c3cb-3e25-453b-a291-a0832048617f-2
+00:26:44.539 --> 00:26:49.354
+sino que atacas unas tablas bronces,
+descansa el servidor de origen y
+
+2908c3cb-3e25-453b-a291-a0832048617f-3
+00:26:49.354 --> 00:26:54.582
+trabajamos internamente en una tabla.
+Atacamos otra vez a origen saturamos.
+
+2908c3cb-3e25-453b-a291-a0832048617f-4
+00:26:54.582 --> 00:26:59.191
+Luego escribimos en shiver,
+el servidor se desatura actualmente lo
+
+2908c3cb-3e25-453b-a291-a0832048617f-5
+00:26:59.191 --> 00:27:04.281
+que está en producción lanzándose en
+incremental está todo está bronce de
+
+2908c3cb-3e25-453b-a291-a0832048617f-6
+00:27:04.281 --> 00:27:05.520
+schylber a la vez.
+
+91d5bb32-24da-4f02-8a72-fe3ea98a0b6a-0
+00:27:06.240 --> 00:27:13.062
+Tanto para BGT como para Cava,
+como para play Tech y todo sigue la misma
+
+91d5bb32-24da-4f02-8a72-fe3ea98a0b6a-1
+00:27:13.062 --> 00:27:17.922
+estructura wrappers de parámetros y human
+estándar,
+
+91d5bb32-24da-4f02-8a72-fe3ea98a0b6a-2
+00:27:17.922 --> 00:27:25.680
+mismo código mismo header si vamos a ver,
+por ejemplo, the definitions the Silver.
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-0
+00:27:44.040 --> 00:27:50.814
+Esto sería el notebook de parámetros.
+El rapper de parámetros de Silver de ve
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-1
+00:27:50.814 --> 00:27:55.678
+definition un header idéntico al anterior,
+un constans.
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-2
+00:27:55.678 --> 00:28:00.542
+Aquí los parámetros ya cambian.
+Aquí atacamos a bronce.
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-3
+00:28:00.542 --> 00:28:05.145
+Escribimos en silver su list, su su key,
+su primary,
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-4
+00:28:05.145 --> 00:28:09.835
+su process date lectura de table,
+escritura en tabla.
+
+608e0f05-c4c4-4853-a27d-d549847ae49a-5
+00:28:09.835 --> 00:28:11.920
+Todo silver es idéntico.
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-0
+00:28:12.640 --> 00:28:16.505
+Para todas las fuentes de origen y se
+puso junto, es decir,
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-1
+00:28:16.505 --> 00:28:21.659
+lo normal sería bronce y silver separado,
+porque así cargas bronce y sirver por
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-2
+00:28:21.659 --> 00:28:24.751
+separado,
+pero también tenemos problemas con el
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-3
+00:28:24.751 --> 00:28:29.841
+servidor que se satura muchísimo y al
+final pues lo pusimos de esa manera como
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-4
+00:28:29.841 --> 00:28:33.771
+para atacar al servidor origen y luego
+escribimos en silver,
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-5
+00:28:33.771 --> 00:28:38.602
+atacamos primero al servidor origen,
+escribimos en bronce y luego bronce y
+
+cf7b2f28-3f64-4172-b028-795bbf647a57-6
+00:28:38.602 --> 00:28:40.600
+silver desaturamos el servidor.
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-0
+00:28:41.280 --> 00:28:46.454
+Era una forma de poder equilibrar y que
+no se saturase tanto porque hay tablas
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-1
+00:28:46.454 --> 00:28:49.926
+que parece que no,
+pero se meten 2 horas y es por el
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-2
+00:28:49.926 --> 00:28:53.856
+servidor de origen.
+¿Luego la pregunta que me comentabas de
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-3
+00:28:53.856 --> 00:28:58.572
+si las siguientes capas no de stegenky de
+Gold tienen un disparador no?
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-4
+00:28:58.572 --> 00:29:03.681
+Actualmente se indicó que debían de ser
+dos sistemas asíncronos si por Office
+
+80e609a1-46d7-45ce-8dd7-333acab4b63c-5
+00:29:03.681 --> 00:29:06.759
+silver por una parte y stegenky gold por
+otra.
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-0
+00:29:08.200 --> 00:29:13.031
+Actualmente en en producción se está
+lanzando cada 6 horas lo que es la capa
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-1
+00:29:13.031 --> 00:29:17.173
+bronce y silver y cada 24 horas se está
+lanzando la capa staging.
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-2
+00:29:17.173 --> 00:29:21.503
+La capa oculta aún no se está lanzando
+porque aún se está validando,
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-3
+00:29:21.503 --> 00:29:26.585
+pero tiene su tiene su propio workflow,
+que estamos ayer viéndolo con visent que
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-4
+00:29:26.585 --> 00:29:30.978
+vamos a hacer ciertos cambios,
+por eso aún no no había mostrado este,
+
+eb99f9ca-37db-4159-83ca-9047bbec8e47-5
+00:29:30.978 --> 00:29:35.120
+vamos a hacer ciertos unos ciertos
+cambios que vimos que faltaba.
+
+e8dcba9a-d2a3-4152-93fd-649565bd6439-0
+00:29:36.840 --> 00:29:43.364
+¿Pero luego está la capa, perdóname,
+no te entendí bien lo del lo del refresco,
+
+e8dcba9a-d2a3-4152-93fd-649565bd6439-1
+00:29:43.364 --> 00:29:49.807
+cada cuánto tiempo estás cargando los
+datos de BGT, por ejemplo, cada 6 horas,
+
+e8dcba9a-d2a3-4152-93fd-649565bd6439-2
+00:29:49.807 --> 00:29:56.658
+cada 6 horas sí, eso se va a cambiar, no?
+Al final seguí instrucciones Juan Carlos,
+
+e8dcba9a-d2a3-4152-93fd-649565bd6439-3
+00:29:56.658 --> 00:30:01.143
+yo aquí al final se es lo que se indicó
+en su momento,
+
+e8dcba9a-d2a3-4152-93fd-649565bd6439-4
+00:30:01.143 --> 00:30:06.200
+que lo cargase cada 6 horas,
+que teníamos que reducir costes.
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-0
+00:30:07.160 --> 00:30:10.828
+Pero pensad que esto luego se va a migrar
+a otra plataforma,
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-1
+00:30:10.828 --> 00:30:15.097
+al final esto se quedará aquí,
+pero tampoco va a ser como una utilidad
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-2
+00:30:15.097 --> 00:30:18.826
+de cara a los pool VY demás esto va a
+estar aquí, momentáneo,
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-3
+00:30:18.826 --> 00:30:22.554
+esta que pase a Google,
+así que ya no sé si a ver si queréis,
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-4
+00:30:22.554 --> 00:30:26.523
+yo lo pongo cada 30 minutos,
+pero que ya es Juan Carlos Basurto y
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-5
+00:30:26.523 --> 00:30:29.410
+Pablo,
+que tenemos que hablar para ponerlo cada
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-6
+00:30:29.410 --> 00:30:32.597
+30 minutos,
+pero en su momento se habló cada 6 horas
+
+d376debb-c9da-49bb-a214-16906ff1ef9a-7
+00:30:32.597 --> 00:30:33.800
+para reducir costes.
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-0
+00:30:34.400 --> 00:30:38.490
+Y actualmente BGT,
+Pleitek y Cava bueno y poder eidi,
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-1
+00:30:38.490 --> 00:30:44.930
+kva y demás se está lanzando cada 6 horas
+y lo que es la capacitación cada 24 horas.
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-2
+00:30:44.930 --> 00:30:49.702
+Bueno, si quieres Hassan,
+me he olvidado que esto no va a ir a
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-3
+00:30:49.702 --> 00:30:53.793
+producción,
+porque con esos tiempos no se puede salir
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-4
+00:30:53.793 --> 00:31:00.081
+a producción, pero lo vemos. Juan Carlos,
+lo lo discutimos luego porque eso sí que
+
+ec55aee0-2d50-45e6-9be8-d46ef91f642b-5
+00:31:00.081 --> 00:31:02.960
+me interesa ver como de cara a Google.
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-0
+00:31:03.440 --> 00:31:08.606
+¿Cómo podemos mejorar esos tiempos
+simplemente para que tengan,
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-1
+00:31:08.606 --> 00:31:14.418
+para que tengan una idea? Vale,
+esto es muy similar a lo que tenemos en
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-2
+00:31:14.418 --> 00:31:18.213
+los Jobs de SQL Server.
+Nosotros cargamos BGT,
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-3
+00:31:18.213 --> 00:31:23.864
+la parte VGT la tenemos puesta,
+que el Job se dispare cada 5 minutos,
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-4
+00:31:23.864 --> 00:31:27.981
+es decir,
+obviamente la carga no me va a demorar a
+
+3c14927a-aa31-4ef2-a32c-b6935972a4ca-5
+00:31:27.981 --> 00:31:30.080
+mis 5 minutos, vale, pero.
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-0
+00:31:30.280 --> 00:31:34.639
+Constantemente está leyendo.
+Si yo pensé en ejecución obviamente no se
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-1
+00:31:34.639 --> 00:31:37.648
+dispara,
+pero si ya terminó hay que cargarlo sin
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-2
+00:31:37.648 --> 00:31:42.315
+esos datos y los datos primarios de
+nuestros proveedores. Yo no puedo leer,
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-3
+00:31:42.315 --> 00:31:46.552
+yo no puedo tener stain y si no tengo
+stain no tengo data warehouse.
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-4
+00:31:46.552 --> 00:31:51.403
+Y si mis usuarios no tienen el dato,
+sobre todo el equipo de trading ahí salvo
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-5
+00:31:51.403 --> 00:31:55.885
+Trading el resto de equipos con que
+tengamos un delay de 24 horas no hay
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-6
+00:31:55.885 --> 00:31:59.078
+problema,
+pero trading necesita 3 cargas al día del
+
+e596ac78-2dd4-44a0-9390-823bcb8ad649-7
+00:31:59.078 --> 00:32:00.000
+data Warehouse.
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-0
+00:32:02.000 --> 00:32:06.875
+Como ahora no me preocupa mucho porque
+estamos como bien dicen,
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-1
+00:32:06.875 --> 00:32:10.379
+esto no no va a salir a producción en
+Google,
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-2
+00:32:10.379 --> 00:32:14.341
+cuando lo suban a producción ya verán lo
+que hacen,
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-3
+00:32:14.341 --> 00:32:19.902
+pero que le digan ustedes a Trading que
+va a tener los datos a 24 horas,
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-4
+00:32:19.902 --> 00:32:25.615
+no sé cómo se lo va a tomar porque en
+este momento tienen 3 cargas al día.
+
+e6a2cb19-79ee-4d99-b478-5913d425dc94-5
+00:32:25.615 --> 00:32:29.120
+Cuando le digo 3 cargas al día es origen
+STG.
+
+1171b0bb-f961-431c-815b-7ec233092214-0
+00:32:29.320 --> 00:32:35.055
+Products data warehouse y el cubo
+procesado para que tengan un poquito en
+
+1171b0bb-f961-431c-815b-7ec233092214-1
+00:32:35.055 --> 00:32:38.310
+cuenta.
+Eso para Google para ahora no hay
+
+1171b0bb-f961-431c-815b-7ec233092214-2
+00:32:38.310 --> 00:32:43.891
+problema. ¿Me había olvidado eso,
+disculpa? Sí, sí, como te digo luego.
+
+1171b0bb-f961-431c-815b-7ec233092214-3
+00:32:43.891 --> 00:32:50.014
+Luego lo conversamos justamente porque
+también es parte del de vamos de lo que
+
+1171b0bb-f961-431c-815b-7ec233092214-4
+00:32:50.014 --> 00:32:54.200
+esperamos, también del del proyecto,
+no de Del nuevo.
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-0
+00:32:55.920 --> 00:33:01.823
+Aquí inicialmente la idea era que de que
+todo era cada 30 minutos y luego cada 4
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-1
+00:33:01.823 --> 00:33:05.321
+horas,
+cada 6 horas se habló para los straders,
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-2
+00:33:05.321 --> 00:33:11.369
+pero al final para dejar esto sí pues se
+decidió cada 6 horas lo que son las capas
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-3
+00:33:11.369 --> 00:33:16.762
+origen y luego cada 24 horas tener el
+staging para ir actualizándose. Sí,
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-4
+00:33:16.762 --> 00:33:21.572
+me imagino que fue un tema,
+un tema de costes. Sí, sí, fue coste,
+
+bd1efac7-c6fa-435b-97c6-b790d7113334-5
+00:33:21.572 --> 00:33:22.520
+literalmente.
+
+81904cda-edcc-4825-b405-b910d3a4ab33-0
+00:33:23.240 --> 00:33:29.875
+Ya lo post data, break,
+cómputos y demás o k y bueno,
+
+81904cda-edcc-4825-b405-b910d3a4ab33-1
+00:33:29.875 --> 00:33:37.617
+así sería la estructura.
+Luego tenemos por aquí un workford de
+
+81904cda-edcc-4825-b405-b910d3a4ab33-2
+00:33:37.617 --> 00:33:47.079
+orquestación para la capa, la capa,
+digamos final de Master Data te lanzaría
+
+81904cda-edcc-4825-b405-b910d3a4ab33-3
+00:33:47.079 --> 00:33:55.190
+lo que son las las capas de staging tanto
+de DGT como de Playtec.
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-0
+00:33:56.320 --> 00:33:59.764
+Y luego aquí están las gold,
+pero esto lo estuvimos viendo ayer mi
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-1
+00:33:59.764 --> 00:34:02.387
+sencillo,
+porque esto la orquestación la hizo otro
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-2
+00:34:02.387 --> 00:34:06.294
+compañero en su momento nunca se probó y
+igual pues esto se cambia un poco,
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-3
+00:34:06.294 --> 00:34:10.459
+pero con tampoco va a pasar esto por una
+producción de verdad estamos viendo que
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-4
+00:34:10.459 --> 00:34:13.647
+faltaba por hacer y ya está,
+pero sí que hay como un workflow
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-5
+00:34:13.647 --> 00:34:16.937
+específico para esto,
+que esto pues la idea es que se deje cada
+
+c99b7afe-0cc1-40ca-8dd1-13fe9079eeec-6
+00:34:16.937 --> 00:34:19.199
+24 horas para que se vaya refrescando
+todo.
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-0
+00:34:23.720 --> 00:34:29.272
+Y digamos ese sería como como funciona
+ahora pro 11 sylver y este jingolt para
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-1
+00:34:29.272 --> 00:34:34.754
+mañana esto pues pillaré algún proceso
+SIS un código de este jing y os lo iré
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-2
+00:34:34.754 --> 00:34:39.955
+comprando para que podamos ver la
+diferencia y demás por vuestra parte os
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-3
+00:34:39.955 --> 00:34:44.734
+interesaría ver algo que detenga que que
+os que os guste. Es decir,
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-4
+00:34:44.734 --> 00:34:49.373
+el ayer es que vimos a alto nivel todos
+los repositorios que hay,
+
+9c989d50-97f4-4b1c-b29e-fdf3a4c5fcf8-5
+00:34:49.373 --> 00:34:50.920
+su estructura y demás.
+
+7181a005-585d-4e18-87ac-5c3abb0a7f22-0
+00:34:51.440 --> 00:35:01.293
+Hoy la idea era ver abajo el nivel unos
+códigos y cómo funciona la capa del 11
+
+7181a005-585d-4e18-87ac-5c3abb0a7f22-1
+00:35:01.293 --> 00:35:09.151
+sitver y mañana es ver cómo sería la capa
+staging, la capa go,
+
+7181a005-585d-4e18-87ac-5c3abb0a7f22-2
+00:35:09.151 --> 00:35:16.260
+que al final es la la se hizo de la misma
+manera. Bueno,
+
+7181a005-585d-4e18-87ac-5c3abb0a7f22-3
+00:35:16.260 --> 00:35:21.000
+si no hay más dudas ya dejo de grabar.

@@ -1,0 +1,240 @@
+resources:
+  jobs:
+    wf_orch_incr_bgt_valencia_userservice:
+      name: wf_orch_incr_bgt_valencia_userservice
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/6 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_bgt_incr_valencia_userservice}
+      tasks:
+
+        # ── CADENA 1: br_user_UMNODES → sl → br_user_UMNODEPARAMETERDEFINITIONMAPPINGS → sl
+        - task_key: br_user_UMNODES
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umnodes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMNODES
+          depends_on:
+            - task_key: br_user_UMNODES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umnodes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: br_user_UMNODEPARAMETERDEFINITIONMAPPINGS
+          depends_on:
+            - task_key: sl_user_UMNODES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umnodeparameterdefinitionmappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMNODEPARAMETERDEFINITIONMAPPINGS
+          depends_on:
+            - task_key: br_user_UMNODEPARAMETERDEFINITIONMAPPINGS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umnodeparameterdefinitionmappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ── CADENA 2: br_user_UMPARAMETERGROUPDEFINITIONS → sl → br_user_UMNODETYPES → sl
+        - task_key: br_user_UMPARAMETERGROUPDEFINITIONS
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umparametergroupdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMPARAMETERGROUPDEFINITIONS
+          depends_on:
+            - task_key: br_user_UMPARAMETERGROUPDEFINITIONS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umparametergroupdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: br_user_UMNODETYPES
+          depends_on:
+            - task_key: sl_user_UMPARAMETERGROUPDEFINITIONS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/_umnodetypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMNODETYPES
+          depends_on:
+            - task_key: br_user_UMNODETYPES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/_umnodetypes
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ── CADENA 3: br_user_UMNODENODEMAPPINGS → sl → br_user_DICTIONARYRESOURCES → sl
+        - task_key: br_user_UMNODENODEMAPPINGS
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umnodenodemappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMNODENODEMAPPINGS
+          depends_on:
+            - task_key: br_user_UMNODENODEMAPPINGS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umnodenodemappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: br_user_DICTIONARYRESOURCES
+          depends_on:
+            - task_key: sl_user_UMNODENODEMAPPINGS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/dictionaryresources
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_DICTIONARYRESOURCES
+          depends_on:
+            - task_key: br_user_DICTIONARYRESOURCES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/dictionaryresources
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ── CADENA 4: br_user_UMNODEPARAMETERGROUPDEFINITIONMAPPINGS → sl → br_user_DICTIONARYENTRIES → sl
+        - task_key: br_user_UMNODEPARAMETERGROUPDEFINITIONMAPPINGS
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umnodeparametergroupdefinitionmappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMNODEPARAMETERGROUPDEFINITIONMAPPINGS
+          depends_on:
+            - task_key: br_user_UMNODEPARAMETERGROUPDEFINITIONMAPPINGS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umnodeparametergroupdefinitionmappings
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: br_user_DICTIONARYENTRIES
+          depends_on:
+            - task_key: sl_user_UMNODEPARAMETERGROUPDEFINITIONMAPPINGS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/dictionaryentries
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_DICTIONARYENTRIES
+          depends_on:
+            - task_key: br_user_DICTIONARYENTRIES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/dictionaryentries
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ── CADENA 5: br_user_UMPARAMETERDEFINITIONS → sl → br_user_UMPARAMETERVALUES → sl
+        - task_key: br_user_UMPARAMETERDEFINITIONS
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umparameterdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMPARAMETERDEFINITIONS
+          depends_on:
+            - task_key: br_user_UMPARAMETERDEFINITIONS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umparameterdefinitions
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: br_user_UMPARAMETERVALUES
+          depends_on:
+            - task_key: sl_user_UMPARAMETERDEFINITIONS
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_userservice/umparametervalues
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: sl_user_UMPARAMETERVALUES
+          depends_on:
+            - task_key: br_user_UMPARAMETERVALUES
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/valencia/valencia_userservice/umparametervalues
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_valencia_userservice
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+      job_clusters:
+        - job_cluster_key: small_orch_bgt_valencia_userservice
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Region: valencia
+        Dominio: user
+        Origen: bgt
+        Mode: Incremental
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,62 @@
+resources:
+  jobs:
+    wf_orch_wallet_cosmos:
+      name: wf_orch_wallet_cosmos
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/8 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_wallet_cosmos}
+      tasks:
+        - task_key: ARME
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/cosmos/wallet/balances_by_region_arme
+            source: WORKSPACE
+          job_cluster_key: small_wallet_cosmos
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CABA
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/cosmos/wallet/balances_by_region_caba
+            source: WORKSPACE
+          job_cluster_key: small_wallet_cosmos
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: COLOMBIA
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/cosmos/wallet/balances_by_region_colombia
+            source: WORKSPACE
+          job_cluster_key: small_wallet_cosmos
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: NACIONAL
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/cosmos/wallet/balances_by_region_nacional
+            source: WORKSPACE
+          job_cluster_key: small_wallet_cosmos
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PANAMA
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/cosmos/wallet/balances_by_region_panama
+            source: WORKSPACE
+          job_cluster_key: small_wallet_cosmos
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_wallet_cosmos
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: COSMOS
+        Origen: WALLET
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

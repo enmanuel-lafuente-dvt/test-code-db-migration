@@ -1,0 +1,31 @@
+resources:
+  jobs:
+    wf_orch_codereid_cdrid_mscrm_cdr_gametransactionbase:
+      name: wf_orch_codereid_cdrid_mscrm_cdr_gametransactionbase
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base
+          depends_on:
+            - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base.id}
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base
+          depends_on:
+            - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction1base
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base.id}
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction3base
+          depends_on:
+            - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransaction2base
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_gametransaction3base.id}
+        - task_key: wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_cdr_gametransactionbase.id}
+      tags:
+        BBDD: CDRID_MSCRM
+        Origen: CODEREID
+      queue:
+        enabled: true

@@ -1,0 +1,84 @@
+resources:
+  jobs:
+    wf_silver_staging_bgt:
+      name: wf_silver_staging_bgt
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: root_active_nodes_bgt
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/root_active_nodes_bgt
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_bgt
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: actives_nodes_bgt
+          depends_on:
+            - task_key: root_active_nodes_bgt
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/actives_nodes_bgt
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_bgt_r17
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_staging_bgt_madrid
+          depends_on:
+            - task_key: actives_nodes_bgt
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_madrid.id}
+        - task_key: wf_silver_staging_bgt_victoria
+          depends_on:
+            - task_key: actives_nodes_bgt
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_victoria.id}
+        - task_key: wf_silver_staging_bgt_valencia
+          depends_on:
+            - task_key: actives_nodes_bgt
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_valencia.id}
+        - task_key: sports_bgt_mapping
+          depends_on:
+            - task_key: wf_silver_staging_bgt_madrid
+            - task_key: wf_silver_staging_bgt_victoria
+            - task_key: wf_silver_staging_bgt_valencia
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/sports_bgt_mapping
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_bgt
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: custom_mapping
+          depends_on:
+            - task_key: wf_silver_staging_bgt_madrid
+            - task_key: wf_silver_staging_bgt_victoria
+            - task_key: wf_silver_staging_bgt_valencia
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/custom_mapping
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_bgt
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_staging_bgt_viena
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt_viena.id}
+      job_clusters:
+        - job_cluster_key: small_silver_staging_bgt
+          new_cluster: "${var.small_cluster_job}"
+        - job_cluster_key: small_silver_staging_bgt_r17
+          new_cluster: "${var.small_cluster_job_r17}"
+      tags:
+        BBDD: ""
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

@@ -1,0 +1,148 @@
+resources:
+  jobs:
+    bronze_bgt_madrid:
+      name: bronze_bgt_madrid
+      tasks:
+        # ══════════════════════════════════════════════
+        # CARRIL 1: madrid_bettingservice (2 tablas full)
+        # ══════════════════════════════════════════════
+        - task_key: _betproducttypes_bettingservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo._betproducttypes
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bpt_BetProductTypesId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: _betproducttypes
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: _betproductsubtypes_bettingservice
+          depends_on:
+            - task_key: _betproducttypes_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo._betproductsubtypes
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bpst_BetProductSubTypesId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: _betproductsubtypes
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 2: madrid_bonusservice (1 tabla full)
+        # ══════════════════════════════════════════════
+        - task_key: _bonustypes_bonusservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BonusService
+              qualified_table: dbo._bonustypes
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bt_BonusTypeId
+              target_schema_name: madrid_bonusservice_framework
+              target_table_name: _bonustypes
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 3: madrid_paymentservice (1 tabla full)
+        # ══════════════════════════════════════════════
+        - task_key: _transactiontypes_paymentservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-PaymentService
+              qualified_table: dbo._transactiontypes
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: tt_TransactionTypesId
+              target_schema_name: madrid_paymentservice_framework
+              target_table_name: _transactiontypes
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 4: madrid_userservice (2 tablas full)
+        # ══════════════════════════════════════════════
+        - task_key: _umnodetypes_userservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo._umnodetypes
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: nt_NodeTypesId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: _umnodetypes
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: umparametergroupdefinitions_userservice
+          depends_on:
+            - task_key: _umnodetypes_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillermo.sanchez@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_without_checkpoints
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo.umparametergroupdefinitions
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: pgd_ParameterGroupDefinitionsId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: umparametergroupdefinitions
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+      tags:
+        Origen: bgt
+        deploy: bundle
+        layer: bronze
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"

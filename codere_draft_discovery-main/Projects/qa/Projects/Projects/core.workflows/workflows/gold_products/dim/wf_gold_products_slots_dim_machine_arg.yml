@@ -1,0 +1,53 @@
+resources:
+  jobs:
+    wf_gold_products_slots_dim_machine_arg:
+      name: wf_gold_products_slots_dim_machine_arg
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 45 15 8 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_gold_products_machine_arg}
+
+      tasks:
+        - task_key: dim_slot_machine_arg
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/arg/dim_slot_machine_arg
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               incremental
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_slot_machine_hist_arg
+              primary_keys:             id_slot,start_date,num_seq
+              checkpoint_key:           EXP_CLOSE_DT
+              checkpoint_type:          date
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_arg
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_gold_products_arg
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: gold_products
+        BBDD: LHF
+        Region: ARG
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

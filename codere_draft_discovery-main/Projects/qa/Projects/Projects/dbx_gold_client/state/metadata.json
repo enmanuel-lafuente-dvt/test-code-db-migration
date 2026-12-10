@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "dbx_gold_client",
+      "target": "qa",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/dbx_gold_client",
+        "commit": "a19fb064b239d8952a586e78fa92b5d64657976f",
+        "bundle_root_path": "."
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/dbx_gold_client/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

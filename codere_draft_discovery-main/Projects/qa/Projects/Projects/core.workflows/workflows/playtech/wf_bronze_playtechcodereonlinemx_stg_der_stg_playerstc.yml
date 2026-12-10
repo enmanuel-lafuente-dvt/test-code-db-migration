@@ -1,0 +1,85 @@
+resources:
+  jobs:
+    wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc:
+      name: wf_bronze_playtechcodereonlinemx_stg_der_stg_playerstc
+      tasks:
+      - task_key: generate_ranges_dates
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/generate_date_ranges
+          source: WORKSPACE
+        job_cluster_key: small_der_playerstc
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      - task_key: by_blocks
+        depends_on:
+        - task_key: generate_ranges_dates
+        for_each_task:
+          inputs: '{{tasks.generate_ranges_dates.values.range_dates}}'
+          concurrency: 8
+          task:
+            task_key: by_blocks_bronze_iteration
+            notebook_task:
+              notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerstc
+              base_parameters:
+                DATE_INI_BLOCK: '{{input.date_ini}}'
+                DATE_FIN_BLOCK: '{{input.date_fin}}'
+                MODE: '{{input.MODE}}'
+              source: WORKSPACE
+            job_cluster_key: large_der_playerstc
+            max_retries: 3
+            min_retry_interval_millis: 60000
+      - task_key: update_checkpoint_table_bronze
+        depends_on:
+        - task_key: by_blocks
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/register_checkpoint_table
+          source: WORKSPACE
+        job_cluster_key: large_der_playerstc
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      job_clusters:
+      - job_cluster_key: small_der_playerstc
+        new_cluster: "${var.small_cluster_job}"
+      - job_cluster_key: large_der_playerstc
+        new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: PLAYTECH
+        Historico: ''
+        Origen: DER_STG
+      queue:
+        enabled: true
+      parameters:
+      - name: BLOCK_FIELD
+        default: der_update_time
+      - name: CHECKPOINT_TABLE
+        default: load_checkpoint
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: DST_CATALOG
+        default: bronze_playtech
+      - name: DST_SCHEMA
+        default: der
+      - name: DST_TABLE
+        default: playerstc
+      - name: INCREMENTAL_FIELD
+        default: playercode
+      - name: MAX_BLOCKS
+        default: '350'
+      - name: MIN_HOURS_BLOCK_SIZE
+        default: '24'
+      - name: MODE
+        default: Incremental
+      - name: PRIMARY_KEY
+        default: playercode
+      - name: ROWS_OBJECTIVE_PER_BLOCK
+        default: '200000'
+      - name: SCHEMA_CHECKPOINT
+        default: config
+      - name: SRC_CATALOG
+        default: lhf_playtechcodereonlinemx_stg
+      - name: SRC_SCHEMA
+        default: der_stg
+      - name: SRC_TABLE
+        default: playerstc

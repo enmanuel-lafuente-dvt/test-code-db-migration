@@ -1,0 +1,30 @@
+resources:
+  jobs:
+    wf_main_playtech_coderemex_ledgerentrytypes:
+      name: wf_main_playtech_coderemex_ledgerentrytypes
+      email_notifications:
+        on_failure:
+        - ${var.email_notifications_failure}
+      tasks:
+      - task_key: wf_bronze_playtech_coderemx_ledgerentrytypes
+        run_job_task:
+          job_id: ${resources.jobs.wf_bronze_playtech_coderemx_ledgerentrytypes.id}
+      - task_key: wf_silver_playtech_coderemex_ledgerentrytypes
+        depends_on:
+        - task_key: wf_bronze_playtech_coderemx_ledgerentrytypes
+        run_job_task:
+          job_id: ${resources.jobs.wf_silver_playtech_coderemex_ledgerentrytypes.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: FULL LOAD
+        Incremental: ''
+        Origen: CODEREMX
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_INI
+        default: ''
+      - name: DATE_FIN
+        default: ''
+      - name: MODE
+        default: Incremental

@@ -1,0 +1,73 @@
+resources:
+  jobs:
+    wf_gold_pan_dim_slot_machine:
+      name: wf_gold_pan_dim_slot_machine
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 3 30 8 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_gold_products_dim_slot_machine_pan}
+
+      tasks:
+        - task_key: create_table_ddl
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/pan/ddl/dim_slot_machine_pan_ddl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               full
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_slot_machine_pan
+              primary_keys:             source_row_id
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_pan
+          max_retries: 1
+          min_retry_interval_millis: 60000
+
+        - task_key: dim_slot_machine_pan
+          depends_on:
+            - task_key: create_table_ddl
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/pan/dim_slot_machine_pan
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               incremental
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_slot_machine_pan
+              primary_keys:             source_row_id
+              metadata_keys:            insert_date
+              checkpoint_key:           status_date
+              checkpoint_type:          date
+              source: '{"source": {"type": "catalog", "base_catalog_name": "silver_siebel", "schema_name": "psieappan", "table_name": ""}}'
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_pan
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_gold_products_pan
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: gold_products
+        BBDD: LHF
+        Region: PAN
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

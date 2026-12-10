@@ -1,0 +1,33 @@
+resources:
+  jobs:
+    wf_silver_files_traders_coderepowerapps:
+      name: wf_silver_files_traders_coderepowerapps
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 30 6,13,23 ? * *
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_files_traders}
+      tasks:
+        - task_key: for_each
+          for_each_task:
+            inputs: '["anotaciones_genbet","grupo_liga","grupo_mercado","perfil_actual_online","perfil_actual_tarjetas"]'
+            concurrency: 5
+            task:
+              task_key: wf_silver_ficheros_traders_coderepowerapps
+              notebook_task:
+                notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/traders/files_traders
+                base_parameters:
+                  input: "{{input}}"
+                source: WORKSPACE
+              job_cluster_key: small_files_traders_coderepowerapps
+      job_clusters:
+        - job_cluster_key: small_files_traders_coderepowerapps
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: CODEREPOWERAPPS
+        Main: ""
+        Origen: FILES_TRADERS
+      queue:
+        enabled: true

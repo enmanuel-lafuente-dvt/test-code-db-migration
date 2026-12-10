@@ -1,0 +1,94 @@
+resources:
+  jobs:
+    wf_orch_caba_facts:
+      name: wf_orch_caba_facts
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 54 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+        - task_key: cdr_bettingactivitybase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_bettingactivitybase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_limitchangerequestbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_limitchangerequestbase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_limitchangesbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_limitchangesbase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_logintracebase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_logintracebase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_statuschangereasonbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_statuschangereasonbase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_transactionbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_transactionbase
+            source: WORKSPACE
+          job_cluster_key: large_caba_facts
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_caba_facts
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: CABA_MSCRM
+        Origen: CABA
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: CABA_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_caba_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

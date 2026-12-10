@@ -1,0 +1,146 @@
+resources:
+  jobs:
+    bronze_bgt_viena_hist:
+      name: bronze_bgt_viena_hist
+      tasks:
+        # ══════════════════════════════════════════════════════════════
+        # CARRIL ÚNICO: codere — tablas de mapping histórico (7 tablas)
+        # Fuente: lhf_esazstgaadd_coderepbs_stg.hist.*
+        # Estrategia: full overwrite (tablas de referencia estáticas)
+        # ══════════════════════════════════════════════════════════════
+        - task_key: hist_country_group
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_country_group_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: country_code
+              target_schema_name: codere_framework
+              target_table_name: hist_country_group
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "grupo_pais"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_sports
+          depends_on:
+            - task_key: hist_country_group
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_sports_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: sports_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_sports
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_deportes"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_results
+          depends_on:
+            - task_key: hist_mapping_sports
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_results_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: result_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_results
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_resultados"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_leagues
+          depends_on:
+            - task_key: hist_mapping_results
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_leagues_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: league_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_leagues
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_ligas"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_games
+          depends_on:
+            - task_key: hist_mapping_leagues
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_games_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: game_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_games
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_games"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_events
+          depends_on:
+            - task_key: hist_mapping_games
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_events_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: event_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_events
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_eventos"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: hist_mapping_countrys
+          depends_on:
+            - task_key: hist_mapping_events
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/bgt/viena/hist_mapping_countrys_v2
+            base_parameters:
+              base_target_catalog_name: bronze_bgt_viena
+              layer: bronze
+              primary_keys: country_id_bgt
+              target_schema_name: codere_framework
+              target_table_name: hist_mapping_countrys
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+              source: '{"type": "catalog", "base_catalog_name": "lhf_esazstgaadd_coderepbs_stg", "schema_name": "hist", "table_name": "mapeo_paises"}'
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000

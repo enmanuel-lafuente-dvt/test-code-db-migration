@@ -1,0 +1,5086 @@
+WEBVTT
+
+fa59b850-4b14-4fb1-84ea-77356158982b/12-0
+00:00:04.577 --> 00:00:13.175
+<v Juan Carlos Basurto Davila>Ay, creo que estamos ahí bien, Ángel,
+Ángel, creo que no quería que lo graben.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/12-1
+00:00:13.175 --> 00:00:19.379
+<v Juan Carlos Basurto Davila>Eso fue broma. Bien,
+ya que van teniendo accesos con las</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/12-2
+00:00:19.379 --> 00:00:23.297
+<v Juan Carlos Basurto Davila>cuentas de code, lo siguiente sería.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/14-0
+00:00:23.617 --> 00:00:30.879
+<v Juan Carlos Basurto Davila>Agregarlo a un grupo de Entra ID que les
+permitiría acceder también a nuestro a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/14-1
+00:00:30.879 --> 00:00:38.050
+<v Juan Carlos Basurto Davila>nuestro proyecto Underbox y en especial
+al repositorio que tenemos de vamos de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/14-2
+00:00:38.050 --> 00:00:43.497
+<v Juan Carlos Basurto Davila>Neo Data Platform, que como ya saben,
+bueno, ahora estamos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/15-0
+00:00:44.017 --> 00:00:49.515
+<v Juan Carlos Basurto Davila>Nos quedan como unas 12 tablas de validar
+y con eso pues ya tendríamos en principio</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/15-1
+00:00:49.515 --> 00:00:53.311
+<v Juan Carlos Basurto Davila>todas las todo, digamos,
+esa parte de apuestas deportivas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/15-2
+00:00:53.311 --> 00:00:56.650
+<v Juan Carlos Basurto Davila>finalizadas.
+¿Entiendo que ustedes han de tener un</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/15-3
+00:00:56.650 --> 00:00:59.857
+<v Juan Carlos Basurto Davila>código que lo recibieron hace cuánto me
+dijiste?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/18-0
+00:01:01.297 --> 00:01:06.196
+<v Miguel Traspuesto>Ay, yo lo recibí hace, o sea, bueno,
+yo nosotros hace una semana.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/16-0
+00:01:04.817 --> 00:01:05.217
+<v Juan Carlos Basurto Davila>Ten.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/18-1
+00:01:06.196 --> 00:01:09.537
+<v Miguel Traspuesto>¿Cuándo fue enviado eso a Alberto?
+No lo sé.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/17-0
+00:01:06.657 --> 00:01:06.977
+<v Juan Carlos Basurto Davila>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/21-0
+00:01:10.257 --> 00:01:15.049
+<v Juan Carlos Basurto Davila>Vale, pero bueno, de todos modos,
+nada mejor que tener la última versión</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/19-0
+00:01:12.257 --> 00:01:13.737
+<v Miguel Traspuesto>Pues voy a mirar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/21-1
+00:01:15.049 --> 00:01:18.332
+<v Juan Carlos Basurto Davila>siempre.
+Entonces con esa versión ya pueden este,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/21-2
+00:01:18.332 --> 00:01:18.857
+<v Juan Carlos Basurto Davila>digamos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/23-0
+00:01:20.657 --> 00:01:25.355
+<v Juan Carlos Basurto Davila>Me Por ello es muy importante que tengan
+la cuenta como tal de Equadre,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/23-1
+00:01:25.355 --> 00:01:29.923
+<v Juan Carlos Basurto Davila>así que a ver si mañana puedo ir
+directamente en persona con SAU para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/23-2
+00:01:29.923 --> 00:01:33.577
+<v Juan Carlos Basurto Davila>resolver cualquier problema.
+Si quieren ahí nos Miguel,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/23-3
+00:01:33.577 --> 00:01:38.537
+<v Juan Carlos Basurto Davila>lo único que te pediría es que estés tú
+conectado con la cuenta para poder.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/22-0
+00:01:35.937 --> 00:01:36.297
+<v Miguel Traspuesto>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/25-0
+00:01:38.657 --> 00:01:43.120
+<v Juan Carlos Basurto Davila>¿Chatear y estar ahí, no?
+Y poder resolver para el resto en vivo</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/24-0
+00:01:39.297 --> 00:01:41.057
+<v Miguel Traspuesto>Sí, sí, sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/25-1
+00:01:43.120 --> 00:01:47.240
+<v Juan Carlos Basurto Davila>que, bueno, al final del día,
+si no pueden ir a la oficina,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/25-2
+00:01:47.240 --> 00:01:51.017
+<v Juan Carlos Basurto Davila>conviene hacer esa llamada y pues tener
+ahí con salva.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/28-0
+00:01:50.937 --> 00:01:54.954
+<v Miguel Traspuesto>Sí,
+yo me quedo con el Teams abierto y si tal</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/26-0
+00:01:52.977 --> 00:01:53.617
+<v Jose Antonio PILARTES>Parada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/28-1
+00:01:54.954 --> 00:02:01.328
+<v Miguel Traspuesto>contesto y ya paso el mensaje a pues a
+quien toque a Ángel José Urbano o</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/28-2
+00:02:01.328 --> 00:02:06.218
+<v Miguel Traspuesto>cualquiera de los otros. Sí,
+solo por decirte, Alberto,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/27-0
+00:02:02.057 --> 00:02:02.777
+<v Juan Carlos Basurto Davila>Perfecting.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/28-3
+00:02:06.218 --> 00:02:10.497
+<v Miguel Traspuesto>tu bio a Drive de la documentación del
+proyecto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/30-0
+00:02:10.897 --> 00:02:16.374
+<v Miguel Traspuesto>El día 29 de junio, por darte una fecha,
+igual ha recibido unos días antes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/30-1
+00:02:16.374 --> 00:02:18.897
+<v Miguel Traspuesto>pero su versión es del 29 de junio.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/32-0
+00:02:18.577 --> 00:02:20.852
+<v Juan Carlos Basurto Davila>Vale,
+entonces voy a asumir que es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/32-1
+00:02:20.852 --> 00:02:25.987
+<v Juan Carlos Basurto Davila>desactualizada porque sí que han hecho,
+sí que han avanzado con validaciones y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/32-2
+00:02:25.987 --> 00:02:29.692
+<v Juan Carlos Basurto Davila>cuando se valida,
+pues hay cambios en el código y bueno,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/31-0
+00:02:27.617 --> 00:02:28.137
+<v Miguel Traspuesto>Niños.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/32-3
+00:02:29.692 --> 00:02:31.057
+<v Juan Carlos Basurto Davila>se imaginan, no vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/33-0
+00:02:30.577 --> 00:02:34.170
+<v Miguel Traspuesto>Sí, pero bueno, o sea,
+como primera versión nos viene bien,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/33-1
+00:02:34.170 --> 00:02:38.960
+<v Miguel Traspuesto>si es parte de validación y correcciones,
+serán cambios menores. Vamos a decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/33-2
+00:02:38.960 --> 00:02:43.452
+<v Miguel Traspuesto>vamos a suponer. De todas maneras,
+pues lo vamos tirando y cuando tengamos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/33-3
+00:02:43.452 --> 00:02:47.763
+<v Miguel Traspuesto>acceso al repositorio de código,
+ya final ya sí que tenemos acceso a la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/33-4
+00:02:47.763 --> 00:02:50.937
+<v Miguel Traspuesto>última versión y por lo tanto será lo que
+hay ahora.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/42-0
+00:02:53.217 --> 00:02:58.450
+<v Juan Carlos Basurto Davila>Perfecto, vale, bueno,
+compartiendo con todo el mundo lo último</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/42-1
+00:02:58.450 --> 00:03:03.029
+<v Juan Carlos Basurto Davila>que hemos conversado,
+aquí hay 2 documentos que nos han</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/42-2
+00:03:03.029 --> 00:03:07.853
+<v Juan Carlos Basurto Davila>solicitado de botín completar.
+Hay uno que tiene, digamos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/42-3
+00:03:07.853 --> 00:03:14.721
+<v Juan Carlos Basurto Davila>una solicitud de documentación que va por
+parte de arquitectura, sistemas, modelos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/42-4
+00:03:14.721 --> 00:03:15.457
+<v Juan Carlos Basurto Davila>datos de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/46-0
+00:03:15.537 --> 00:03:18.892
+<v Juan Carlos Basurto Davila>¿Modelos de datos,
+temas de negocio a infraestructura que me</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/46-1
+00:03:18.892 --> 00:03:22.632
+<v Juan Carlos Basurto Davila>imagino que la parte de la
+infraestructura la llevarán directamente</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/46-2
+00:03:22.632 --> 00:03:24.337
+<v Juan Carlos Basurto Davila>con el equipo de infra, verdad?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/45-0
+00:03:25.337 --> 00:03:25.697
+<v Miguel Traspuesto>Hm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/49-0
+00:03:25.537 --> 00:03:27.777
+<v Juan Carlos Basurto Davila>Y luego hemos definido también.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/50-0
+00:03:29.377 --> 00:03:30.177
+<v Juan Carlos Basurto Davila>And.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/55-0
+00:03:31.777 --> 00:03:36.123
+<v Juan Carlos Basurto Davila>Digamos responsables para obtener la
+información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/55-1
+00:03:36.123 --> 00:03:40.556
+<v Juan Carlos Basurto Davila>Mucho de ello lo conversamos en la
+reunión pasada,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/55-2
+00:03:40.556 --> 00:03:46.467
+<v Juan Carlos Basurto Davila>que Pablo es quien más contexto tiene
+sobre la parte de ingeniería,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/55-3
+00:03:46.467 --> 00:03:49.857
+<v Juan Carlos Basurto Davila>de arquitectura de apuestas deportivas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/56-0
+00:03:50.257 --> 00:03:55.209
+<v Juan Carlos Basurto Davila>La parte de seguridad y cumplimiento lo
+va a llevar Sergio Rodríguez y Enrique,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/56-1
+00:03:55.209 --> 00:03:58.985
+<v Juan Carlos Basurto Davila>que hoy día no van a poder este estar en
+la reunión y bueno,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/56-2
+00:03:58.985 --> 00:04:01.337
+<v Juan Carlos Basurto Davila>y Devox Zifra nos va a ayudar Ignacio.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/57-0
+00:04:02.577 --> 00:04:07.417
+<v Juan Carlos Basurto Davila>Y así también como en la parte funcional
+del negocio. Y bueno, aquí también,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/57-1
+00:04:07.417 --> 00:04:11.251
+<v Juan Carlos Basurto Davila>ya que está Anderson,
+no lo queríamos tirar bajo del camión,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/57-2
+00:04:11.251 --> 00:04:15.525
+<v Juan Carlos Basurto Davila>pero también va a estar aquí metido en
+esto. Vale, listo. Entonces,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/57-3
+00:04:15.525 --> 00:04:18.983
+<v Juan Carlos Basurto Davila>mucha de esta documentación,
+como lo hemos conversado,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/57-4
+00:04:18.983 --> 00:04:21.497
+<v Juan Carlos Basurto Davila>vamos a tener que levantarla desde cero.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/60-0
+00:04:21.617 --> 00:04:26.569
+<v Juan Carlos Basurto Davila>Y con la ayuda de Pablo, vale,
+porque no tendremos algunas algunas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/60-1
+00:04:26.569 --> 00:04:30.412
+<v Juan Carlos Basurto Davila>partes como diagramas de arquitectura,
+por ejemplo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/60-2
+00:04:30.412 --> 00:04:35.807
+<v Juan Carlos Basurto Davila>o el famoso Excel que les he dicho que
+Pablo les tiene que pasar del que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/60-3
+00:04:35.807 --> 00:04:40.537
+<v Juan Carlos Basurto Davila>describe todos los orígenes relacionados
+a apuestas deportivas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/61-0
+00:04:41.297 --> 00:04:46.057
+<v Juan Carlos Basurto Davila>Más la parte de transformaciones y luego,
+finalmente, la última parte que es la de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-0
+00:04:47.497 --> 00:04:51.639
+<v Juan Carlos Basurto Davila>digamos, la capa de presentación,
+no los modelos semánticos y tal que en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-1
+00:04:51.639 --> 00:04:55.101
+<v Juan Carlos Basurto Davila>principio deberían en bit query lo que
+hemos dicho, no vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-2
+00:04:55.101 --> 00:04:59.356
+<v Juan Carlos Basurto Davila>luego está este documento y está este
+otro que sí que requiere un poco más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-3
+00:04:59.356 --> 00:05:03.782
+<v Juan Carlos Basurto Davila>trabajo de lo que entre lo que vamos
+conversando ahora en las reuniones y que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-4
+00:05:03.782 --> 00:05:07.925
+<v Juan Carlos Basurto Davila>ustedes lo van a ir completando,
+nos van a ayudar completando y nosotros</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/67-5
+00:05:07.925 --> 00:05:09.457
+<v Juan Carlos Basurto Davila>también lo vamos nutriendo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/70-0
+00:05:10.577 --> 00:05:15.807
+<v Juan Carlos Basurto Davila>Que va por tiene una serie de preguntas
+clave relacionadas a negocio,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/70-1
+00:05:15.807 --> 00:05:18.497
+<v Juan Carlos Basurto Davila>arquitectura, ingeniería, seguridad.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/73-0
+00:05:19.537 --> 00:05:22.217
+<v Juan Carlos Basurto Davila>Y bueno,
+esto está ligado a lo que ya vimos de la.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/76-0
+00:05:24.017 --> 00:05:27.017
+<v Juan Carlos Basurto Davila>Del de las responsabilidades, no también.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/77-0
+00:05:27.777 --> 00:05:30.057
+<v Juan Carlos Basurto Davila>Para hacer para completar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/78-0
+00:05:31.217 --> 00:05:36.187
+<v Juan Carlos Basurto Davila>Bien poco para contextualizarlo, Javi,
+ya que estás ahora en esta reunión y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/78-1
+00:05:36.187 --> 00:05:38.737
+<v Juan Carlos Basurto Davila>darte un poco de más de contexto, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/81-0
+00:05:41.057 --> 00:05:42.697
+<v Juan Carlos Basurto Davila>Habíamos revisado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/82-0
+00:05:43.617 --> 00:05:44.657
+<v Juan Carlos Basurto Davila>Hasta.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/83-0
+00:05:45.857 --> 00:05:52.497
+<v Juan Carlos Basurto Davila>La última vez hasta justamente esta parte
+que estás señalado tú, no, Miguel.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/84-0
+00:05:55.297 --> 00:05:56.457
+<v Juan Carlos Basurto Davila>Un poco antes de esto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/86-0
+00:05:58.017 --> 00:06:00.457
+<v Juan Carlos Basurto Davila>Sin contar con seguridad y compliance.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/85-0
+00:05:58.177 --> 00:05:58.897
+<v Miguel Traspuesto>Please.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/90-0
+00:06:01.297 --> 00:06:04.978
+<v Miguel Traspuesto>A ver, sí, no,
+sí que hay algunas cosas que me gustaría</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/90-1
+00:06:04.978 --> 00:06:09.514
+<v Miguel Traspuesto>recalcar bastante más. O sea,
+que me gustaría tener, tener recalcar,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/87-0
+00:06:06.897 --> 00:06:07.297
+<v Juan Carlos Basurto Davila>Fine.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/90-2
+00:06:09.514 --> 00:06:14.641
+<v Miguel Traspuesto>como por ejemplo, los casos de uso,
+que sí que hablamos, que pues hay muchos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/90-3
+00:06:14.641 --> 00:06:18.256
+<v Miguel Traspuesto>etcétera, etcétera,
+pero concretar algunos de acuerdo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/90-4
+00:06:18.256 --> 00:06:21.017
+<v Miguel Traspuesto>que no tiene que ser ahora, pero tener un.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/91-0
+00:06:21.897 --> 00:06:22.977
+<v Miguel Traspuesto>No sé decir tú.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/92-0
+00:06:24.017 --> 00:06:25.457
+<v Miguel Traspuesto>Un top 5 o un.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/93-0
+00:06:26.737 --> 00:06:33.857
+<v Miguel Traspuesto>O un de los casos que más prioridad le
+veis a implementar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/98-0
+00:06:35.537 --> 00:06:41.359
+<v Miguel Traspuesto>después de este de este caso de uso de
+implementar en mi query que si esto va a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/98-1
+00:06:41.359 --> 00:06:46.745
+<v Miguel Traspuesto>ser un vale si en los casos de uso
+dejamos más alto nivel de pues vamos a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/98-2
+00:06:46.745 --> 00:06:52.859
+<v Miguel Traspuesto>conectar un power bi y vamos a dar acceso
+a equipos de tal Pues bien lo dejamos ahí</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/97-0
+00:06:46.897 --> 00:06:47.297
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/98-3
+00:06:52.859 --> 00:06:54.897
+<v Miguel Traspuesto>pero si alguno más pues nada</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/99-0
+00:06:56.097 --> 00:06:58.617
+<v Miguel Traspuesto>Cuando lo tengáis claro,
+se describe y ya está, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/102-0
+00:06:58.497 --> 00:07:03.065
+<v Juan Carlos Basurto Davila>Vale, aquí de entrada,
+2 básicos son reportes que hoy ya se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/100-0
+00:06:59.697 --> 00:07:00.097
+<v Miguel Traspuesto>Mimo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/102-1
+00:07:03.065 --> 00:07:07.709
+<v Juan Carlos Basurto Davila>presentan en Power Bi.
+Se usa Power Bi para presentarse para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/101-0
+00:07:04.977 --> 00:07:05.377
+<v Miguel Traspuesto>Boom.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/102-2
+00:07:07.709 --> 00:07:12.277
+<v Juan Carlos Basurto Davila>diversos equipos y que consumen de bueno
+diversos orígenes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/102-3
+00:07:12.277 --> 00:07:17.911
+<v Juan Carlos Basurto Davila>Hay uno que es literalmente bueno,
+la parte central de todo es el cubo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/102-4
+00:07:17.911 --> 00:07:18.977
+<v Juan Carlos Basurto Davila>producto, ¿no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/103-0
+00:07:19.417 --> 00:07:24.630
+<v Juan Carlos Basurto Davila>Que en principio tiene que migrarse y eso
+nutre reportes, múltiples reportes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/103-1
+00:07:24.630 --> 00:07:29.576
+<v Juan Carlos Basurto Davila>Los detalles te los puede dar Pablo,
+pero esos 2 casos de uso creería yo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/103-2
+00:07:29.576 --> 00:07:33.185
+<v Juan Carlos Basurto Davila>O sea, bueno,
+si lo puedes considerar el caso de uso,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/103-3
+00:07:33.185 --> 00:07:35.057
+<v Juan Carlos Basurto Davila>uno, todos los informes que.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/105-0
+00:07:35.857 --> 00:07:40.263
+<v Juan Carlos Basurto Davila>Que vienen de todas esas transformaciones,
+tienen que llegar a ser básicamente</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/105-1
+00:07:40.263 --> 00:07:42.884
+<v Juan Carlos Basurto Davila>transparentes para el usuario final,
+es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/105-2
+00:07:42.884 --> 00:07:47.457
+<v Juan Carlos Basurto Davila>el mismo modelo de datos construirlo y
+por qué no optimizarlo, pero que se pueda.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/104-0
+00:07:48.377 --> 00:07:48.657
+<v Miguel Traspuesto>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/106-0
+00:07:48.737 --> 00:07:56.737
+<v Juan Carlos Basurto Davila>Tener ahora en Google y luego y luego
+está el cubo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/107-0
+00:07:58.337 --> 00:08:01.829
+<v Juan Carlos Basurto Davila>Pablo,
+si nos dieras más precisión en esto,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/107-1
+00:08:01.829 --> 00:08:03.257
+<v Juan Carlos Basurto Davila>sería maravilloso.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/109-0
+00:08:05.777 --> 00:08:08.540
+<v Pablo Martinez Arag&#243;n>En general,
+el consumo de datos seleccional es el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/109-1
+00:08:08.540 --> 00:08:12.188
+<v Pablo Martinez Arag&#243;n>consumo de modelo analítico,
+con lo cual al hacer un caso de usos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/109-2
+00:08:12.188 --> 00:08:16.001
+<v Pablo Martinez Arag&#243;n>sobre informes podríamos sacar una
+informe, pero si antes el modelo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/109-3
+00:08:16.001 --> 00:08:17.217
+<v Pablo Martinez Arag&#243;n>los informes no sirve.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/111-0
+00:08:19.297 --> 00:08:23.557
+<v Pablo Martinez Arag&#243;n>Vale, Miguel,
+entonces aquí podemos sacar un top top 5</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/111-1
+00:08:23.557 --> 00:08:28.437
+<v Pablo Martinez Arag&#243;n>de informes más o menos,
+pero si no tenéis el modelo analítico</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/111-2
+00:08:28.437 --> 00:08:29.057
+<v Pablo Martinez Arag&#243;n>montado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/112-0
+00:08:29.977 --> 00:08:32.617
+<v Pablo Martinez Arag&#243;n>Que consume directamente el analítico
+complicado a ser.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/113-0
+00:08:33.537 --> 00:08:33.937
+<v Pablo Martinez Arag&#243;n>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/114-0
+00:08:39.537 --> 00:08:41.577
+<v Miguel Traspuesto>Vale, pero eso piensa que.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/116-0
+00:08:43.777 --> 00:08:47.944
+<v Miguel Traspuesto>No, aunque no estén montado,
+es un modelo analítico o aunque no esté</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/116-1
+00:08:47.944 --> 00:08:49.937
+<v Miguel Traspuesto>montado nada todavía en mi query.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/115-0
+00:08:48.697 --> 00:08:49.257
+<v Pablo Martinez Arag&#243;n>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/117-0
+00:08:50.017 --> 00:08:50.897
+<v Pablo Martinez Arag&#243;n>sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/118-0
+00:08:51.297 --> 00:08:54.497
+<v Miguel Traspuesto>¿Son objetivos a tener, no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/119-0
+00:08:55.617 --> 00:09:00.440
+<v Pablo Martinez Arag&#243;n>El El objetivo a tener simplemente es tú
+tienes un cubo analítico actualmente en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/119-1
+00:09:00.440 --> 00:09:04.310
+<v Pablo Martinez Arag&#243;n>la casa que consume muchos departamentos.
+Vale, hay autoconsumo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/119-2
+00:09:04.310 --> 00:09:08.478
+<v Pablo Martinez Arag&#243;n>con lo cual controlar el eje de qué
+información se está utilizando es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/119-3
+00:09:08.478 --> 00:09:13.241
+<v Pablo Martinez Arag&#243;n>complicado y hay mucho autoconsumo. Vale,
+y lo que se puso encima de la mesa de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/119-4
+00:09:13.241 --> 00:09:16.337
+<v Pablo Martinez Arag&#243;n>Miguel es tú tienes también esta
+migración del eje.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/120-0
+00:09:16.497 --> 00:09:19.897
+<v Pablo Martinez Arag&#243;n>Habrá que montar un modelo en el cual se
+consuma la información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/122-0
+00:09:21.137 --> 00:09:24.937
+<v Pablo Martinez Arag&#243;n>Vale, si no se ha,
+se consuma la información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/121-0
+00:09:21.697 --> 00:09:22.977
+<v Miguel Traspuesto>¿Se confirma qué, perdón?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/123-0
+00:09:25.457 --> 00:09:25.777
+<v Miguel Traspuesto>Oh.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-0
+00:09:26.497 --> 00:09:28.828
+<v Pablo Martinez Arag&#243;n>Vale,
+entonces la ayer hablamos otro día de la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-1
+00:09:28.828 --> 00:09:32.745
+<v Pablo Martinez Arag&#243;n>conversación es tener todos indicadores y
+KPIsy es hacer una exportación de la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-2
+00:09:32.745 --> 00:09:36.911
+<v Pablo Martinez Arag&#243;n>estructura de datos del modelo analítico,
+que eso os lo doy y os lo subo hoy. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-3
+00:09:36.911 --> 00:09:40.730
+<v Pablo Martinez Arag&#243;n>estaba sacando toda la bastión de datos
+de orígenes que me pedíais origen de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-4
+00:09:40.730 --> 00:09:43.110
+<v Pablo Martinez Arag&#243;n>datos,
+eso lo tengo recopilado y me queda parte</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/124-5
+00:09:43.110 --> 00:09:45.937
+<v Pablo Martinez Arag&#243;n>del modelo analítico. Vale,
+entonces de ahí ya sacaréis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/125-0
+00:09:46.577 --> 00:09:50.835
+<v Pablo Martinez Arag&#243;n>Una definición de esos indicadores vale
+que diríamos esos KPIs que se utilizan,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/125-1
+00:09:50.835 --> 00:09:52.857
+<v Pablo Martinez Arag&#243;n>cuál es su fórmula y cómo se utilizan.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/126-0
+00:09:53.857 --> 00:09:54.097
+<v Pablo Martinez Arag&#243;n>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/127-0
+00:09:56.097 --> 00:09:56.457
+<v Miguel Traspuesto>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/128-0
+00:09:58.897 --> 00:10:03.457
+<v Juan Carlos Basurto Davila>Hay algo muy importante que me estoy,
+me estoy.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/129-0
+00:10:04.417 --> 00:10:09.761
+<v Juan Carlos Basurto Davila>Me estoy un poco saltando el tema que me
+estás diciendo porque hay algo que hemos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/129-1
+00:10:09.761 --> 00:10:14.714
+<v Juan Carlos Basurto Davila>hemos hablado recientemente que gira en
+torno a cómo va a ser mi grado esto</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/129-2
+00:10:14.714 --> 00:10:16.017
+<v Juan Carlos Basurto Davila>también hoy por hoy.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-0
+00:10:17.097 --> 00:10:21.613
+<v Juan Carlos Basurto Davila>Corrígeme, Pablo, si estoy equivocado,
+pero 70% de todo lo que tiene que ver con</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-1
+00:10:21.613 --> 00:10:25.962
+<v Juan Carlos Basurto Davila>apuestas deportivas ya lo tenemos en
+código que ustedes ya han recibido y que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-2
+00:10:25.962 --> 00:10:30.311
+<v Juan Carlos Basurto Davila>van a tener acceso a un DevOps y está hoy
+con código. Entonces, en principio,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-3
+00:10:30.311 --> 00:10:32.820
+<v Juan Carlos Basurto Davila>aunque no han levantado toda la
+información,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-4
+00:10:32.820 --> 00:10:37.224
+<v Juan Carlos Basurto Davila>a priori nosotros pensamos que esto va a
+ser llevado con el mismo código hacia</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/132-5
+00:10:37.224 --> 00:10:40.737
+<v Juan Carlos Basurto Davila>Dataproc, por ejemplo,
+en vez de como lo que está en Databrix.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/133-0
+00:10:40.937 --> 00:10:41.857
+<v Juan Carlos Basurto Davila>Es correcto hasta ahí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/131-0
+00:10:43.537 --> 00:10:44.057
+<v Miguel Traspuesto>Right there.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/134-0
+00:10:44.577 --> 00:10:45.937
+<v Juan Carlos Basurto Davila>Vale, sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/136-0
+00:10:45.217 --> 00:10:50.782
+<v Miguel Traspuesto>En definición es la idea. En la práctica,
+cuando vayamos enterándonos más al</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/136-1
+00:10:50.782 --> 00:10:54.974
+<v Miguel Traspuesto>detalle de qué es lo que tenéis,
+pues igual os digo, oye,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/136-2
+00:10:54.974 --> 00:11:00.395
+<v Miguel Traspuesto>pues igual en vez de usar Dataprock,
+igual hay que pensar una alternativa.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/136-3
+00:11:00.395 --> 00:11:03.937
+<v Miguel Traspuesto>Yo que sé,
+si por volumen es demasiado grande y.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/137-0
+00:11:04.417 --> 00:11:07.981
+<v Miguel Traspuesto>Con Dataprox se puede, se podrá hacer,
+pero no paga el tiro. Es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/137-1
+00:11:07.981 --> 00:11:11.496
+<v Miguel Traspuesto>hay una alternativa más barata para
+volúmenes tan grandes. Pues mira,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/137-2
+00:11:11.496 --> 00:11:14.257
+<v Miguel Traspuesto>os proponemos la alternativa más barata,
+por supuesto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/139-0
+00:11:15.297 --> 00:11:20.396
+<v Miguel Traspuesto>Pero hasta que no nos metamos,
+no te voy a decir ni el uno ni el otro,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/138-0
+00:11:17.217 --> 00:11:17.657
+<v Juan Carlos Basurto Davila>I know.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/139-1
+00:11:20.396 --> 00:11:26.213
+<v Miguel Traspuesto>pero la idea es Dataprox se conecta con
+las cadenas JDBC o las gerenciales de la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/139-2
+00:11:26.213 --> 00:11:30.020
+<v Miguel Traspuesto>API o lo que sea.
+Se conecta al origen en la primera</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/139-3
+00:11:30.020 --> 00:11:33.754
+<v Miguel Traspuesto>iteración,
+pues tardará el proceso lo que tenga que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/139-4
+00:11:33.754 --> 00:11:34.257
+<v Miguel Traspuesto>tardar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/140-0
+00:11:34.417 --> 00:11:39.937
+<v Miguel Traspuesto>Consumir algo que tenga que consumir,
+moverá todo y luego ya nos vamos a.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/141-0
+00:11:44.177 --> 00:11:47.755
+<v Miguel Traspuesto>A gestión incrementales para no volver
+todo el volumen de datos todos los días,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/141-1
+00:11:47.755 --> 00:11:48.337
+<v Miguel Traspuesto>por supuesto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/142-0
+00:11:49.697 --> 00:11:50.057
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/143-0
+00:11:51.857 --> 00:11:55.917
+<v Miguel Traspuesto>Pero lo que te digo,
+que un SQL Server consideramos que es más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/143-1
+00:11:55.917 --> 00:12:01.138
+<v Miguel Traspuesto>operativo y más barato. Deciros un oye,
+pues generáis un backup de la distancia,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/143-2
+00:12:01.138 --> 00:12:06.488
+<v Miguel Traspuesto>la recuperamos nosotros en un SQL Server
+y de ahí lo enchufamos a Bitcoin y con un</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/143-3
+00:12:06.488 --> 00:12:10.097
+<v Miguel Traspuesto>DataStream porque sale más barato,
+pues lo hacemos así.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/144-0
+00:12:11.377 --> 00:12:14.297
+<v Miguel Traspuesto>Ocho, vamos a una tación directamente,
+pues lo hacemos así.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/145-0
+00:12:14.977 --> 00:12:15.297
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/146-0
+00:12:16.657 --> 00:12:17.017
+<v Juan Carlos Basurto Davila>Bye.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/147-0
+00:12:18.497 --> 00:12:18.977
+<v Juan Carlos Basurto Davila>Moving.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/148-0
+00:12:22.817 --> 00:12:23.217
+<v Miguel Traspuesto>Uno</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-0
+00:12:24.497 --> 00:12:27.304
+<v Miguel Traspuesto>Vale,
+en cuanto a KPIs y herramientas de BI,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-1
+00:12:27.304 --> 00:12:30.423
+<v Miguel Traspuesto>etcétera,
+está todo claro porque Pablo Llamarichu</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-2
+00:12:30.423 --> 00:12:34.602
+<v Miguel Traspuesto>lo estás exportando los KPIs,
+herramienta de BI va a ser Power BI,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/149-0
+00:12:33.777 --> 00:12:35.177
+<v Pablo Martinez Arag&#243;n>Correcto, eso es.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-3
+00:12:34.602 --> 00:12:38.095
+<v Miguel Traspuesto>o sea que ataca.
+Vamos a saltar directamente a temas de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-4
+00:12:38.095 --> 00:12:41.525
+<v Miguel Traspuesto>historicidad y tal,
+que esto lo comentamos por encima,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/150-5
+00:12:41.525 --> 00:12:44.457
+<v Miguel Traspuesto>pero no recuerdo que llegásemos a cerrar
+nada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/153-0
+00:12:44.737 --> 00:12:51.148
+<v Miguel Traspuesto>Sobre si tenéis algún tipo de gestión de
+históricos dentro del pipeline o queréis</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/153-1
+00:12:51.148 --> 00:12:51.617
+<v Miguel Traspuesto>tener.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/154-0
+00:12:53.017 --> 00:12:54.817
+<v Miguel Traspuesto>¿O consideráis útil tener?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/155-0
+00:13:00.177 --> 00:13:02.057
+<v Pablo Martinez Arag&#243;n>Gestión de históricos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/156-0
+00:13:02.897 --> 00:13:05.017
+<v Miguel Traspuesto>Sí, esto histórico de cambios.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/161-0
+00:13:04.497 --> 00:13:07.395
+<v Pablo Martinez Arag&#243;n>Sí, pero eso depende.
+Imagino que está a nivel,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/161-1
+00:13:07.395 --> 00:13:11.017
+<v Pablo Martinez Arag&#243;n>esto es más obligado a nivel dimensional,
+no a nivel hecho.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/160-0
+00:13:11.217 --> 00:13:11.537
+<v Miguel Traspuesto>E.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/162-0
+00:13:13.177 --> 00:13:18.684
+<v Pablo Martinez Arag&#243;n>Actualmente vas a vas a encontrar que hay
+elementos que sí tienen ese control de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/162-1
+00:13:18.684 --> 00:13:24.395
+<v Pablo Martinez Arag&#243;n>cambio, pero porque te lo hace de origen,
+básicamente tiene un historificación y en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/162-2
+00:13:24.395 --> 00:13:28.134
+<v Pablo Martinez Arag&#243;n>otros momentos,
+y también entonces cogemos la foto que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/162-3
+00:13:28.134 --> 00:13:32.417
+<v Pablo Martinez Arag&#243;n>hay en el propio origen y la volcamos,
+no hay historificación.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/164-0
+00:13:32.497 --> 00:13:32.857
+<v Pablo Martinez Arag&#243;n>Juan.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/163-0
+00:13:33.937 --> 00:13:34.457
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/166-0
+00:13:40.657 --> 00:13:43.577
+<v Miguel Traspuesto>En cuanto a tiempos de latencias,
+etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/167-0
+00:13:45.137 --> 00:13:49.990
+<v Miguel Traspuesto>¿Consideráis tiempo real en algún momento?
+¿Van a ser sincronizaciones?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/167-1
+00:13:49.990 --> 00:13:54.977
+<v Miguel Traspuesto>¿Vais a querer sincronizaciones horarias,
+minutarias, diarias, semanales?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/169-0
+00:13:57.377 --> 00:14:00.505
+<v Miguel Traspuesto>¿Según entiendo que esto va a depender
+del caso de uso, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/169-1
+00:14:00.505 --> 00:14:04.390
+<v Miguel Traspuesto>pero siento que son informes de Power Bi
+la mayoría de las cosas que vamos a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/168-0
+00:14:02.897 --> 00:14:03.217
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/169-2
+00:14:04.390 --> 00:14:06.257
+<v Miguel Traspuesto>tratar que vamos a tirar diarias, no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-0
+00:14:08.097 --> 00:14:12.813
+<v Pablo Martinez Arag&#243;n>Te vas a encontrar a ver del eje de datos
+desde la descarga de capa bronce,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-1
+00:14:12.813 --> 00:14:15.543
+<v Pablo Martinez Arag&#243;n>transformaciones y luego la subida al
+gold.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-2
+00:14:15.543 --> 00:14:20.383
+<v Pablo Martinez Arag&#243;n>Nosotros en la parte del eje de apuestas
+tenemos 3 ejecuciones diarias porque</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-3
+00:14:20.383 --> 00:14:23.548
+<v Pablo Martinez Arag&#243;n>tenemos un marco temporal diferente por
+cada país.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-4
+00:14:23.548 --> 00:14:27.891
+<v Pablo Martinez Arag&#243;n>Vale entender que tenemos datos del eje
+de España, del eje de México,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-5
+00:14:27.891 --> 00:14:31.801
+<v Pablo Martinez Arag&#243;n>del eje de Argentina,
+con lo cual tienes que cubrir diferentes</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/172-6
+00:14:31.801 --> 00:14:32.297
+<v Pablo Martinez Arag&#243;n>ámbitos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-0
+00:14:32.497 --> 00:14:35.133
+<v Pablo Martinez Arag&#243;n>Y además,
+esto al final damos servicios a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-1
+00:14:35.133 --> 00:14:38.774
+<v Pablo Martinez Arag&#243;n>diferentes áreas,
+con lo cual ahí el paraguas que tenemos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-2
+00:14:38.774 --> 00:14:41.599
+<v Pablo Martinez Arag&#243;n>son 3 ejecuciones diarias más o menos.
+Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-3
+00:14:41.599 --> 00:14:46.370
+<v Pablo Martinez Arag&#243;n>de aquí ya dependerá también cómo
+queramos otra estrategia de la descarga a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-4
+00:14:46.370 --> 00:14:51.580
+<v Pablo Martinez Arag&#243;n>nivel browse. Si va a ser una ejecución,
+si interesa hacer ejecuciones más cortas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/173-5
+00:14:51.580 --> 00:14:54.217
+<v Pablo Martinez Arag&#243;n>más periódicas por la volumetría de datos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-0
+00:14:54.337 --> 00:14:56.743
+<v Pablo Martinez Arag&#243;n>Vale,
+el documentabas igual que estrategia a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-1
+00:14:56.743 --> 00:14:59.096
+<v Pablo Martinez Arag&#243;n>seguir en el caso de coste beneficio.
+Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-2
+00:14:59.096 --> 00:15:02.304
+<v Pablo Martinez Arag&#243;n>porque los incrementales pueden ser
+algunos muy pequeñitos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-3
+00:15:02.304 --> 00:15:04.871
+<v Pablo Martinez Arag&#243;n>con lo cual igual no conocen diaria
+suficiente,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-4
+00:15:04.871 --> 00:15:09.041
+<v Pablo Martinez Arag&#243;n>pero en otros casos sí que tiene igual
+que ese continuo por los volúmenes que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/174-5
+00:15:09.041 --> 00:15:09.897
+<v Pablo Martinez Arag&#243;n>manejamos. vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/175-0
+00:15:10.897 --> 00:15:14.234
+<v Pablo Martinez Arag&#243;n>Aquí nosotros tenemos en ciertos casos
+ejecuciones,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/175-1
+00:15:14.234 --> 00:15:18.599
+<v Pablo Martinez Arag&#243;n>una ejecución diaria y en muchos casos
+ejecuciones cada 30 minutos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/175-2
+00:15:18.599 --> 00:15:22.257
+<v Pablo Martinez Arag&#243;n>cada 15 o cada hora,
+dependiendo de la situación, ¿vale?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-0
+00:15:24.457 --> 00:15:27.816
+<v Pablo Martinez Arag&#243;n>Pero esto, bueno, se puede,
+se puede ver durante el flujo del</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/176-0
+00:15:25.297 --> 00:15:25.697
+<v Miguel Traspuesto>Lots.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-1
+00:15:27.816 --> 00:15:31.826
+<v Pablo Martinez Arag&#243;n>proyecto. Vale, no es algo cerrado,
+sino también vuestras recomendaciones</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-2
+00:15:31.826 --> 00:15:36.323
+<v Pablo Martinez Arag&#243;n>serán las que también nos marquen un poco
+cuáles serían las mejores situaciones en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-3
+00:15:36.323 --> 00:15:39.573
+<v Pablo Martinez Arag&#243;n>los casos de uso.
+Inicialmente el analítico tener en cuenta</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-4
+00:15:39.573 --> 00:15:42.066
+<v Pablo Martinez Arag&#243;n>que es su tierra de día, es decir,
+el día 16,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-5
+00:15:42.066 --> 00:15:46.238
+<v Pablo Martinez Arag&#243;n>el día 16 en función actual queremos
+cerrar un poco el ámbito de negocio del</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/177-6
+00:15:46.238 --> 00:15:46.617
+<v Pablo Martinez Arag&#243;n>día 15.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/178-0
+00:15:46.817 --> 00:15:47.217
+<v Pablo Martinez Arag&#243;n>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/179-0
+00:15:48.817 --> 00:15:49.657
+<v Pablo Martinez Arag&#243;n>Entonces bueno.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/181-0
+00:15:50.577 --> 00:15:53.617
+<v Pablo Martinez Arag&#243;n>Dicho esto, qué lo tenemos que ver.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/180-0
+00:15:50.737 --> 00:15:51.657
+<v Miguel Traspuesto>Vale, Luis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/182-0
+00:15:54.737 --> 00:15:57.984
+<v Miguel Traspuesto>Vale,
+pero al margen de ver una relación de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/182-1
+00:15:57.984 --> 00:16:04.034
+<v Miguel Traspuesto>coste-beneficio para definir esos tiempos,
+tenéis horarios de cuándo es lo que se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/182-2
+00:16:04.034 --> 00:16:09.937
+<v Miguel Traspuesto>considera cierre de día, cierre de mes,
+cierre de semana, etcétera. en plan de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-0
+00:16:08.497 --> 00:16:12.549
+<v Pablo Martinez Arag&#243;n>El cierre, mira, el cierre sí,
+el cierre diario básicamente, o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-1
+00:16:12.549 --> 00:16:16.183
+<v Pablo Martinez Arag&#243;n>tienes manejamos 2 ejes calendarios,
+el eje de la cero cero,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-2
+00:16:16.183 --> 00:16:18.924
+<v Pablo Martinez Arag&#243;n>obviamente cuando cierras el día
+básicamente,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-3
+00:16:18.924 --> 00:16:23.572
+<v Pablo Martinez Arag&#243;n>y luego tienes un movimiento de horario
+que es a las 6:00 de la mañana. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-4
+00:16:23.572 --> 00:16:28.279
+<v Pablo Martinez Arag&#243;n>que es una jornada de negocio. Vale,
+entonces para cierre de negocio a España,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/183-5
+00:16:28.279 --> 00:16:28.577
+<v Pablo Martinez Arag&#243;n>vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/184-0
+00:16:29.137 --> 00:16:32.417
+<v Pablo Martinez Arag&#243;n>En muchos casos se cierra a las 7:00 de
+la mañana día de hoy.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-0
+00:16:33.377 --> 00:16:35.477
+<v Pablo Martinez Arag&#243;n>Vale,
+con lo cual al final las incuciones</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-1
+00:16:35.477 --> 00:16:38.377
+<v Pablo Martinez Arag&#243;n>tienes como ejecuciones,
+una que cierre el día cero cero,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-2
+00:16:38.377 --> 00:16:41.127
+<v Pablo Martinez Arag&#243;n>pero las te cubren,
+con lo cual al lanzar las 8 mañana</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-3
+00:16:41.127 --> 00:16:44.877
+<v Pablo Martinez Arag&#243;n>cubriría las cero cero porque nadie por
+la noche va a mirar el dato. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-4
+00:16:44.877 --> 00:16:48.927
+<v Pablo Martinez Arag&#243;n>te va a cubrir lo mismo exactamente con
+el eje de latinoamérica. Vale, es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-5
+00:16:48.927 --> 00:16:52.527
+<v Pablo Martinez Arag&#243;n>Latinoamérica al final tenemos un
+decalaje de tiempo en torno a 7 horas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-6
+00:16:52.527 --> 00:16:54.777
+<v Pablo Martinez Arag&#243;n>aproximadamente,
+que es el que más le costa,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/185-7
+00:16:54.777 --> 00:16:57.377
+<v Pablo Martinez Arag&#243;n>creo que es más o menos en México,
+que son 7 horas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-0
+00:16:57.777 --> 00:17:00.720
+<v Pablo Martinez Arag&#243;n>Con lo cual,
+si tienes una jornada de negocio que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-1
+00:17:00.720 --> 00:17:04.781
+<v Pablo Martinez Arag&#243;n>hacemos más otras 7 horas,
+que es la de o sea la local y luego la de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-2
+00:17:04.781 --> 00:17:08.431
+<v Pablo Martinez Arag&#243;n>negocio. Al final, bueno,
+pues tienes diferentes ejecuciones.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-3
+00:17:08.431 --> 00:17:12.669
+<v Pablo Martinez Arag&#243;n>Por eso un poco el la ejecución la
+intentamos cubrir siempre con esas 2</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-4
+00:17:12.669 --> 00:17:15.553
+<v Pablo Martinez Arag&#243;n>líneas,
+la de negocio y la de calendario natural</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/186-0
+00:17:12.817 --> 00:17:13.057
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/187-5
+00:17:15.553 --> 00:17:16.377
+<v Pablo Martinez Arag&#243;n>del eje local.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/188-0
+00:17:16.657 --> 00:17:16.977
+<v Pablo Martinez Arag&#243;n>Hola.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/190-0
+00:17:17.537 --> 00:17:21.554
+<v Miguel Traspuesto>Vale,
+digamos que eso de la de negocio va a ser</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/190-1
+00:17:21.554 --> 00:17:28.083
+<v Miguel Traspuesto>las 7:00 de la mañana con el huso horario
+de la persona y el cierre de mes es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/189-0
+00:17:23.617 --> 00:17:24.257
+<v Pablo Martinez Arag&#243;n>Correcto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/190-2
+00:17:28.083 --> 00:17:32.017
+<v Miguel Traspuesto>importante para vosotros que sea el día
+10 de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/191-0
+00:17:28.177 --> 00:17:32.899
+<v Pablo Martinez Arag&#243;n>Esa exactamente exactamente exactamente
+igual, exactamente igual.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/191-1
+00:17:32.899 --> 00:17:36.977
+<v Pablo Martinez Arag&#243;n>Tú no la cierras al mes, vale,
+está cerrando el día uno.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/194-0
+00:17:38.497 --> 00:17:41.773
+<v Pablo Martinez Arag&#243;n>Vale, el día uno,
+si tú cierras que es el día anterior,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/192-0
+00:17:40.017 --> 00:17:40.457
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/194-1
+00:17:41.773 --> 00:17:45.868
+<v Pablo Martinez Arag&#243;n>es decir, cubres el día anterior,
+está cerrando el día uno. Es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/194-2
+00:17:45.868 --> 00:17:49.320
+<v Pablo Martinez Arag&#243;n>la ejecución básicamente va siempre
+incrementales diarias.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/193-0
+00:17:49.217 --> 00:17:49.697
+<v Miguel Traspuesto>vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/194-3
+00:17:49.320 --> 00:17:53.708
+<v Pablo Martinez Arag&#243;n>Todo lo que has descargado del eje diario
+me estabas cubriendo el semanal,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/195-0
+00:17:53.377 --> 00:17:58.423
+<v Miguel Traspuesto>Vale, sí, no, pero o sea,
+mi pregunta más si va por me han pasado</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/194-4
+00:17:53.708 --> 00:17:55.697
+<v Pablo Martinez Arag&#243;n>el quincenario y el mensual, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/195-1
+00:17:58.423 --> 00:18:04.922
+<v Miguel Traspuesto>con algunos clientes que ellos consideran
+el cierre de mes, cierre oficial, digamos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/195-2
+00:18:04.922 --> 00:18:09.892
+<v Miguel Traspuesto>de cuentas, historias,
+el día 10 porque dan esos 10 días que más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/195-3
+00:18:09.892 --> 00:18:14.097
+<v Miguel Traspuesto>o menos 2 semanitas, 2 semanitas y media,
+2 semanitas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/196-0
+00:18:14.657 --> 00:18:17.711
+<v Miguel Traspuesto>Para ciertas correcciones o ciertas cosas
+que llegan tarde,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/196-1
+00:18:17.711 --> 00:18:20.255
+<v Miguel Traspuesto>tal y cual que dé tiempo tener un poco de
+margen,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/196-2
+00:18:20.255 --> 00:18:24.123
+<v Miguel Traspuesto>no ser tan estrictos de el día uno
+chapamos mes y el número que salga es el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/196-3
+00:18:24.123 --> 00:18:26.617
+<v Miguel Traspuesto>número del mes.
+Era por si teníais algo similar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-0
+00:18:25.377 --> 00:18:28.170
+<v Pablo Martinez Arag&#243;n>No, además,
+incluso nosotros en apuestas intentamos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-1
+00:18:28.170 --> 00:18:30.856
+<v Pablo Martinez Arag&#243;n>también coger por temas de casuística de
+negocio.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/197-0
+00:18:28.417 --> 00:18:28.697
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-2
+00:18:30.856 --> 00:18:33.757
+<v Pablo Martinez Arag&#243;n>La recarga de datos incluso es un poco
+más. Es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-3
+00:18:33.757 --> 00:18:37.893
+<v Pablo Martinez Arag&#243;n>el día siempre cubrimos un escenario
+siempre a centrar una ventana de tiempo</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-4
+00:18:37.893 --> 00:18:41.653
+<v Pablo Martinez Arag&#243;n>de más de x días a recargar, a recargar.
+Vale, esto lo veremos, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-5
+00:18:41.653 --> 00:18:45.789
+<v Pablo Martinez Arag&#243;n>pero tenéis en cuenta que los volúmenes
+que vamos a manejar a nivel capa gol</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/198-0
+00:18:42.377 --> 00:18:42.737
+<v Miguel Traspuesto>Right.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/199-6
+00:18:45.789 --> 00:18:47.777
+<v Pablo Martinez Arag&#243;n>seguramente en algún eje tradicional.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/200-0
+00:18:48.177 --> 00:18:53.931
+<v Pablo Martinez Arag&#243;n>Sean, lo veremos, siempre los sistemas,
+siempre los tenemos paramelizados para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/200-1
+00:18:53.931 --> 00:18:58.301
+<v Pablo Martinez Arag&#243;n>que carguen siempre de la mejor último
+registro persistido,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/200-2
+00:18:58.301 --> 00:19:02.308
+<v Pablo Martinez Arag&#243;n>le restamos un equis horas,
+días o lo que fuese, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/200-3
+00:19:02.308 --> 00:19:04.857
+<v Pablo Martinez Arag&#243;n>para que la recarga sea más amplia.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/201-0
+00:19:07.697 --> 00:19:11.136
+<v Miguel Traspuesto>Vale,
+aquí sí que es verdad que esto es más de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/201-1
+00:19:11.136 --> 00:19:14.794
+<v Miguel Traspuesto>seguridad,
+que no sé si la persona que va a estar</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/201-2
+00:19:14.794 --> 00:19:20.282
+<v Miguel Traspuesto>más encarada de seguridad está aquí,
+pero lo hablamos el otro día también.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/201-3
+00:19:20.282 --> 00:19:25.697
+<v Miguel Traspuesto>Tiene que ver tanto con seguridad de
+recursos de infraestructuras y como.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/202-0
+00:19:25.817 --> 00:19:31.737
+<v Miguel Traspuesto>Seguridad de los datos en sí que
+tendríamos si tenéis identificado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/203-0
+00:19:35.377 --> 00:19:37.617
+<v Miguel Traspuesto>Por perfiles y por información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/204-0
+00:19:38.657 --> 00:19:42.766
+<v Miguel Traspuesto>¿Qué ve cada persona,
+quién ve qué o hasta qué nivel ve?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/204-1
+00:19:42.766 --> 00:19:46.587
+<v Miguel Traspuesto>Y segundo,
+lo mismo para la cómo tenéis arquitectura</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/204-2
+00:19:46.587 --> 00:19:51.201
+<v Miguel Traspuesto>de la parte de seguridad de acceso a los
+recursos, por ejemplo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/204-3
+00:19:51.201 --> 00:19:56.896
+<v Miguel Traspuesto>el hecho de que nosotros como este nos
+vayamos a ir a la parte de voz para ver</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/204-4
+00:19:56.896 --> 00:19:57.617
+<v Miguel Traspuesto>el código.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/205-0
+00:19:57.857 --> 00:20:02.362
+<v Miguel Traspuesto>Si tenéis ya estandarizado un conjunto de
+permisos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/205-1
+00:20:02.362 --> 00:20:09.205
+<v Miguel Traspuesto>accesos y procesos para llegar allí,
+o cómo funciona también el equipo a nivel</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/205-2
+00:20:09.205 --> 00:20:13.017
+<v Miguel Traspuesto>de sobre código, infraestructura,
+etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/209-0
+00:20:15.017 --> 00:20:20.229
+<v Juan Carlos Basurto Davila>Voy a hablar por la gente de seguridad
+que no está aquí y por la gente de Infra,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/206-0
+00:20:15.577 --> 00:20:16.137
+<v Miguel Traspuesto>I'm doing.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/209-1
+00:20:20.229 --> 00:20:23.574
+<v Juan Carlos Basurto Davila>que tampoco está aquí,
+pero es que hay 3 niveles de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/209-2
+00:20:23.574 --> 00:20:28.271
+<v Juan Carlos Basurto Davila>responsabilidades, digámoslo así,
+uno sobre lo que engloba los grupos de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/209-3
+00:20:28.271 --> 00:20:33.097
+<v Juan Carlos Basurto Davila>recursos y ahorita pensando en Azure
+específicamente, no, entonces Codere.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/213-0
+00:20:34.137 --> 00:20:38.285
+<v Juan Carlos Basurto Davila>Funciona con base a bueno,
+cada proyecto o cada área tiene sus</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/213-1
+00:20:38.285 --> 00:20:42.893
+<v Juan Carlos Basurto Davila>grupos de recursos que están dentro de la
+red corporativa de Ecoadre,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/213-2
+00:20:42.893 --> 00:20:47.633
+<v Juan Carlos Basurto Davila>por lo que pasamos a través de ese
+firewall que ellos configuran ellos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/213-3
+00:20:47.633 --> 00:20:52.110
+<v Juan Carlos Basurto Davila>Quiero decir ciberseguridad,
+no Enrique y Sergio que no están aquí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/213-4
+00:20:52.110 --> 00:20:54.217
+<v Juan Carlos Basurto Davila>Luego otro nivel es casualmente.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/214-0
+00:20:54.617 --> 00:21:00.795
+<v Juan Carlos Basurto Davila>La gestión del IAM que a nivel de Azure,
+claro que como internos nosotros tenemos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/214-1
+00:21:00.795 --> 00:21:05.391
+<v Juan Carlos Basurto Davila>dependiendo del proyecto,
+dependiendo de la de la necesidad,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/214-2
+00:21:05.391 --> 00:21:08.857
+<v Juan Carlos Basurto Davila>pues diferentes niveles de permiso de
+acceso.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/216-0
+00:21:09.897 --> 00:21:15.820
+<v Juan Carlos Basurto Davila>A los recursos y luego el tercero es ya
+entrando data brix y a los datos que eso,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/215-0
+00:21:11.817 --> 00:21:12.057
+<v Miguel Traspuesto>Hmm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/216-1
+00:21:15.820 --> 00:21:19.432
+<v Juan Carlos Basurto Davila>por cierto,
+la segunda que mencioné más políticas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/216-2
+00:21:19.432 --> 00:21:23.188
+<v Juan Carlos Basurto Davila>control de infra,
+digo infra es quien quien maneja,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/216-3
+00:21:23.188 --> 00:21:29.184
+<v Juan Carlos Basurto Davila>quien puede ver qué cosa digo o el cambio
+de la gestión y luego lo que está dentro</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/216-4
+00:21:29.184 --> 00:21:29.617
+<v Juan Carlos Basurto Davila>de la.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/217-0
+00:21:29.737 --> 00:21:35.174
+<v Juan Carlos Basurto Davila>Plataformas de las herramientas,
+como por ejemplo Databricks. Ahí sí,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/217-1
+00:21:35.174 --> 00:21:40.068
+<v Juan Carlos Basurto Davila>el equipo de data tiene control sobre,
+bueno, más que control,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/217-2
+00:21:40.068 --> 00:21:45.971
+<v Juan Carlos Basurto Davila>digámoslo gestión sobre quién accede a
+qué datos, quién puede, por ejemplo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/217-3
+00:21:45.971 --> 00:21:48.457
+<v Juan Carlos Basurto Davila>levantar clusters en Databricks.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/218-0
+00:21:48.697 --> 00:21:52.940
+<v Juan Carlos Basurto Davila>Y incluso en orígenes,
+control y administración del de los SQL</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/218-1
+00:21:52.940 --> 00:21:58.329
+<v Juan Carlos Basurto Davila>Servers y lo mismo pasa con el Power BI,
+que finalmente es donde se presenta la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/218-2
+00:21:58.329 --> 00:21:59.137
+<v Juan Carlos Basurto Davila>información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/219-0
+00:22:00.057 --> 00:22:04.727
+<v Miguel Traspuesto>Vale, y respecto a la parte de datos,
+bueno, en verdad, o sea, en los 3 vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/219-1
+00:22:04.727 --> 00:22:09.278
+<v Miguel Traspuesto>pero respecto de la parte de datos,
+el hecho de saber quién puede ver qué o</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/219-2
+00:22:09.278 --> 00:22:14.068
+<v Miguel Traspuesto>quién puede hacer qué con los datos lo
+tenéis documentado o es algo que hay que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/219-3
+00:22:14.068 --> 00:22:18.679
+<v Miguel Traspuesto>ir a ver al el código en sí para saber
+qué grupos de personas o qué personas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/219-4
+00:22:18.679 --> 00:22:19.697
+<v Miguel Traspuesto>pueden hacer qué.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/220-0
+00:22:19.937 --> 00:22:21.017
+<v Miguel Traspuesto>¿O ver qué?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/222-0
+00:22:21.857 --> 00:22:25.913
+<v Juan Carlos Basurto Davila>Bueno, en Databricks,
+como todavía no estamos explotando en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/222-1
+00:22:25.913 --> 00:22:30.306
+<v Juan Carlos Basurto Davila>producción, esto no tenemos,
+no estamos finalizando el proyecto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/222-2
+00:22:30.306 --> 00:22:35.917
+<v Juan Carlos Basurto Davila>No hay esa definición todavía porque la
+idea era que eventualmente esto reemplace,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/221-0
+00:22:31.737 --> 00:22:32.017
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/222-3
+00:22:35.917 --> 00:22:39.229
+<v Juan Carlos Basurto Davila>no el cubo,
+pero ahora resulta que lo va a hacer</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/222-4
+00:22:39.229 --> 00:22:43.217
+<v Juan Carlos Basurto Davila>Google, no para la parte de del cubo,
+ahí sí que hay otro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/224-0
+00:22:43.657 --> 00:22:49.450
+<v Juan Carlos Basurto Davila>Asís que lo conocemos Pablo, de que claro,
+se lleva una gestión de quién puede</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/224-1
+00:22:49.450 --> 00:22:54.510
+<v Juan Carlos Basurto Davila>acceder y quién no. Y ahí, pues claro,
+va a depender de los equipos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/224-2
+00:22:54.510 --> 00:22:59.570
+<v Juan Carlos Basurto Davila>que si es equipo de latam,
+que si es equipo de no sé, de del online,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/224-3
+00:22:59.570 --> 00:23:02.577
+<v Juan Carlos Basurto Davila>de no de muchos, muchos tipos de equipos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/223-0
+00:23:00.857 --> 00:23:01.177
+<v Miguel Traspuesto>Y.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-0
+00:23:02.697 --> 00:23:06.140
+<v Juan Carlos Basurto Davila>Y luego también están los informes que
+los informes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-1
+00:23:06.140 --> 00:23:10.817
+<v Juan Carlos Basurto Davila>Eso ya se manejan fuera de bueno,
+en el modelo semántico finalmente que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-2
+00:23:10.817 --> 00:23:14.324
+<v Juan Carlos Basurto Davila>está publicado en Power BI,
+que eso es otra historia,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-3
+00:23:14.324 --> 00:23:18.092
+<v Juan Carlos Basurto Davila>pero a los datos, a los datos,
+incluso todas estas capas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-4
+00:23:18.092 --> 00:23:23.483
+<v Juan Carlos Basurto Davila>pues eso sí que hay control sobre sobre
+quién lo hace y diría un poco más cerrado,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/225-0
+00:23:22.137 --> 00:23:22.537
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/226-5
+00:23:23.483 --> 00:23:25.497
+<v Juan Carlos Basurto Davila>porque aquí hablando por Pablo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/228-0
+00:23:25.817 --> 00:23:30.851
+<v Juan Carlos Basurto Davila>Los paquetes sí que no todo el mundo
+puede ver qué es lo que hay o cómo se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/228-1
+00:23:30.851 --> 00:23:35.281
+<v Juan Carlos Basurto Davila>transforman esos datos. Aquí, Pablo,
+si estoy hablando, si estoy,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/227-0
+00:23:32.937 --> 00:23:34.857
+<v Miguel Traspuesto>Vale, y eso.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/228-2
+00:23:35.281 --> 00:23:37.697
+<v Juan Carlos Basurto Davila>estoy equivocado en algo, corrígeme.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-0
+00:23:39.897 --> 00:23:43.212
+<v Pablo Martinez Arag&#243;n>A ver, esto, Miguel,
+te cuento en la parte analítica,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-1
+00:23:43.212 --> 00:23:45.974
+<v Pablo Martinez Arag&#243;n>voy para el final, vale,
+la parte analítica,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-2
+00:23:45.974 --> 00:23:49.964
+<v Pablo Martinez Arag&#243;n>dado la autoría de Sox,
+si esto tiene que ser exactamente igual,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-3
+00:23:49.964 --> 00:23:52.849
+<v Pablo Martinez Arag&#243;n>vale,
+tenemos un grupo de seguridad en la casa</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-4
+00:23:52.849 --> 00:23:57.760
+<v Pablo Martinez Arag&#243;n>donde tenemos todo el pool de miembros
+que pueden acceder a la parte analítica,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/229-5
+00:23:57.760 --> 00:23:59.417
+<v Pablo Martinez Arag&#243;n>vale, con lo cual al final.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/230-0
+00:24:00.137 --> 00:24:02.885
+<v Pablo Martinez Arag&#243;n>Deberíamos y se debe mantener el mismo
+escenario,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/230-1
+00:24:02.885 --> 00:24:06.017
+<v Pablo Martinez Arag&#243;n>porque la gestión de altas y bajas se
+hace sobre seguro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/232-0
+00:24:07.097 --> 00:24:09.017
+<v Pablo Martinez Arag&#243;n>Y el control de la autoría es asesores.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/233-0
+00:24:10.297 --> 00:24:13.342
+<v Pablo Martinez Arag&#243;n>Luego tenemos esos a nivel de consumo.
+Luego,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/233-1
+00:24:13.342 --> 00:24:16.321
+<v Pablo Martinez Arag&#243;n>a nivel de administradores de la
+plataforma,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/233-2
+00:24:16.321 --> 00:24:20.491
+<v Pablo Martinez Arag&#243;n>nos pasa lo mismo dentro de la parte de
+los recursos de Azure.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/233-3
+00:24:20.491 --> 00:24:25.588
+<v Pablo Martinez Arag&#243;n>Este es un recurso como tal. Vale,
+hay enganchados administradores de ese de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/233-4
+00:24:25.588 --> 00:24:29.097
+<v Pablo Martinez Arag&#243;n>ese recurso. Vale,
+son los que gestiono básicamente.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/234-0
+00:24:29.977 --> 00:24:33.489
+<v Pablo Martinez Arag&#243;n>La operativa,
+los despliegues dentro de la falta</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/234-1
+00:24:33.489 --> 00:24:35.137
+<v Pablo Martinez Arag&#243;n>analítica, vale, bueno.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-0
+00:24:36.857 --> 00:24:39.440
+<v Pablo Martinez Arag&#243;n>Entonces,
+siempre tenemos un grupo de seguridad,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-1
+00:24:39.440 --> 00:24:41.917
+<v Pablo Martinez Arag&#243;n>vale,
+y así controlamos las altas y las bajas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/235-0
+00:24:39.657 --> 00:24:40.017
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-2
+00:24:41.917 --> 00:24:44.341
+<v Pablo Martinez Arag&#243;n>Vale,
+todo eso tiene que ser siempre mediante</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-3
+00:24:44.341 --> 00:24:48.452
+<v Pablo Martinez Arag&#243;n>un ticket, una evidencia de altas,
+bajas y modificación. Vale, altas y bajas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-4
+00:24:48.452 --> 00:24:51.510
+<v Pablo Martinez Arag&#243;n>modificaciones no,
+porque no tiene sentido altas y bajas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-5
+00:24:51.510 --> 00:24:54.039
+<v Pablo Martinez Arag&#243;n>Vale,
+entonces es la forma de actuar y luego se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/236-6
+00:24:54.039 --> 00:24:55.937
+<v Pablo Martinez Arag&#243;n>hace una siempre una auditoría cada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/237-0
+00:24:56.297 --> 00:25:01.768
+<v Pablo Martinez Arag&#243;n>6 meses si mal recuerdo sobre estos
+grupos de seguridad que pertenecen a este</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/237-1
+00:25:01.768 --> 00:25:05.695
+<v Pablo Martinez Arag&#243;n>recurso. Vale,
+eso es la parte de analítica en la parte</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/237-2
+00:25:05.695 --> 00:25:10.114
+<v Pablo Martinez Arag&#243;n>de los procesos. Vale,
+actualmente solamente el equipo de data</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/237-3
+00:25:10.114 --> 00:25:14.392
+<v Pablo Martinez Arag&#243;n>ese que gobierna junto también un poco el
+equipo de soporte,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/237-4
+00:25:14.392 --> 00:25:16.777
+<v Pablo Martinez Arag&#243;n>no porque tiene que dar soporte a.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/238-0
+00:25:17.257 --> 00:25:21.640
+<v Pablo Martinez Arag&#243;n>La ejecución de procesos y mantenimiento
+de procesos vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/238-1
+00:25:21.640 --> 00:25:25.948
+<v Pablo Martinez Arag&#243;n>no tiene operativas sobre sobreescribir o
+mantener datos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/238-2
+00:25:25.948 --> 00:25:31.445
+<v Pablo Martinez Arag&#243;n>sino solamente ejecución y en algún caso
+si es necesario se le podía dar,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/238-3
+00:25:31.445 --> 00:25:34.937
+<v Pablo Martinez Arag&#243;n>pero se distinguen 2 personas dentro del
+host.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/239-0
+00:25:36.057 --> 00:25:41.391
+<v Pablo Martinez Arag&#243;n>Que puedan tener procesos de la
+administración vale sobre eje de procesos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/239-1
+00:25:41.391 --> 00:25:46.220
+<v Pablo Martinez Arag&#243;n>o de la capa de procesamiento de
+cyberstaging, vale técnica. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/239-2
+00:25:46.220 --> 00:25:51.987
+<v Pablo Martinez Arag&#243;n>porque la capa está en la parte de abajo
+que también tenemos a nivel nominativo</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/239-3
+00:25:51.987 --> 00:25:57.177
+<v Pablo Martinez Arag&#243;n>SQL, no con usuarios de dominio,
+sino con usuarios de SQL Server. vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/240-0
+00:25:57.497 --> 00:26:02.393
+<v Pablo Martinez Arag&#243;n>Que son los de la ejecución de los
+servicios dentro de la de los procesos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/240-1
+00:26:02.393 --> 00:26:07.811
+<v Pablo Martinez Arag&#243;n>vale, o sea, para poder escribir, borrar,
+regenerar estructura de datos, etcétera,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/240-2
+00:26:07.811 --> 00:26:08.137
+<v Pablo Martinez Arag&#243;n>vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/241-0
+00:26:09.457 --> 00:26:12.771
+<v Pablo Martinez Arag&#243;n>Entonces,
+aquí hay un coto en que el soporte tendrá</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/241-1
+00:26:12.771 --> 00:26:17.360
+<v Pablo Martinez Arag&#243;n>que tener un servicio de un cometido de
+mantenimiento, infraestructura,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/241-2
+00:26:17.360 --> 00:26:20.610
+<v Pablo Martinez Arag&#243;n>un comité mayor de administrar los
+recursos, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/241-3
+00:26:20.610 --> 00:26:25.390
+<v Pablo Martinez Arag&#243;n>y la capa de equipo data tiene esa
+capacidad de poder gestionar a nivel de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/241-4
+00:26:25.390 --> 00:26:28.577
+<v Pablo Martinez Arag&#243;n>la administración la parte del de la
+información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/242-0
+00:26:28.857 --> 00:26:30.377
+<v Pablo Martinez Arag&#243;n>¿Vale, y los pipelines, vale?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/243-0
+00:26:31.577 --> 00:26:32.177
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/245-0
+00:26:31.977 --> 00:26:37.097
+<v Pablo Martinez Arag&#243;n>¿Qué más? Y luego toda parte de, dime.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/244-0
+00:26:34.377 --> 00:26:35.977
+<v Miguel Traspuesto>¿Y tenéis, tenéis por ahí ese?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/248-0
+00:26:36.937 --> 00:26:40.583
+<v Miguel Traspuesto>Pablo,
+tenéis listado en un Excel o en una lista</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/248-1
+00:26:40.583 --> 00:26:44.751
+<v Miguel Traspuesto>de SharePoint o lo que sea.
+Ese rol de administrador de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/248-2
+00:26:44.751 --> 00:26:49.067
+<v Miguel Traspuesto>infraestructura,
+rol de administrador de los pipelines de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/248-3
+00:26:49.067 --> 00:26:53.681
+<v Miguel Traspuesto>la parte de data, etcétera.
+¿Un como listado de errores y una</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/246-0
+00:26:51.417 --> 00:26:51.977
+<v Pablo Martinez Arag&#243;n>Mm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/248-4
+00:26:53.681 --> 00:26:56.137
+<v Miguel Traspuesto>descripción o un puede hacer qué?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/247-0
+00:26:56.297 --> 00:26:56.777
+<v Pablo Martinez Arag&#243;n>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/249-0
+00:26:56.457 --> 00:26:59.678
+<v Miguel Traspuesto>Y luego, en última instancia,
+aún responsable de la infraestructura</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/250-0
+00:26:57.977 --> 00:27:03.137
+<v Pablo Martinez Arag&#243;n>No, pero lo, pero lo creamos si quieres,
+no, a día de hoy no, no sé cuándo de nada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/249-1
+00:26:59.678 --> 00:27:00.057
+<v Miguel Traspuesto>persona.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-0
+00:27:02.217 --> 00:27:04.743
+<v Miguel Traspuesto>Nos vendría bien,
+nos vendría bien o en algún momento</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-1
+00:27:04.743 --> 00:27:08.112
+<v Miguel Traspuesto>revisarlo, mirar uno a uno, no,
+que esto es lo que tenéis para intentar</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-2
+00:27:08.112 --> 00:27:11.902
+<v Miguel Traspuesto>lógicamente la parte de infraestructura
+azure, pues no vamos a tocar mucha cosa,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-3
+00:27:11.902 --> 00:27:15.551
+<v Miguel Traspuesto>pero puede que les venga bien al equipo
+de infraestructura para que repliquen</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-4
+00:27:15.551 --> 00:27:19.154
+<v Miguel Traspuesto>algo similar y que os sea cómodo en
+infraestructura Google y tengáis vuestro</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/252-5
+00:27:19.154 --> 00:27:22.897
+<v Miguel Traspuesto>responsable de infraestructura Google,
+vuestro responsable de Google, etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/251-0
+00:27:20.057 --> 00:27:20.457
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/254-0
+00:27:23.577 --> 00:27:26.770
+<v Miguel Traspuesto>Y si bitcoin al final va a ser el la
+herramienta final,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/254-1
+00:27:26.770 --> 00:27:31.104
+<v Miguel Traspuesto>pues esa estructura de permisos sobre
+bitcoin y que debe tener el equipo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/254-2
+00:27:31.104 --> 00:27:33.785
+<v Miguel Traspuesto>data,
+pues tenerle también lo más fiel posible</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/254-3
+00:27:33.785 --> 00:27:34.697
+<v Miguel Traspuesto>a lo que tenéis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/253-0
+00:27:35.577 --> 00:27:36.057
+<v Pablo Martinez Arag&#243;n>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/255-0
+00:27:35.817 --> 00:27:39.297
+<v Miguel Traspuesto>O proponeros mejoras si consideramos que
+hay alguna mejora también, claro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/256-0
+00:27:39.337 --> 00:27:41.823
+<v Pablo Martinez Arag&#243;n>Claro,
+actualmente de todos los detalles es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/256-1
+00:27:41.823 --> 00:27:44.365
+<v Pablo Martinez Arag&#243;n>diferente.
+Lo hemos concebido como grupos de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/256-2
+00:27:44.365 --> 00:27:48.377
+<v Pablo Martinez Arag&#243;n>seguridad en base a permisos dentro de la
+gestión del catálogo. ¿Vale?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-0
+00:27:49.777 --> 00:27:53.196
+<v Pablo Martinez Arag&#243;n>¿Y que son al final el grupo de seguridad?
+O sea, es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-1
+00:27:53.196 --> 00:27:57.469
+<v Pablo Martinez Arag&#243;n>tú sientes un equipo de desarrolladores,
+pues ya tenemos que a un grupo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-2
+00:27:57.469 --> 00:28:00.603
+<v Pablo Martinez Arag&#243;n>seguridad por cada Workspace creado en
+Databrix, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-3
+00:28:00.603 --> 00:28:04.991
+<v Pablo Martinez Arag&#243;n>donde se le dan permisos en la capa en el
+Workspace de desarrollo para hacer</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-4
+00:28:04.991 --> 00:28:09.207
+<v Pablo Martinez Arag&#243;n>desarrollo. Vale, en la capa de calidad,
+así como está en otros grupos de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/257-5
+00:28:09.207 --> 00:28:09.777
+<v Pablo Martinez Arag&#243;n>seguridad.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/258-0
+00:28:09.857 --> 00:28:14.614
+<v Pablo Martinez Arag&#243;n>Que es a nivel de pruebas testerita que
+tienen a su cometido y en productivo más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/258-1
+00:28:14.614 --> 00:28:15.377
+<v Pablo Martinez Arag&#243;n>grande pagol.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-0
+00:28:16.617 --> 00:28:19.913
+<v Pablo Martinez Arag&#243;n>Estará soporte,
+vale como tal para revisar el eje de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-1
+00:28:19.913 --> 00:28:23.272
+<v Pablo Martinez Arag&#243;n>procesos. Obviamente,
+siempre arriba está como eje de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-2
+00:28:23.272 --> 00:28:26.817
+<v Pablo Martinez Arag&#243;n>administradores,
+pues los owners y los infraestructuras.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-3
+00:28:26.817 --> 00:28:30.735
+<v Pablo Martinez Arag&#243;n>Vale, eso es algo lógico.
+Y luego tenemos una capacidad de web</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-4
+00:28:30.735 --> 00:28:34.715
+<v Pablo Martinez Arag&#243;n>específico de consumo,
+que es lo que antes hablaba Juan Carlos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/260-5
+00:28:34.715 --> 00:28:35.337
+<v Pablo Martinez Arag&#243;n>vale aquí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/259-0
+00:28:35.377 --> 00:28:35.857
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-0
+00:28:35.497 --> 00:28:40.572
+<v Pablo Martinez Arag&#243;n>Los el rol de momento se ha tenido porque
+si viera que la capa consumo aquí se va a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-1
+00:28:40.572 --> 00:28:43.231
+<v Pablo Martinez Arag&#243;n>dividir en 2 ejes. Vale,
+Power Bay tiene 2,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-2
+00:28:43.231 --> 00:28:47.339
+<v Pablo Martinez Arag&#243;n>le vamos a dar 2 sabores,
+sabor de aquel conjunto de atas que es un</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-3
+00:28:47.339 --> 00:28:50.904
+<v Pablo Martinez Arag&#243;n>pequeño y que podemos generar un modelo
+solántico pequeño,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-4
+00:28:50.904 --> 00:28:53.925
+<v Pablo Martinez Arag&#243;n>importable y que es un refresco
+programado. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/261-5
+00:28:53.925 --> 00:28:58.457
+<v Pablo Martinez Arag&#243;n>con lo cual al final ahí seguramente la
+capa de seguridad será a nivel de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/262-0
+00:28:58.857 --> 00:29:04.367
+<v Pablo Martinez Arag&#243;n>Rol dentro de ese modelo semántico y
+aquellos que realmente son con sus, o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/262-1
+00:29:04.367 --> 00:29:07.879
+<v Pablo Martinez Arag&#243;n>el ámbito de consumo de datos es muy
+grande. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/262-2
+00:29:07.879 --> 00:29:13.458
+<v Pablo Martinez Arag&#243;n>se dan consumo directamente conectados
+con un serverless o aparte de Google será</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/262-3
+00:29:13.458 --> 00:29:17.177
+<v Pablo Martinez Arag&#243;n>diferente, pero bueno,
+será delegado a esa seguridad,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/262-4
+00:29:17.177 --> 00:29:18.417
+<v Pablo Martinez Arag&#243;n>vale a la capa de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/264-0
+00:29:18.777 --> 00:29:21.806
+<v Pablo Martinez Arag&#243;n>De consumo,
+creando grupos de seguridades y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/264-1
+00:29:21.806 --> 00:29:25.731
+<v Pablo Martinez Arag&#243;n>consumidores en base a, pues eso,
+a catálogos. Es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/264-2
+00:29:25.731 --> 00:29:31.308
+<v Pablo Martinez Arag&#243;n>aquí la gobernanza del dato se va a tener
+que mantener. Vale, porque obviamente,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/263-0
+00:29:28.297 --> 00:29:28.617
+<v Miguel Traspuesto>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/264-3
+00:29:31.308 --> 00:29:36.885
+<v Pablo Martinez Arag&#243;n>el lunes de datos de retail apuestas va a
+ser un equipo de retail en la parte de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/264-4
+00:29:36.885 --> 00:29:39.777
+<v Pablo Martinez Arag&#243;n>Latinoamérica, Panamá será otro, es decir.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/266-0
+00:29:39.977 --> 00:29:46.587
+<v Pablo Martinez Arag&#243;n>Cada uno tenga su gobernanza y su y ahora
+también elementos de una persona pueda</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/266-1
+00:29:46.587 --> 00:29:51.891
+<v Pablo Martinez Arag&#243;n>ver toda la información. Vale,
+entonces tenemos que ser un poco,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/266-2
+00:29:51.891 --> 00:29:58.337
+<v Pablo Martinez Arag&#243;n>tenemos que mantener esa línea de de
+gobierno, vale, en base a la información.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/265-0
+00:29:55.257 --> 00:29:55.697
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/268-0
+00:30:00.057 --> 00:30:02.765
+<v Miguel Traspuesto>Vale, sí,
+por eso te digo que si tenemos la si la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/268-1
+00:30:02.765 --> 00:30:06.611
+<v Miguel Traspuesto>tenemos la mayor cantidad de
+documentación posible relacionada a esto,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/268-2
+00:30:06.611 --> 00:30:10.457
+<v Miguel Traspuesto>nos va a ser más fácil entenderla para
+poder replicarla dentro de GPP.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/267-0
+00:30:11.497 --> 00:30:11.817
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/269-0
+00:30:11.577 --> 00:30:14.097
+<v Miguel Traspuesto>Vale, entendido.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/270-0
+00:30:15.217 --> 00:30:20.704
+<v Miguel Traspuesto>Respecto a temas de infraestructura
+dentro de Azure, bueno, primera pregunta,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/270-1
+00:30:20.704 --> 00:30:26.262
+<v Miguel Traspuesto>entiendo que usaréis Azure Devox como
+gestor, repositorios, tareas, proyectos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/270-2
+00:30:26.262 --> 00:30:31.257
+<v Miguel Traspuesto>pipelines, despliegue, etcétera.
+¿O estáis fuera de la parte de Devox?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/271-0
+00:30:31.897 --> 00:30:36.279
+<v Juan Carlos Basurto Davila>Hemos sí, ¿qué pasa? Bueno,
+esto creo que competiría más,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/271-1
+00:30:36.279 --> 00:30:41.417
+<v Juan Carlos Basurto Davila>no sé si a infraestructura,
+pero en principio mantendríamos de voz.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/272-0
+00:30:42.617 --> 00:30:43.097
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/274-0
+00:30:44.057 --> 00:30:48.851
+<v Miguel Traspuesto>Vale, en algún momento, por supuesto,
+habrá que dar de alta un proyecto de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/274-1
+00:30:48.851 --> 00:30:52.750
+<v Miguel Traspuesto>azules de box con toda esta parte.
+No sé si tenéis separado,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/274-2
+00:30:52.750 --> 00:30:56.330
+<v Miguel Traspuesto>que imagino que sí,
+código de infraestructura de código</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/274-3
+00:30:56.330 --> 00:30:57.097
+<v Miguel Traspuesto>funcional o.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/275-0
+00:30:58.137 --> 00:31:02.549
+<v Miguel Traspuesto>Si tenéis separado por proyecto,
+si tenéis un monolito, no sé muy bien,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/275-1
+00:31:02.549 --> 00:31:05.858
+<v Miguel Traspuesto>uno si lo conocéis,
+que no sé si estará aquí el de la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/275-2
+00:31:05.858 --> 00:31:07.697
+<v Miguel Traspuesto>estructura y 2 como lo tenéis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/277-0
+00:31:12.857 --> 00:31:16.159
+<v Pablo Martinez Arag&#243;n>Pues a ver, Miguel, aquí,
+aparte de infraestructura,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/277-1
+00:31:16.159 --> 00:31:20.270
+<v Pablo Martinez Arag&#243;n>no lo sé porque no desconozco muy bien
+cómo se han hecho el clic.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/276-0
+00:31:17.257 --> 00:31:17.497
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/277-2
+00:31:20.270 --> 00:31:24.257
+<v Pablo Martinez Arag&#243;n>Si son en la parte de lata,
+sí tenemos proyecto donde al final.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/279-0
+00:31:25.497 --> 00:31:29.283
+<v Pablo Martinez Arag&#243;n>Pues es esto generar nuestro equipo
+dentro de ese proyecto. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/279-1
+00:31:29.283 --> 00:31:33.930
+<v Pablo Martinez Arag&#243;n>cada hay otros grupos de seguridad que
+van relacionados también un poco a lo que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/279-2
+00:31:33.930 --> 00:31:37.773
+<v Pablo Martinez Arag&#243;n>te contaba es con Data Bricks. Vale,
+porque la persona que entra a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/279-3
+00:31:37.773 --> 00:31:42.248
+<v Pablo Martinez Arag&#243;n>desarrollador sí que ya tiene un dentro
+de ese proyecto, dentro de Developer,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/279-4
+00:31:42.248 --> 00:31:44.657
+<v Pablo Martinez Arag&#243;n>va a caer automáticamente. Vale, entonces.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/281-0
+00:31:44.737 --> 00:31:49.553
+<v Pablo Martinez Arag&#243;n>Hay cierta relación también del grupo de
+seguridad con la parte de la voz. Vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/281-1
+00:31:49.553 --> 00:31:54.131
+<v Pablo Martinez Arag&#243;n>ahora los aprobadores, obviamente,
+porque sabes que al final el lujo decirle</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/280-0
+00:31:53.817 --> 00:31:54.097
+<v Miguel Traspuesto>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/281-2
+00:31:54.131 --> 00:31:59.185
+<v Pablo Martinez Arag&#243;n>tiene que tener aprobador. Y bueno, no sé,
+al final es una cuestión de gestionar los</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/281-3
+00:31:59.185 --> 00:32:01.920
+<v Pablo Martinez Arag&#243;n>equipos dentro de la parte del proyecto
+data,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/281-4
+00:32:01.920 --> 00:32:04.417
+<v Pablo Martinez Arag&#243;n>que aquí es más el ecosistema de pairines.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/285-0
+00:32:04.537 --> 00:32:08.288
+<v Pablo Martinez Arag&#243;n>Vale, y despliegues, vale,
+y el equipo de Infras no tengo ni idea</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/282-0
+00:32:06.457 --> 00:32:06.937
+<v Miguel Traspuesto>Perfect.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/285-1
+00:32:08.288 --> 00:32:12.664
+<v Pablo Martinez Arag&#243;n>aquí no te puedo decir porque no eso
+habría que hablarlo con Miguel Ángel si</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/283-0
+00:32:09.737 --> 00:32:10.297
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/285-2
+00:32:12.664 --> 00:32:16.473
+<v Pablo Martinez Arag&#243;n>realmente tienen ellos su entorno propio,
+su entorno propio, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/285-3
+00:32:16.473 --> 00:32:20.906
+<v Pablo Martinez Arag&#243;n>o pues sea otra organización o quieren
+reutilizar el nuestro vale como eje de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/285-4
+00:32:20.906 --> 00:32:24.657
+<v Pablo Martinez Arag&#243;n>proyecto y se crea un proyecto para la
+parte de la estructura de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/286-0
+00:32:24.857 --> 00:32:28.617
+<v Pablo Martinez Arag&#243;n>De Google y ya está,
+pero aquí esto es más, una pregunta a mí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/284-0
+00:32:26.497 --> 00:32:27.057
+<v Miguel Traspuesto>Mm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/288-0
+00:32:29.657 --> 00:32:34.905
+<v Miguel Traspuesto>Sí, vale, bueno,
+pues voy a ya lo tocaremos cuando llegue,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/288-1
+00:32:34.905 --> 00:32:41.665
+<v Miguel Traspuesto>cuando nos juntemos con él. Vale,
+dentro de entiendo que tampoco lo tendrás</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/287-0
+00:32:35.497 --> 00:32:35.777
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/288-2
+00:32:41.665 --> 00:32:47.713
+<v Miguel Traspuesto>controlado igual tú sí, Juan Carlos,
+la parte de gestión de costes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/288-3
+00:32:47.713 --> 00:32:50.737
+<v Miguel Traspuesto>de poder tener bien atomizado los.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/290-0
+00:32:50.857 --> 00:32:55.102
+<v Miguel Traspuesto>¿Qué partes de la infraestructura genera,
+qué costes? ¿Hasta qué punto?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/290-1
+00:32:55.102 --> 00:32:59.759
+<v Miguel Traspuesto>Desconozco cómo se hace en Azure porque
+nunca me ha tocado hacer los en Azure,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/289-0
+00:32:58.897 --> 00:32:59.257
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/290-2
+00:32:59.759 --> 00:33:04.063
+<v Miguel Traspuesto>pero hasta qué punto llegáis en el
+control de costes de toda la parte de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/290-3
+00:33:04.063 --> 00:33:04.417
+<v Miguel Traspuesto>Azure.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/291-0
+00:33:05.977 --> 00:33:10.710
+<v Juan Carlos Basurto Davila>Bueno, aparte del control que se tiene,
+porque Databricks, bueno,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/291-1
+00:33:10.710 --> 00:33:16.017
+<v Juan Carlos Basurto Davila>pensando en Databricks de momento,
+no solamente hablando por Databricks y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/291-2
+00:33:16.017 --> 00:33:20.606
+<v Juan Carlos Basurto Davila>Gasure. Por un lado,
+Databricks te da en el management console,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/291-3
+00:33:20.606 --> 00:33:23.977
+<v Juan Carlos Basurto Davila>te da un, digamos,
+un breakdown de los costes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/293-0
+00:33:25.457 --> 00:33:29.030
+<v Juan Carlos Basurto Davila>¿Que tienes por workspace?
+Pero además de eso,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/293-1
+00:33:29.030 --> 00:33:35.340
+<v Juan Carlos Basurto Davila>también tenemos informes que nos facilita
+infraestructura de cuánto por recurso se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/293-2
+00:33:35.340 --> 00:33:36.937
+<v Juan Carlos Basurto Davila>gasta a nivel diario.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/294-0
+00:33:38.217 --> 00:33:39.097
+<v Juan Carlos Basurto Davila>Entonces.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/295-0
+00:33:38.777 --> 00:33:43.766
+<v Miguel Traspuesto>Por recurso de infraestructura, vale,
+o sea, podríais llegar ahora mismo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/295-1
+00:33:43.766 --> 00:33:47.204
+<v Miguel Traspuesto>Lo que tenéis es que podríais llegar,
+por ejemplo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/295-2
+00:33:47.204 --> 00:33:50.777
+<v Miguel Traspuesto>a cuánto ha sido el coste de acceso a los
+datos. de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/296-0
+00:33:52.857 --> 00:33:54.817
+<v Miguel Traspuesto>De una tabla concreta de la capa gold.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/297-0
+00:33:57.257 --> 00:33:58.737
+<v Miguel Traspuesto>O no llega tan fino.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/299-0
+00:34:01.817 --> 00:34:06.407
+<v Juan Carlos Basurto Davila>Y lo que pasa es que para acceder a los
+datos tienes 2 componentes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/299-1
+00:34:06.407 --> 00:34:11.942
+<v Juan Carlos Basurto Davila>uno que es la ejecución del cluster o del
+SQL Warehouse y el otro es el tiempo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/299-2
+00:34:11.942 --> 00:34:13.697
+<v Juan Carlos Basurto Davila>almacenamiento que cuesta.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/298-0
+00:34:14.377 --> 00:34:14.857
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/300-0
+00:34:14.457 --> 00:34:17.543
+<v Juan Carlos Basurto Davila>Por no,
+entonces digamos que lo podríamos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/300-1
+00:34:17.543 --> 00:34:21.217
+<v Juan Carlos Basurto Davila>calcular,
+pero más pesado está para nosotros y la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/300-2
+00:34:21.217 --> 00:34:25.773
+<v Juan Carlos Basurto Davila>razón por la cual estamos aquí nosotros
+es porque ese tiempo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/300-3
+00:34:25.773 --> 00:34:30.697
+<v Juan Carlos Basurto Davila>ese costo del tiempo de que el cluster
+esté levantado, es costoso.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/301-0
+00:34:31.897 --> 00:34:36.191
+<v Juan Carlos Basurto Davila>Porque esto viene por los costos data
+brix como tal,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/301-1
+00:34:36.191 --> 00:34:41.457
+<v Juan Carlos Basurto Davila>mucho más que los datos per se que
+almacenamiento, quiero decir.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/303-0
+00:34:42.457 --> 00:34:45.077
+<v Miguel Traspuesto>Sí,
+pero es la pregunta no iba más por el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/303-1
+00:34:45.077 --> 00:34:49.320
+<v Miguel Traspuesto>hecho de que es más costoso,
+es más por el hecho de la granularidad</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/303-2
+00:34:49.320 --> 00:34:52.377
+<v Miguel Traspuesto>que tenéis de poder hacer el costo de las
+cosas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/302-0
+00:34:49.857 --> 00:34:50.217
+<v Juan Carlos Basurto Davila>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/305-0
+00:34:54.697 --> 00:34:59.505
+<v Miguel Traspuesto>Porque yo me imagino que al final data
+brix no dejará de ser una instancia</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/305-1
+00:34:59.505 --> 00:35:02.966
+<v Miguel Traspuesto>levantada 247.
+Por eso el tiempo de que además no sea</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/304-0
+00:35:02.617 --> 00:35:03.017
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/305-2
+00:35:02.966 --> 00:35:07.005
+<v Miguel Traspuesto>una instancia pequeña.
+Por eso el tiempo de tener levantada al</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/305-3
+00:35:07.005 --> 00:35:12.005
+<v Miguel Traspuesto>final es lo que más costes generará y por
+eso una solución que es serverless,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/305-4
+00:35:12.005 --> 00:35:14.377
+<v Miguel Traspuesto>como puede ser BigQuery, por ejemplo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/308-0
+00:35:15.097 --> 00:35:19.695
+<v Miguel Traspuesto>Que al final es pago por uso,
+puede que sea más interesante, pero o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/306-0
+00:35:19.177 --> 00:35:19.657
+<v Juan Carlos Basurto Davila>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/308-1
+00:35:19.695 --> 00:35:23.033
+<v Miguel Traspuesto>no iba por ahí mi pregunta,
+eso mi pregunta era más,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/307-0
+00:35:21.497 --> 00:35:21.977
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/308-2
+00:35:23.033 --> 00:35:26.057
+<v Miguel Traspuesto>eso granularidad de acceso a reportes de
+coste.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/310-0
+00:35:26.457 --> 00:35:31.745
+<v Juan Carlos Basurto Davila>Aquí yo quisiera también, ,
+no sé si Ana Belén, que veo que ha vuelto,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/310-1
+00:35:31.745 --> 00:35:36.363
+<v Juan Carlos Basurto Davila>también quiere mencionar algo, nos estás,
+está ahí Ana Belén,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/309-0
+00:35:34.137 --> 00:35:34.377
+<v Miguel Traspuesto>Really?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/310-2
+00:35:36.363 --> 00:35:42.173
+<v Juan Carlos Basurto Davila>pero es que esto igual y para plataforma
+es algo que entiendo que te gustaría</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/310-3
+00:35:42.173 --> 00:35:43.737
+<v Juan Carlos Basurto Davila>verlo, no también el.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/311-0
+00:35:42.617 --> 00:35:45.945
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí, claro,
+aquí tenemos que ver junto con</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/311-1
+00:35:45.945 --> 00:35:52.125
+<v Ana Bel&#233;n de la Morena &#193;lvarez>infraestructura el enfoque Finops vale
+que se va a plantear en la Landinson y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/311-2
+00:35:52.125 --> 00:35:58.306
+<v Ana Bel&#233;n de la Morena &#193;lvarez>qué parte de ese Finops podemos consumir
+desde la parte de data para saber la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/311-3
+00:35:58.306 --> 00:36:03.377
+<v Ana Bel&#233;n de la Morena &#193;lvarez>granularidad de a nivel a máximo nivel de
+granularidad posible.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/313-0
+00:36:03.577 --> 00:36:07.819
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Los costes que están suponiendo en los
+procesos en la plataforma Google,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/313-1
+00:36:07.819 --> 00:36:10.666
+<v Ana Bel&#233;n de la Morena &#193;lvarez>entre otras cosas porque ya salió en el
+kickoff,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/313-2
+00:36:10.666 --> 00:36:15.081
+<v Ana Bel&#233;n de la Morena &#193;lvarez>que uno de los temas que interesa es
+tener esa comparativa entre los costes</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/313-3
+00:36:15.081 --> 00:36:19.614
+<v Ana Bel&#233;n de la Morena &#193;lvarez>actuales de Data Bridge con respecto a
+los costes que potencialmente se van a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/313-4
+00:36:19.614 --> 00:36:22.577
+<v Ana Bel&#233;n de la Morena &#193;lvarez>tener en Google para ver si sale el
+business case.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/314-0
+00:36:22.057 --> 00:36:24.897
+<v Miguel Traspuesto>Y esto para que lo sepas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/315-0
+00:36:23.417 --> 00:36:24.177
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Entonces.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/316-0
+00:36:25.497 --> 00:36:25.897
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/317-0
+00:36:25.617 --> 00:36:26.257
+<v Miguel Traspuesto>Sí, dime.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/318-0
+00:36:26.697 --> 00:36:29.394
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Entonces, sí,
+nos gustaría saber qué nivel de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/318-1
+00:36:29.394 --> 00:36:31.857
+<v Ana Bel&#233;n de la Morena &#193;lvarez>granularidad se puede conseguir en Google.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-0
+00:36:32.937 --> 00:36:37.501
+<v Miguel Traspuesto>Vale, para que lo sepas de forma nativa,
+vamos a decir sin hacer nada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-1
+00:36:37.501 --> 00:36:40.779
+<v Miguel Traspuesto>Google tiene desglose de costes por SKU,
+es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-2
+00:36:40.779 --> 00:36:44.507
+<v Miguel Traspuesto>cada servicio que proporciona tiene unas
+líneas de coste,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-3
+00:36:44.507 --> 00:36:47.721
+<v Miguel Traspuesto>unos conceptos que son lo que se llaman
+los SKUs,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-4
+00:36:47.721 --> 00:36:52.606
+<v Miguel Traspuesto>que al final tienen pues precio por
+unidad de medida, pues precio por hora,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/319-5
+00:36:52.606 --> 00:36:55.177
+<v Miguel Traspuesto>precio por tamaño, precio por no sé qué.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/320-0
+00:36:55.457 --> 00:36:59.223
+<v Miguel Traspuesto>Se multiplica y palante,
+pero luego tú lo puedes afinar más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/320-1
+00:36:59.223 --> 00:37:03.554
+<v Miguel Traspuesto>haciendo una tarea adicional,
+que es añadir etiquetas, añadir label.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/320-2
+00:37:03.554 --> 00:37:06.693
+<v Miguel Traspuesto>Tú le puedes añadir una dentro de
+BigQuery, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/320-3
+00:37:06.693 --> 00:37:11.149
+<v Miguel Traspuesto>tú le puedes añadir una etiqueta a un
+dataset específico, por ejemplo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/320-4
+00:37:11.149 --> 00:37:15.857
+<v Miguel Traspuesto>y dentro de los SKUs de BigQuery,
+que pueden ser almacenamiento, análisis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-0
+00:37:16.937 --> 00:37:20.521
+<v Miguel Traspuesto>Visware ML ta ta ta dentro de todos los
+SKUs que tienes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-1
+00:37:20.521 --> 00:37:24.167
+<v Miguel Traspuesto>luego puedes filtrar adicionalmente por
+esos esas labels,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-2
+00:37:24.167 --> 00:37:27.626
+<v Miguel Traspuesto>esas etiquetas que tú pones y llegar a
+afinar de vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-3
+00:37:27.626 --> 00:37:30.455
+<v Miguel Traspuesto>pues el dataset tal que tiene esta
+etiqueta.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-4
+00:37:30.455 --> 00:37:34.542
+<v Miguel Traspuesto>Me cuesta tanto con los SKUs que, o sea,
+las líneas de facturas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/322-5
+00:37:34.542 --> 00:37:37.497
+<v Miguel Traspuesto>los conceptos de facturación que tiene
+Google.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/321-0
+00:37:38.137 --> 00:37:39.337
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale en la.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/323-0
+00:37:38.137 --> 00:37:42.624
+<v Miguel Traspuesto>Vale,
+y luego ya adicionalmente se pueden hacer</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/323-1
+00:37:42.624 --> 00:37:46.737
+<v Miguel Traspuesto>extras,
+creo que incluso para llegar hasta.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/325-0
+00:37:48.617 --> 00:37:52.253
+<v Miguel Traspuesto>Gasto de usuario, es decir,
+el gasto que te genera una persona por</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/325-1
+00:37:52.253 --> 00:37:54.641
+<v Miguel Traspuesto>estar tirando queries o dentro de
+BigQuery.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/325-2
+00:37:54.641 --> 00:37:58.494
+<v Miguel Traspuesto>Creo que se podría llegar hasta ello.
+Nunca me ha hecho falta hacerlo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/324-0
+00:37:57.737 --> 00:37:59.057
+<v Jose Antonio PILARTES>Sí, sí, esas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/325-3
+00:37:58.494 --> 00:38:00.177
+<v Miguel Traspuesto>pero creo que se podría llegar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/326-0
+00:38:00.937 --> 00:38:02.457
+<v Jose Antonio PILARTES>Sí, esto sí se puede hacer.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-0
+00:38:02.777 --> 00:38:05.442
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale,
+pues eso lo necesitaremos en la nueva</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-1
+00:38:05.442 --> 00:38:09.077
+<v Ana Bel&#233;n de la Morena &#193;lvarez>plataforma, es decir,
+cuando se implemente el desarrollo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-2
+00:38:09.077 --> 00:38:12.045
+<v Ana Bel&#233;n de la Morena &#193;lvarez>migración de lo que hay ahora mismo en
+Databrix,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-3
+00:38:12.045 --> 00:38:16.467
+<v Ana Bel&#233;n de la Morena &#193;lvarez>tendremos que identificar ya desde el
+punto de vista de arquitectura qué</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-4
+00:38:16.467 --> 00:38:21.192
+<v Ana Bel&#233;n de la Morena &#193;lvarez>etiquetas hay que incorporar para que el
+desarrollo las contemple y así poder</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/327-0
+00:38:21.177 --> 00:38:21.497
+<v Miguel Traspuesto>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/328-5
+00:38:21.192 --> 00:38:21.737
+<v Ana Bel&#233;n de la Morena &#193;lvarez>hacer un.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/329-0
+00:38:21.817 --> 00:38:27.281
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Una monitorización fina de los consumos
+que se hacen. Entonces, ahí,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/329-1
+00:38:27.281 --> 00:38:32.745
+<v Ana Bel&#233;n de la Morena &#193;lvarez>cuando levantéis funcionalmente el
+alcance del de los componentes de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/329-2
+00:38:32.745 --> 00:38:36.387
+<v Ana Bel&#233;n de la Morena &#193;lvarez>apuestas,
+tendremos que ver conjuntamente qué</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/329-3
+00:38:36.387 --> 00:38:41.297
+<v Ana Bel&#233;n de la Morena &#193;lvarez>etiquetas tenemos que crear o qué
+etiquetas tenéis que crear.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/330-0
+00:38:41.497 --> 00:38:46.177
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Y el estándar de etiquetado que tenemos
+que implementar en futuros desarrollos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/332-0
+00:38:46.897 --> 00:38:51.550
+<v Miguel Traspuesto>Sí, esto lo bueno, lo hablaréis,
+lo hablaremos con la parte de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/332-1
+00:38:51.550 --> 00:38:55.982
+<v Miguel Traspuesto>infraestructura para el día que empiecen
+a montar cosillas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/331-0
+00:38:53.657 --> 00:38:54.137
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Claro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/332-2
+00:38:55.982 --> 00:39:01.595
+<v Miguel Traspuesto>que ya las vayan montando con el
+identiquetado bien formal. Vale, perfecto,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/334-0
+00:38:59.817 --> 00:39:05.459
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Eso es, sí, muy importante eso. De hecho,
+entiendo que todo este tema de etiquetado</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/332-3
+00:39:01.595 --> 00:39:02.777
+<v Miguel Traspuesto>pero ya te digo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/334-1
+00:39:05.459 --> 00:39:09.556
+<v Ana Bel&#233;n de la Morena &#193;lvarez>forma parte de la va a formar parte de la
+estrategia FINOPS,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/334-2
+00:39:09.556 --> 00:39:13.788
+<v Ana Bel&#233;n de la Morena &#193;lvarez>que se tendrá que acordar conjuntamente
+con la gente de Infra,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/334-3
+00:39:13.788 --> 00:39:15.937
+<v Ana Bel&#233;n de la Morena &#193;lvarez>no en la Landing Zone. Entiendo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/333-0
+00:39:14.497 --> 00:39:15.137
+<v Miguel Traspuesto>Correcto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/337-0
+00:39:16.457 --> 00:39:20.475
+<v Miguel Traspuesto>Correcto, correcto, sí. Y luego,
+para que lo sepas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/335-0
+00:39:17.497 --> 00:39:17.817
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/337-1
+00:39:20.475 --> 00:39:26.503
+<v Miguel Traspuesto>también dentro de CCP tienes ya como una
+especie de reporting del billing por</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/337-2
+00:39:26.503 --> 00:39:30.289
+<v Miguel Traspuesto>defecto,
+pero ese billing se puede exportar a un</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/337-3
+00:39:30.289 --> 00:39:34.385
+<v Miguel Traspuesto>Data Studio,
+que digamos que es el paralelo de Power</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/336-0
+00:39:30.617 --> 00:39:30.897
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/337-4
+00:39:34.385 --> 00:39:34.617
+<v Miguel Traspuesto>BI.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/340-0
+00:39:35.017 --> 00:39:38.871
+<v Miguel Traspuesto>Dentro de Google, muy entre comillas,
+que hay más cosillas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/338-0
+00:39:38.297 --> 00:39:38.577
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/340-1
+00:39:38.871 --> 00:39:43.817
+<v Miguel Traspuesto>pero tú puedes montarte un Data Studio
+para visualizar el tema de costes más</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/340-2
+00:39:43.817 --> 00:39:48.314
+<v Miguel Traspuesto>enfocado a tus necesidades,
+no lo que es la herramienta de reporte de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/340-3
+00:39:48.314 --> 00:39:50.177
+<v Miguel Traspuesto>costes de por defecto de GCP.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/339-0
+00:39:50.457 --> 00:39:51.257
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale, mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/342-0
+00:39:51.817 --> 00:39:55.737
+<v Miguel Traspuesto>Vale, dicho lo cuadro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/341-0
+00:39:52.537 --> 00:39:53.457
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale, cierto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/343-0
+00:39:56.537 --> 00:40:02.228
+<v Miguel Traspuesto>Metiéndonos ya en tema de datos,
+pregunta general al margen de todas las</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/343-1
+00:40:02.228 --> 00:40:05.737
+<v Miguel Traspuesto>que ponen aquí, vale,
+pero pregunta general.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/344-0
+00:40:08.617 --> 00:40:12.809
+<v Miguel Traspuesto>¿Cuánta documentación existe alrededor de
+la parte de datos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/344-1
+00:40:12.809 --> 00:40:18.306
+<v Miguel Traspuesto>llegando a arquitectura de diagramas de
+arquitectura, ERDS a nivel de columnas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/344-2
+00:40:18.306 --> 00:40:22.842
+<v Miguel Traspuesto>tablas, etcétera? Fuentes,
+que fuentes que está el Excel que está</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/344-3
+00:40:22.842 --> 00:40:26.965
+<v Miguel Traspuesto>preparando Pablo, ,
+pero eso todo lo que es arquitectura de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/344-4
+00:40:26.965 --> 00:40:27.377
+<v Miguel Traspuesto>datos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/345-0
+00:40:27.497 --> 00:40:32.097
+<v Miguel Traspuesto>Tanto de capa origen como de las capas de
+la parte de medallón.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/346-0
+00:40:33.457 --> 00:40:34.857
+<v Miguel Traspuesto>¿A qué nivel?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/347-0
+00:40:36.057 --> 00:40:38.457
+<v Miguel Traspuesto>¿A qué nivel hay actualmente?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/348-0
+00:40:43.657 --> 00:40:44.057
+<v Pablo Martinez Arag&#243;n>Ajá.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/352-0
+00:40:47.017 --> 00:40:50.567
+<v Miguel Traspuesto>Básicamente,
+para que enfoqueis la respuesta,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/352-1
+00:40:50.567 --> 00:40:56.046
+<v Miguel Traspuesto>esta pregunta va para que todas estas que
+pueden aquí de conectividad,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/352-2
+00:40:56.046 --> 00:41:00.367
+<v Miguel Traspuesto>de arquitectura, de datos,
+de conexiones con el origen,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/352-3
+00:41:00.367 --> 00:41:04.457
+<v Miguel Traspuesto>si es por JDBC, bla, bla, bla, bla,
+toda esta parte.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/351-0
+00:41:04.937 --> 00:41:05.257
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/358-0
+00:41:05.017 --> 00:41:09.384
+<v Miguel Traspuesto>Si hay documentación al respecto o
+escudriñando el código,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/358-1
+00:41:09.384 --> 00:41:12.641
+<v Miguel Traspuesto>es como vamos a ver,
+conexiones con origen,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/358-2
+00:41:12.641 --> 00:41:17.305
+<v Miguel Traspuesto>estructuras de datos,
+todo el flujo de desde bronce hasta gol.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/358-3
+00:41:17.305 --> 00:41:20.710
+<v Miguel Traspuesto>¿Cómo va cambiando,
+qué parte está en bronce,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/358-4
+00:41:20.710 --> 00:41:24.337
+<v Miguel Traspuesto>qué parte está en Silver,
+qué parte está en gol?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/361-0
+00:41:24.617 --> 00:41:27.704
+<v Miguel Traspuesto>Etcétera, etcétera.
+La pregunta va por ahí,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/361-1
+00:41:27.704 --> 00:41:32.826
+<v Miguel Traspuesto>si nos vamos a tener que fiar 100 * 100%
+del código o o sea 100 * 100% y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/361-2
+00:41:32.826 --> 00:41:37.457
+<v Miguel Traspuesto>únicamente del código o si existe ya
+diagramas y cosas ya hechas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/362-0
+00:41:37.817 --> 00:41:40.871
+<v Pablo Martinez Arag&#243;n>No,
+de la de todo el proyecto de la no</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/362-1
+00:41:40.871 --> 00:41:41.497
+<v Pablo Martinez Arag&#243;n>tenemos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/363-0
+00:41:43.217 --> 00:41:44.297
+<v Pablo Martinez Arag&#243;n>Bien, entonces.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/366-0
+00:41:43.937 --> 00:41:47.253
+<v Miguel Traspuesto>Vale,
+y de la parte y de los orígenes de los</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/366-1
+00:41:47.253 --> 00:41:52.337
+<v Miguel Traspuesto>diferentes SQL Servers, el Oracle,
+las APIs que consumáis, etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/374-0
+00:41:52.617 --> 00:41:57.097
+<v Pablo Martinez Arag&#243;n>De los orígenes se puede pasar cuando
+dije yo del listado de bueno, es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/374-1
+00:41:57.097 --> 00:42:00.773
+<v Pablo Martinez Arag&#243;n>sería montado la tipología de datos.
+Eso sí, te lo puedo pasar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/367-0
+00:41:58.937 --> 00:41:59.417
+<v Miguel Traspuesto>Hello.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/374-2
+00:42:00.773 --> 00:42:04.679
+<v Pablo Martinez Arag&#243;n>Es parte que estoy haciendo, vale,
+pero lo que te puedo decir es la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/374-3
+00:42:04.679 --> 00:42:08.355
+<v Pablo Martinez Arag&#243;n>definición de las columnas. Vale, o sea,
+ahí no vale, es decir,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/370-0
+00:42:06.537 --> 00:42:07.017
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/371-0
+00:42:08.137 --> 00:42:08.497
+<v Miguel Traspuesto>Bye.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/374-4
+00:42:08.355 --> 00:42:11.457
+<v Pablo Martinez Arag&#243;n>yo te voy a sacar la información que hay
+a nivel SQL.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-0
+00:42:11.657 --> 00:42:16.061
+<v Pablo Martinez Arag&#243;n>Vale, de todo lo que son a máximos,
+pues yo es un poco bruto y te voy a sacar</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-1
+00:42:16.061 --> 00:42:20.352
+<v Pablo Martinez Arag&#243;n>la información de todo el eje de los
+orígenes, vale a nivel tabla, columna,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-2
+00:42:20.352 --> 00:42:24.022
+<v Pablo Martinez Arag&#243;n>tipología, data. Vale,
+hasta yo creo que llegarás bastante bien.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/380-0
+00:42:22.337 --> 00:42:22.697
+<v Miguel Traspuesto>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-3
+00:42:24.022 --> 00:42:26.675
+<v Pablo Martinez Arag&#243;n>De todo esto,
+no todas las tablas se utilizan,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/381-0
+00:42:24.937 --> 00:42:25.297
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-4
+00:42:26.675 --> 00:42:31.248
+<v Pablo Martinez Arag&#243;n>obviamente, vale, pero en país a mayores,
+entonces yo lo he recuperado toda esta</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/382-0
+00:42:29.377 --> 00:42:30.257
+<v Miguel Traspuesto>Sí, sí, sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-5
+00:42:31.248 --> 00:42:34.015
+<v Pablo Martinez Arag&#243;n>función,
+que lo voy a subir ahora sino al Teams,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/385-6
+00:42:34.015 --> 00:42:35.257
+<v Pablo Martinez Arag&#243;n>este que tenemos como.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/387-0
+00:42:35.577 --> 00:42:39.500
+<v Pablo Martinez Arag&#243;n>Colaborativo, vale,
+os lo subo y empezáis a echar un ojo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/387-1
+00:42:39.500 --> 00:42:42.138
+<v Pablo Martinez Arag&#243;n>Vale,
+son todas las tablas y ahora ahí</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/386-0
+00:42:39.857 --> 00:42:41.017
+<v Miguel Traspuesto>Hey, sí, Pat.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/387-2
+00:42:42.138 --> 00:42:46.737
+<v Pablo Martinez Arag&#243;n>intentaré sacaros en otra pestañita vale
+lo que se está utilizando.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/393-0
+00:42:48.297 --> 00:42:52.203
+<v Pablo Martinez Arag&#243;n>Vale, a nivel ecosistema de la tablitos,
+vale, es más sencillo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/388-0
+00:42:49.497 --> 00:42:49.977
+<v Miguel Traspuesto>vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/389-0
+00:42:51.257 --> 00:42:51.777
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/393-1
+00:42:52.203 --> 00:42:56.475
+<v Pablo Martinez Arag&#243;n>Tenéis todo la información y de ahí ya
+sabéis básicamente qué se usa.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/393-2
+00:42:56.475 --> 00:42:59.770
+<v Pablo Martinez Arag&#243;n>No todas las tablas de turisas.
+Si tenemos 40 tablas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/393-3
+00:42:59.770 --> 00:43:04.287
+<v Pablo Martinez Arag&#243;n>obviamente no replicamos las 40,
+replicaremos las que son necesarias para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/392-0
+00:43:03.337 --> 00:43:03.657
+<v Miguel Traspuesto>P.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/393-4
+00:43:04.287 --> 00:43:04.897
+<v Pablo Martinez Arag&#243;n>el ámbito.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/396-0
+00:43:05.657 --> 00:43:08.783
+<v Miguel Traspuesto>Sí, eso es, o sea,
+cuando te dije todo lo que pudieras,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/394-0
+00:43:06.057 --> 00:43:06.097
+<v Pablo Martinez Arag&#243;n>I.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/396-1
+00:43:08.783 --> 00:43:11.853
+<v Miguel Traspuesto>pues oye, si no tienes mucha molestia,
+pues sí, si no,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/396-2
+00:43:11.853 --> 00:43:15.537
+<v Miguel Traspuesto>pues vamos a lo que a lo que se necesita
+y ya está, no tiene más.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/395-0
+00:43:16.137 --> 00:43:16.617
+<v Pablo Martinez Arag&#243;n>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/397-0
+00:43:17.737 --> 00:43:21.617
+<v Miguel Traspuesto>Vale, entiendo que de dime.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/398-0
+00:43:19.257 --> 00:43:23.341
+<v Juan Carlos Basurto Davila>Es que hay cosas, perdón,
+estaba hablando solamente de decir que es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/398-1
+00:43:23.341 --> 00:43:27.545
+<v Juan Carlos Basurto Davila>que hay cosas que definitivamente las
+vamos a tener que pasar, o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/398-2
+00:43:27.545 --> 00:43:31.809
+<v Juan Carlos Basurto Davila>documentar porque es básico,
+como los orígenes y otras cuestiones, no.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/398-3
+00:43:31.809 --> 00:43:36.134
+<v Juan Carlos Basurto Davila>O sea, creo que eso sí sería.
+Hay otras donde lo mejor quizás es darles</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/398-4
+00:43:36.134 --> 00:43:39.497
+<v Juan Carlos Basurto Davila>acceso para que puedan abrir un poquito
+esa caja y ver.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/399-0
+00:43:39.617 --> 00:43:42.777
+<v Juan Carlos Basurto Davila>¿Qué es lo que hay adentro como el código
+de que está en de box, no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/402-0
+00:43:44.297 --> 00:43:47.546
+<v Miguel Traspuesto>Sí, por ejemplo, o sea,
+una cosa que podemos hacer,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/402-1
+00:43:47.546 --> 00:43:51.419
+<v Miguel Traspuesto>si que veo que no está,
+pero el típico diagramita RD de estas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/402-2
+00:43:51.419 --> 00:43:55.230
+<v Miguel Traspuesto>fuentes de origen van construyendo estas
+tablas intermedias,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/402-3
+00:43:55.230 --> 00:44:00.228
+<v Miguel Traspuesto>como se relacionan entre sí, etcétera.
+Eso nosotros lo podemos construir, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/402-4
+00:44:00.228 --> 00:44:02.977
+<v Miguel Traspuesto>a partir de del código que hay ahora
+mismo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/404-0
+00:44:03.817 --> 00:44:07.412
+<v Miguel Traspuesto>O sea, hay cosas que vamos a ir haciendo,
+o sea, eso no hay problema.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/404-1
+00:44:07.412 --> 00:44:11.059
+<v Miguel Traspuesto>Y lo bueno que tiene esto de los
+assessment es que todo lo que vayamos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/404-2
+00:44:11.059 --> 00:44:13.781
+<v Miguel Traspuesto>haciendo al final es valor que aportamos
+a vosotros,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/404-3
+00:44:13.781 --> 00:44:17.377
+<v Miguel Traspuesto>os lo damos y a vosotros haréis lo que lo
+que os parezca conveniente.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/403-0
+00:44:18.297 --> 00:44:18.697
+<v Juan Carlos Basurto Davila>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/405-0
+00:44:19.417 --> 00:44:21.377
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/406-0
+00:44:22.617 --> 00:44:24.897
+<v Miguel Traspuesto>Dicho lo cual.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/407-0
+00:44:26.697 --> 00:44:32.287
+<v Miguel Traspuesto>Ya hablando de parte de datos y
+metiéndonos a tema candente en este en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/407-1
+00:44:32.287 --> 00:44:36.539
+<v Miguel Traspuesto>estos últimos años,
+partes de machine learning de IA,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/407-2
+00:44:36.539 --> 00:44:41.657
+<v Miguel Traspuesto>que supongo que para vosotros es súper
+importante. ¿Qué tipo de?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/408-0
+00:44:43.937 --> 00:44:49.323
+<v Miguel Traspuesto>¿O qué intentos de funcionalidades habéis
+explorado dentro de machine learning con</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/408-1
+00:44:49.323 --> 00:44:50.297
+<v Miguel Traspuesto>vuestros datos?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/410-0
+00:44:53.257 --> 00:45:00.701
+<v Juan Carlos Basurto Davila>Esto cae un poco más sobre Dani Casu,
+que no se encuentra ahora en esta llamada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/409-0
+00:44:58.777 --> 00:44:59.097
+<v Ignacio Varcaro>Yes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/410-1
+00:45:00.701 --> 00:45:05.756
+<v Juan Carlos Basurto Davila>Sin embargo,
+sí que utilizan en su área dentro de data</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/410-2
+00:45:05.756 --> 00:45:12.097
+<v Juan Carlos Basurto Davila>que se llama analítica avanzada,
+lo que es entrenamiento de modelos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/412-0
+00:45:12.337 --> 00:45:18.478
+<v Juan Carlos Basurto Davila>Detección de anomalías y, de hecho,
+informes también que sirven a negocio y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/412-1
+00:45:18.478 --> 00:45:24.053
+<v Juan Carlos Basurto Davila>también, bueno, proyectos varios,
+pues que también está involucrado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/412-2
+00:45:24.053 --> 00:45:29.790
+<v Juan Carlos Basurto Davila>Hemos discutido de hecho con él,
+hemos conversado el hecho de entender</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/412-3
+00:45:29.790 --> 00:45:32.457
+<v Juan Carlos Basurto Davila>cómo podría él aprovechar Vertex.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/414-0
+00:45:32.777 --> 00:45:37.214
+<v Juan Carlos Basurto Davila>Con toda su gama de su potencial e
+incluso a nivel agéntico,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/414-1
+00:45:37.214 --> 00:45:42.815
+<v Juan Carlos Basurto Davila>en términos generales dentro de data,
+nos gustaría entender también cómo nos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/414-2
+00:45:42.815 --> 00:45:46.161
+<v Juan Carlos Basurto Davila>ayudaría y cómo Gemini también podría
+ayudar,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/414-3
+00:45:46.161 --> 00:45:51.035
+<v Juan Carlos Basurto Davila>que he visto algunas cosas muy
+interesantes que se hacen ahora en,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/413-0
+00:45:47.737 --> 00:45:48.417
+<v Miguel Traspuesto>Seriously.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/414-4
+00:45:51.035 --> 00:45:52.417
+<v Juan Carlos Basurto Davila>por ejemplo, armar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/415-0
+00:45:53.497 --> 00:45:57.448
+<v Juan Carlos Basurto Davila>Pipelines en Dataflow solamente
+describiendo lo que necesitas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/415-1
+00:45:57.448 --> 00:46:01.837
+<v Juan Carlos Basurto Davila>lo cual me parece una pasada. Pero bueno,
+respondiendo a tu pregunta,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/415-2
+00:46:01.837 --> 00:46:04.597
+<v Juan Carlos Basurto Davila>Databricks principalmente con
+anterioridad,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/415-3
+00:46:04.597 --> 00:46:09.927
+<v Juan Carlos Basurto Davila>aunque ya no mucho Azure Machine Learning,
+pero realmente ahora principalmente Azure</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/415-4
+00:46:09.927 --> 00:46:10.617
+<v Juan Carlos Basurto Davila>Databricks.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/416-0
+00:46:11.897 --> 00:46:16.334
+<v Miguel Traspuesto>¿Vale, y tienes contexto?
+¿Sabes de modelos predictivos que ya se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/416-1
+00:46:16.334 --> 00:46:20.501
+<v Miguel Traspuesto>hayan usado en, o sea,
+que hayáis intentado usar para algunos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/416-2
+00:46:20.501 --> 00:46:21.577
+<v Miguel Traspuesto>casos concretos?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/418-0
+00:46:22.137 --> 00:46:26.439
+<v Juan Carlos Basurto Davila>No tengo el detalle,
+pero definitivamente lo podemos podemos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/418-1
+00:46:26.439 --> 00:46:27.497
+<v Juan Carlos Basurto Davila>conseguir esos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/417-0
+00:46:26.857 --> 00:46:27.337
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/419-0
+00:46:28.297 --> 00:46:31.751
+<v Miguel Traspuesto>Vale,
+y dentro de la parte agéntica y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/419-1
+00:46:31.751 --> 00:46:34.297
+<v Miguel Traspuesto>conversacional, ¿hay alguna?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/420-0
+00:46:35.817 --> 00:46:41.292
+<v Miguel Traspuesto>Explotación de los datos que creáis que
+es súper interesante para vosotros dentro</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/420-1
+00:46:41.292 --> 00:46:44.297
+<v Miguel Traspuesto>de lo que es más eso conversacional,
+más de.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/422-0
+00:46:45.657 --> 00:46:49.467
+<v Miguel Traspuesto>De que Gemini, junto con tus datos,
+sea capaz de hacerte cosas,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/422-1
+00:46:49.467 --> 00:46:54.051
+<v Miguel Traspuesto>no tanto predictivo de, pues mira,
+mañana va a haber un partido del Madrid y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/421-0
+00:46:53.097 --> 00:46:53.457
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/422-2
+00:46:54.051 --> 00:46:55.777
+<v Miguel Traspuesto>va a ganar, que siempre gana.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/423-0
+00:46:54.777 --> 00:47:00.242
+<v Juan Carlos Basurto Davila>Sí, entiendo, sí, lo entiendo.
+Decir que nos interesa eso, Ana Belén,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/423-1
+00:47:00.242 --> 00:47:02.897
+<v Juan Carlos Basurto Davila>no sé si no nos interesa ver cómo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/426-0
+00:47:01.417 --> 00:47:04.933
+<v Miguel Traspuesto>No, el hecho de que se os interese,
+no el hecho de que os interese,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/426-1
+00:47:04.933 --> 00:47:08.812
+<v Miguel Traspuesto>sino si ya habéis hecho algunas pruebas
+que no tiene puede ser con Yemini,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/424-0
+00:47:05.177 --> 00:47:05.497
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/425-0
+00:47:07.257 --> 00:47:07.817
+<v Juan Carlos Basurto Davila>Ah, no.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/426-2
+00:47:08.812 --> 00:47:10.777
+<v Miguel Traspuesto>con GPT, con Claude, con Copilot, con.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/427-0
+00:47:10.137 --> 00:47:12.977
+<v Juan Carlos Basurto Davila>No, bueno, sí, eso sí, eso sí, sí tenemos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/428-0
+00:47:10.697 --> 00:47:14.181
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí, tenemos,
+tenemos tanto un chat dentro de un</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/428-1
+00:47:14.181 --> 00:47:20.059
+<v Ana Bel&#233;n de la Morena &#193;lvarez>aplicativo transaccional como también se
+está utilizando Copilot sobre Power Bi.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/428-2
+00:47:20.059 --> 00:47:24.704
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Y si estamos interesados en
+implementación de agentes que cojan</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/428-3
+00:47:24.704 --> 00:47:29.857
+<v Ana Bel&#233;n de la Morena &#193;lvarez>nuestra base de datos de conocimiento,
+vale para que no solamente nos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/429-0
+00:47:29.977 --> 00:47:33.497
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Informen o nos asistan,
+sino que también nos recomienden.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/432-0
+00:47:34.937 --> 00:47:38.439
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale, de hecho,
+tenemos un sistema donde se están,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/430-0
+00:47:35.017 --> 00:47:36.177
+<v Miguel Traspuesto>Vale, y ya.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/432-1
+00:47:38.439 --> 00:47:43.932
+<v Ana Bel&#233;n de la Morena &#193;lvarez>se tienen ese tipo de aspiracionales y
+probablemente en el 2027 se implementen.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/432-2
+00:47:43.932 --> 00:47:47.297
+<v Ana Bel&#233;n de la Morena &#193;lvarez>El equipo de analítica avanzada ya está
+en ello.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/434-0
+00:47:46.937 --> 00:47:49.457
+<v Miguel Traspuesto>Vale, o sea, que ya veis el peso.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/433-0
+00:47:47.977 --> 00:47:49.137
+<v Juan Carlos Basurto Davila>Aquí solo quiero agregar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/437-0
+00:47:48.377 --> 00:47:53.594
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Y está muy interesado el equipo de
+analítica avanzada en tener una especie</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/437-1
+00:47:53.594 --> 00:47:59.020
+<v Ana Bel&#233;n de la Morena &#193;lvarez>de prueba de concepto de las capacidades
+que da Google para ver en qué medida</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/437-2
+00:47:59.020 --> 00:48:03.473
+<v Ana Bel&#233;n de la Morena &#193;lvarez>responde asus requerimientos,
+en primera instancia y en segunda</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/437-3
+00:48:03.473 --> 00:48:07.090
+<v Ana Bel&#233;n de la Morena &#193;lvarez>instancia,
+ver qué coste habría de migrar lo que se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/437-4
+00:48:07.090 --> 00:48:07.577
+<v Ana Bel&#233;n de la Morena &#193;lvarez>tienen.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/438-0
+00:48:07.777 --> 00:48:12.177
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Lo que se tiene a día de hoy al a la
+posible nueva plataforma en Google.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/439-0
+00:48:13.577 --> 00:48:13.937
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/441-0
+00:48:13.577 --> 00:48:18.965
+<v Juan Carlos Basurto Davila>Solo quiero agregar que hoy por hoy
+utilizamos foundry para conectar con</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/441-1
+00:48:18.965 --> 00:48:23.837
+<v Juan Carlos Basurto Davila>agentes y desarrollamos, pues,
+los agentes contenerizados, o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/441-2
+00:48:23.837 --> 00:48:27.528
+<v Juan Carlos Basurto Davila>en contenedores,
+landgraph y todo de la historia.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/441-3
+00:48:27.528 --> 00:48:32.547
+<v Juan Carlos Basurto Davila>Entonces es nos gustaría entender cómo
+conectar de la misma manera,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/441-4
+00:48:32.547 --> 00:48:35.057
+<v Juan Carlos Basurto Davila>no armar a la gente, digamos, con.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/440-0
+00:48:34.297 --> 00:48:34.777
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/442-0
+00:48:35.577 --> 00:48:37.737
+<v Juan Carlos Basurto Davila>Cine programáticamente, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/446-0
+00:48:36.457 --> 00:48:42.723
+<v Miguel Traspuesto>Sí, entiendo, entiendo, Ana, una cosa,
+si tienes información de qué tipo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/443-0
+00:48:40.137 --> 00:48:40.457
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/446-1
+00:48:42.723 --> 00:48:47.917
+<v Miguel Traspuesto>cosas tenéis ya montadas,
+que os interesa ver la capacidad que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/446-2
+00:48:47.917 --> 00:48:53.028
+<v Miguel Traspuesto>tiene Google para comparar,
+lo podemos incluir dentro de este</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/445-0
+00:48:51.497 --> 00:48:51.977
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/446-3
+00:48:53.028 --> 00:48:55.337
+<v Miguel Traspuesto>discovery y así para futuro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/447-0
+00:48:57.017 --> 00:48:58.777
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí, por supuesto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/449-0
+00:48:57.897 --> 00:49:01.256
+<v Miguel Traspuesto>Pues ya está ahí descrito,
+sabes lo que Discovery ya está hecho y si</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/449-1
+00:49:01.256 --> 00:49:04.762
+<v Miguel Traspuesto>alguna vez llega el momento de hacer esa
+prueba de concepto, pues mira,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/448-0
+00:49:02.217 --> 00:49:02.657
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/449-2
+00:49:04.762 --> 00:49:06.417
+<v Miguel Traspuesto>la información ya está recopilada.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/454-0
+00:49:06.697 --> 00:49:09.624
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí,
+organizamos una reunión monográfica con</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/454-1
+00:49:09.624 --> 00:49:13.948
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Dani y su equipo. Bueno,
+él ya decide y que os ponga en contexto</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/450-0
+00:49:11.177 --> 00:49:11.577
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/451-0
+00:49:11.737 --> 00:49:12.057
+<v Miguel Traspuesto>Yes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/454-2
+00:49:13.948 --> 00:49:18.870
+<v Ana Bel&#233;n de la Morena &#193;lvarez>de todos los algoritmos y todos los
+modelos que tienen ya implementados y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/454-3
+00:49:18.870 --> 00:49:23.992
+<v Ana Bel&#233;n de la Morena &#193;lvarez>todos los que tienen en backlog también.
+¿Y qué tecnologías se están usando?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/452-0
+00:49:22.457 --> 00:49:22.937
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/454-4
+00:49:23.992 --> 00:49:24.857
+<v Ana Bel&#233;n de la Morena &#193;lvarez>¿Qué tipo de?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/453-0
+00:49:24.457 --> 00:49:24.817
+<v Miguel Traspuesto>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/455-0
+00:49:25.257 --> 00:49:28.017
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Alcoholimia están utilizando, etcétera,
+etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/456-0
+00:49:28.377 --> 00:49:28.777
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/459-0
+00:49:29.017 --> 00:49:34.457
+<v Miguel Traspuesto>Vale, pues si queréis, chicos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/472-0
+00:49:35.337 --> 00:49:39.883
+<v Ignacio Varcaro>quería hacer una pregunta te quería hacer
+una pregunta Miguel cuando cuando indagas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/461-0
+00:49:35.577 --> 00:49:36.697
+<v Juan Carlos Basurto Davila>Estamos sobre el tiempo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/460-0
+00:49:35.737 --> 00:49:36.497
+<v Miguel Traspuesto>Por mí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/462-0
+00:49:37.737 --> 00:49:38.337
+<v Miguel Traspuesto>Dime.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/472-1
+00:49:39.883 --> 00:49:44.050
+<v Ignacio Varcaro>tanto por los algoritmos que tenemos
+utilizados nosotros en la actualidad en</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/463-0
+00:49:40.697 --> 00:49:41.577
+<v Miguel Traspuesto>Thank you.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/464-0
+00:49:43.097 --> 00:49:43.417
+<v Miguel Traspuesto>A ver.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/472-2
+00:49:44.050 --> 00:49:48.379
+<v Ignacio Varcaro>los datos y tal es por por tenerlo en
+cuenta a la hora de estructurar los datos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/465-0
+00:49:45.017 --> 00:49:45.937
+<v Miguel Traspuesto>Pero es como que.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/472-3
+00:49:48.379 --> 00:49:52.222
+<v Ignacio Varcaro>por una especie de como lo que es el One
+hoting coding o algo así para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/468-0
+00:49:49.817 --> 00:49:51.497
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Hola, buenas tardes, ¿qué tal?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/472-4
+00:49:52.222 --> 00:49:53.737
+<v Ignacio Varcaro>estructurarlos de una manera</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/469-0
+00:49:52.537 --> 00:49:53.417
+<v Miguel Traspuesto>De momento.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/470-0
+00:49:53.977 --> 00:49:54.537
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Thank you.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/481-0
+00:49:54.537 --> 00:49:59.407
+<v Miguel Traspuesto>De momento es porque es lo que me toca
+hacer como parte de la segment dentro de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/471-0
+00:49:55.617 --> 00:49:56.497
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Thank you.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/475-0
+00:49:58.737 --> 00:50:00.537
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Nada, disculpa, me quería un familiar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/481-1
+00:49:59.407 --> 00:50:02.817
+<v Miguel Traspuesto>este discovery.
+Entonces está haciendo el proyecto para</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/473-0
+00:49:59.737 --> 00:50:00.057
+<v Juan Carlos Basurto Davila>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/474-0
+00:50:00.457 --> 00:50:01.337
+<v Ignacio Varcaro>vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/481-2
+00:50:02.817 --> 00:50:05.922
+<v Miguel Traspuesto>en un futuro,
+si una fase 23414 interviene algo de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/478-0
+00:50:04.617 --> 00:50:06.097
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Estas son las que me gustan.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/481-3
+00:50:05.922 --> 00:50:10.488
+<v Miguel Traspuesto>modelos que se tenga en cuenta está tanto
+pruebas que ya habéis hecho como</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/479-0
+00:50:09.897 --> 00:50:10.297
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/480-0
+00:50:10.377 --> 00:50:10.777
+<v Ignacio Varcaro>Got him.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/481-4
+00:50:10.488 --> 00:50:13.897
+<v Miguel Traspuesto>funcionalidad que ya tenéis hecha para
+luego pensar el.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/484-0
+00:50:13.977 --> 00:50:19.084
+<v Miguel Traspuesto>¿Cómo vamos a organizar datos de cara a
+que ese, pues yo que sé, esa red neuronal,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/484-1
+00:50:19.084 --> 00:50:23.329
+<v Miguel Traspuesto>ese Random Forest, ese X,
+sea capaz de consumir el dato? De momento,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/482-0
+00:50:21.857 --> 00:50:22.217
+<v Ignacio Varcaro>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/484-2
+00:50:23.329 --> 00:50:28.005
+<v Miguel Traspuesto>ahora mismo es información por tener
+información de cara a que en un futuro</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/483-0
+00:50:27.097 --> 00:50:27.577
+<v Ignacio Varcaro>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/484-3
+00:50:28.005 --> 00:50:31.697
+<v Miguel Traspuesto>esa información la tengamos ya un poco
+masticada para esto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/486-0
+00:50:48.057 --> 00:50:48.497
+<v Juan Carlos Basurto Davila>Alright.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/490-0
+00:50:48.537 --> 00:50:53.181
+<v Miguel Traspuesto>año conceptual lo tendremos en cuenta
+lógicamente dentro de lo que es</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/487-0
+00:50:49.937 --> 00:50:50.497
+<v Ignacio Varcaro>Claro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/490-1
+00:50:53.181 --> 00:50:58.223
+<v Miguel Traspuesto>implementación de este proyecto de vamos
+a mover todos los Jobs a Dataproc,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/490-2
+00:50:58.223 --> 00:51:01.208
+<v Miguel Traspuesto>etcétera,
+siendo que está basado en la en el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/490-3
+00:51:01.208 --> 00:51:05.454
+<v Miguel Traspuesto>concepto de Lift Francis,
+no vamos a poder cambiar estructuras,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/490-4
+00:51:05.454 --> 00:51:07.577
+<v Miguel Traspuesto>o sea, lo que hay es lo que hay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/488-0
+00:51:07.297 --> 00:51:07.737
+<v Ignacio Varcaro>Claro.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/493-0
+00:51:08.417 --> 00:51:14.567
+<v Juan Carlos Basurto Davila>Quiero, yo sé que estamos sobre el tiempo.
+Lo único que quiero decir es estas 2</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/491-0
+00:51:08.497 --> 00:51:08.897
+<v Miguel Traspuesto>¿Sabes?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/489-0
+00:51:08.897 --> 00:51:09.297
+<v Ignacio Varcaro>Hola.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/492-0
+00:51:12.097 --> 00:51:12.617
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/493-1
+00:51:14.567 --> 00:51:20.486
+<v Juan Carlos Basurto Davila>actividades. Creo que podríamos ya. Bueno,
+de hecho, el listado de orígenes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/493-2
+00:51:20.486 --> 00:51:26.559
+<v Juan Carlos Basurto Davila>Pablo incluye la dirección, quiero decir,
+del de las de los orígenes como tal.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/493-3
+00:51:26.559 --> 00:51:27.097
+<v Juan Carlos Basurto Davila>que lo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/496-0
+00:51:27.177 --> 00:51:31.457
+<v Juan Carlos Basurto Davila>Puede pasar Pablo y luego cuando ya
+tengan usuario.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/498-0
+00:51:32.737 --> 00:51:36.017
+<v Juan Carlos Basurto Davila>Podemos empezar a darles ya accesos,
+por ejemplo, a Debox o Data Brix.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/508-0
+00:51:36.937 --> 00:51:41.452
+<v Juan Carlos Basurto Davila>Aquí he hecho una listilla.
+Lamentablemente Pablo tiene control sobre</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/499-0
+00:51:37.377 --> 00:51:38.177
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/508-1
+00:51:41.452 --> 00:51:45.515
+<v Juan Carlos Basurto Davila>muchas de estas cosas. Entonces, bueno,
+acceso a modo lectura,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/502-0
+00:51:42.417 --> 00:51:43.577
+<v Miguel Traspuesto>Look, I see.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/508-2
+00:51:45.515 --> 00:51:50.352
+<v Juan Carlos Basurto Davila>pues obviamente para que puedan puedan
+puedan revisar esto. Yo me encargo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/508-3
+00:51:50.352 --> 00:51:54.867
+<v Juan Carlos Basurto Davila>por ejemplo, parte de Data Brix,
+o meterlos dentro de un grupo ahí de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/508-4
+00:51:54.867 --> 00:51:58.737
+<v Juan Carlos Basurto Davila>entra ID que les permita tener este
+acceso automáticamente.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/509-0
+00:51:58.817 --> 00:52:00.497
+<v Juan Carlos Basurto Davila>En la tabla de box, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/507-0
+00:51:59.217 --> 00:51:59.937
+<v Miguel Traspuesto>El proyecto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/511-0
+00:52:02.497 --> 00:52:04.737
+<v Miguel Traspuesto>Vale, perfecto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/510-0
+00:52:03.217 --> 00:52:04.617
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Un par de temas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/515-0
+00:52:05.577 --> 00:52:10.416
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Un par de temas, si me permitís,
+lo hemos estado comentando esta mañana</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/515-1
+00:52:10.416 --> 00:52:13.979
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Pablo y yo.
+Todo lo que es el desarrollo de apuestas</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/515-2
+00:52:13.979 --> 00:52:19.222
+<v Ana Bel&#233;n de la Morena &#193;lvarez>que hay sobre Databricks en la capa
+Browns y la capa Silver se ha basado o se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/515-3
+00:52:19.222 --> 00:52:24.599
+<v Ana Bel&#233;n de la Morena &#193;lvarez>ha apoyado en un framework de desarrollo
+sobre Databricks sobre Pablo Spark que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/516-0
+00:52:21.257 --> 00:52:28.097
+<v Miguel Traspuesto>That's the IT IT. IT. IT.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/515-4
+00:52:24.599 --> 00:52:25.137
+<v Ana Bel&#233;n de la Morena &#193;lvarez>tenemos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/520-0
+00:52:25.617 --> 00:52:29.080
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Entonces,
+sí sería interesante evaluar en qué</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/520-1
+00:52:29.080 --> 00:52:35.330
+<v Ana Bel&#233;n de la Morena &#193;lvarez>medida ese framework lo podemos trasladar
+a Google y seguir utilizándolo de cara a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/517-0
+00:52:34.257 --> 00:52:34.617
+<v Miguel Traspuesto>Chen.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/520-2
+00:52:35.330 --> 00:52:40.375
+<v Ana Bel&#233;n de la Morena &#193;lvarez>estandarizar los desarrollos. Vale,
+entonces ahí probablemente sea</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/519-0
+00:52:38.177 --> 00:52:39.297
+<v Miguel Traspuesto>Seleccionado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/518-0
+00:52:39.537 --> 00:52:40.177
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/520-3
+00:52:40.375 --> 00:52:44.817
+<v Ana Bel&#233;n de la Morena &#193;lvarez>interesante que os hagamos una
+presentación del framework.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/523-0
+00:52:45.137 --> 00:52:50.817
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Que se ha utilizado en gran medida en la
+migración a Data Brisk de apuestas y que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/521-0
+00:52:47.937 --> 00:52:48.177
+<v Juan Carlos Basurto Davila>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/523-1
+00:52:50.817 --> 00:52:56.360
+<v Ana Bel&#233;n de la Morena &#193;lvarez>se está utilizando en la idea es que se
+utilicen todos los nuevos proyectos que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/522-0
+00:52:50.897 --> 00:52:54.817
+<v Miguel Traspuesto>That was the mic address?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/523-2
+00:52:56.360 --> 00:53:01.971
+<v Ana Bel&#233;n de la Morena &#193;lvarez>se estén implementando sobre Data Brisk
+porque formaban parte de la hoja de ruta</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/523-3
+00:53:01.971 --> 00:53:04.257
+<v Ana Bel&#233;n de la Morena &#193;lvarez>de este año. ¿Vale, entonces eso?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/530-0
+00:53:04.497 --> 00:53:07.960
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Permite estandarizar desarrollos, lo cual,
+por un lado,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/530-1
+00:53:07.960 --> 00:53:12.289
+<v Ana Bel&#233;n de la Morena &#193;lvarez>va a garantizar el que ciertas
+funcionalidades no se repitan en todos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/530-2
+00:53:12.289 --> 00:53:16.741
+<v Ana Bel&#233;n de la Morena &#193;lvarez>los desarrollos y, por otro lado,
+garanticemos que todos se implementan</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/530-3
+00:53:16.741 --> 00:53:21.008
+<v Ana Bel&#233;n de la Morena &#193;lvarez>bajo los mismos estándares,
+lo cual reducirá costes de mantenimiento</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/525-0
+00:53:17.457 --> 00:53:17.977
+<v Miguel Traspuesto>Carmen.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/526-0
+00:53:18.977 --> 00:53:21.457
+<v Miguel Traspuesto>I'm sure,
+I'm just seems getting that beans.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/530-4
+00:53:21.008 --> 00:53:24.657
+<v Ana Bel&#233;n de la Morena &#193;lvarez>posterior, evita curva de aprendizaje,
+etcétera, etcétera.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/527-0
+00:53:22.497 --> 00:53:22.817
+<v Juan Carlos Basurto Davila>Aquí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/528-0
+00:53:22.977 --> 00:53:23.777
+<v Miguel Traspuesto>Estaban.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/529-0
+00:53:25.057 --> 00:53:26.017
+<v Miguel Traspuesto>Y luego además no.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/533-0
+00:53:25.137 --> 00:53:30.302
+<v Juan Carlos Basurto Davila>Que hay un reto especial que este
+framework está pensado para persistir ye</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/533-1
+00:53:30.302 --> 00:53:35.398
+<v Juan Carlos Basurto Davila>ingestar datos y está optimizado para
+Databricks. Ya el resto del código,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/533-2
+00:53:35.398 --> 00:53:39.736
+<v Juan Carlos Basurto Davila>¿cómo lo maneja a nivel de DataFrame de
+Paispark? Es lo mismo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/531-0
+00:53:37.057 --> 00:53:37.097
+<v Miguel Traspuesto>A.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/533-3
+00:53:39.736 --> 00:53:45.177
+<v Juan Carlos Basurto Davila>pero evidentemente yo creo que va a haber
+que hacerle un retoque a eso porque.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/532-0
+00:53:39.937 --> 00:53:42.617
+<v Miguel Traspuesto>That's your in-foglogram is the same
+thing.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/534-0
+00:53:45.297 --> 00:53:51.240
+<v Juan Carlos Basurto Davila>Mucho de esto tiene casualmente, digamos,
+funciones de país para pues orientado</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/534-1
+00:53:51.240 --> 00:53:53.617
+<v Juan Carlos Basurto Davila>también otras a Databricks, ¿no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/535-0
+00:53:52.417 --> 00:53:58.737
+<v Miguel Traspuesto>O sea, tengo ese tipo, pero de que,
+pero sea que parece.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/539-0
+00:53:53.937 --> 00:53:58.968
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Sí, pero en caso de que eso ocurra,
+sí tendremos nosotros tendremos que dotar</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/539-1
+00:53:58.968 --> 00:54:04.063
+<v Ana Bel&#233;n de la Morena &#193;lvarez>vale de a un equipo que se encargue del
+mantenimiento y de la evolución de ese</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/536-0
+00:54:00.817 --> 00:54:01.377
+<v Juan Carlos Basurto Davila>Session.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/539-2
+00:54:04.063 --> 00:54:07.352
+<v Ana Bel&#233;n de la Morena &#193;lvarez>framework,
+más allá de lo que es el consumo que se</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/537-0
+00:54:04.497 --> 00:54:05.697
+<v Juan Carlos Basurto Davila>Total, total.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/539-3
+00:54:07.352 --> 00:54:10.577
+<v Ana Bel&#233;n de la Morena &#193;lvarez>haga por parte de los equipos de
+desarrollo. van.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/538-0
+00:54:08.417 --> 00:54:08.897
+<v Juan Carlos Basurto Davila>Go to.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/540-0
+00:54:09.777 --> 00:54:14.035
+<v Juan Carlos Basurto Davila>Ya mencionando que no podemos simplemente
+agarrar, ponerlo acá y ya no,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/540-1
+00:54:14.035 --> 00:54:17.939
+<v Juan Carlos Basurto Davila>y va a funcionar. No vamos,
+encendemos el switch y va a funcionar</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/540-2
+00:54:17.939 --> 00:54:22.257
+<v Juan Carlos Basurto Davila>porque evidentemente no es el caso para
+persistencia especialmente, ¿no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/544-0
+00:54:23.457 --> 00:54:28.917
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Pero bueno, si se tiene que modificar,
+se tiene que modificar las funciones de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/541-0
+00:54:26.657 --> 00:54:26.977
+<v Juan Carlos Basurto Davila>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/542-0
+00:54:28.817 --> 00:54:29.177
+<v Juan Carlos Basurto Davila>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/544-1
+00:54:28.917 --> 00:54:32.995
+<v Ana Bel&#233;n de la Morena &#193;lvarez>persistencia en concreto de cambiar una
+sintaxis por otra,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/543-0
+00:54:30.777 --> 00:54:31.217
+<v Juan Carlos Basurto Davila>Total.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/544-2
+00:54:32.995 --> 00:54:37.280
+<v Ana Bel&#233;n de la Morena &#193;lvarez>pero en teoría eso se debería ser
+factible con poco esfuerzo,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/544-3
+00:54:37.280 --> 00:54:43.017
+<v Ana Bel&#233;n de la Morena &#193;lvarez>por decirlo de alguna forma. Entonces ahí,
+si queréis, podemos intentar organizar.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/546-0
+00:54:43.137 --> 00:54:47.799
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Para primeros de la semana que viene,
+o incluso el a lo mejor incluso el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/546-1
+00:54:47.799 --> 00:54:50.610
+<v Ana Bel&#233;n de la Morena &#193;lvarez>viernes,
+a lo mejor es un poco precipitado,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/546-2
+00:54:50.610 --> 00:54:53.803
+<v Ana Bel&#233;n de la Morena &#193;lvarez>pero si no,
+el lunes intentamos cerrar una sesión</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/546-3
+00:54:53.803 --> 00:54:58.658
+<v Ana Bel&#233;n de la Morena &#193;lvarez>donde las personas que ahora mismo están
+evolucionando ese framework, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/545-0
+00:54:55.377 --> 00:54:57.057
+<v Miguel Traspuesto>Sí, pero yo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/546-4
+00:54:58.658 --> 00:55:02.937
+<v Ana Bel&#233;n de la Morena &#193;lvarez>aunque ya tiene poca evolución,
+más que nada la están consumiendo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/548-0
+00:55:03.017 --> 00:55:07.963
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Os la os lo puedan mostrar y que lo
+tengáis en mente de cara a la nueva</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/547-0
+00:55:07.337 --> 00:55:08.017
+<v Miguel Traspuesto>Cristo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/548-1
+00:55:07.963 --> 00:55:09.337
+<v Ana Bel&#233;n de la Morena &#193;lvarez>plataforma de datos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/552-0
+00:55:11.057 --> 00:55:16.340
+<v Miguel Traspuesto>Vale, solo por resumir, para ir tapando,
+que imagino que estáis ocupados.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/549-0
+00:55:12.417 --> 00:55:12.737
+<v Juan Carlos Basurto Davila>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/552-1
+00:55:16.340 --> 00:55:20.196
+<v Miguel Traspuesto>Han salido aquí 2 sesiones que es con la
+parte de IA,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/552-2
+00:55:20.196 --> 00:55:24.765
+<v Miguel Traspuesto>esta última del framework y luego,
+adicionalmente, Juan Carlos,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/550-0
+00:55:21.417 --> 00:55:21.777
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/551-0
+00:55:22.937 --> 00:55:23.257
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/552-3
+00:55:24.765 --> 00:55:28.977
+<v Miguel Traspuesto>para que lo sepas,
+tenemos otra necesaria para terminar el</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/552-4
+00:55:28.977 --> 00:55:29.977
+<v Miguel Traspuesto>último bloque.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/553-0
+00:55:30.417 --> 00:55:34.497
+<v Miguel Traspuesto>De conversación de la de las preguntas
+que estamos siguiendo, vale,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/553-1
+00:55:34.497 --> 00:55:38.937
+<v Miguel Traspuesto>entonces tenemos 3 horitas pendientes de
+las que vamos a estar hablando y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/553-2
+00:55:38.937 --> 00:55:40.137
+<v Miguel Traspuesto>viéndonos las caras.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/555-0
+00:55:41.057 --> 00:55:41.777
+<v Miguel Traspuesto>Por lo menos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/554-0
+00:55:41.217 --> 00:55:41.497
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/556-0
+00:55:41.297 --> 00:55:42.177
+<v Juan Carlos Basurto Davila>No me molesto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/557-0
+00:55:43.057 --> 00:55:43.457
+<v Miguel Traspuesto>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/558-0
+00:55:43.377 --> 00:55:44.577
+<v Juan Carlos Basurto Davila>No molestes, está bien.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/559-0
+00:55:45.217 --> 00:55:47.377
+<v Miguel Traspuesto>¿Y Ana, ibas a decir 2 cosas?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/565-0
+00:55:45.217 --> 00:55:49.744
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Yo el viernes sí,
+yo el viernes me voy a dedicar 100 * 100%</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/565-1
+00:55:49.744 --> 00:55:54.724
+<v Ana Bel&#233;n de la Morena &#193;lvarez>a esta a este proyecto.
+Entonces yo por mi parte disponibilidad y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/565-2
+00:55:54.724 --> 00:56:00.911
+<v Ana Bel&#233;n de la Morena &#193;lvarez>a partir de la semana que viene también.
+Entonces ahí cuantas más reuniones mejor</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/560-0
+00:55:56.177 --> 00:55:57.817
+<v Miguel Traspuesto>Pero no es una buena.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/561-0
+00:55:59.297 --> 00:55:59.457
+<v Miguel Traspuesto>Aquí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/565-3
+00:56:00.911 --> 00:56:05.137
+<v Ana Bel&#233;n de la Morena &#193;lvarez>porque más podréis adelantar vosotros.
+La segunda cosa.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/562-0
+00:56:00.977 --> 00:56:01.497
+<v Miguel Traspuesto>A ver.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/563-0
+00:56:04.257 --> 00:56:04.657
+<v Miguel Traspuesto>Bueno.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/567-0
+00:56:05.217 --> 00:56:10.826
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Estuve hablando ayer con María Dávila,
+ya habló con Urbano por respecto a lo que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/564-0
+00:56:05.777 --> 00:56:06.657
+<v Miguel Traspuesto>Es.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/566-0
+00:56:07.817 --> 00:56:08.497
+<v Miguel Traspuesto>Mapas.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/567-1
+00:56:10.826 --> 00:56:14.565
+<v Ana Bel&#233;n de la Morena &#193;lvarez>es el yira.
+Tenemos que asegurar sincronización entre</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/567-2
+00:56:14.565 --> 00:56:20.244
+<v Ana Bel&#233;n de la Morena &#193;lvarez>el yira nuestro y el yira vuestro y muy
+importante que lo comenté en el kickoff y</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/567-3
+00:56:20.244 --> 00:56:24.537
+<v Ana Bel&#233;n de la Morena &#193;lvarez>que lo hablamos en la primera sesión.
+Necesitamos el listado.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/568-0
+00:56:24.897 --> 00:56:29.142
+<v Ana Bel&#233;n de la Morena &#193;lvarez>El Excel con los entregables vale para en
+base a ese Excel,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/568-1
+00:56:29.142 --> 00:56:34.731
+<v Ana Bel&#233;n de la Morena &#193;lvarez>nosotros elaborar la matriz RACI de quién
+es responsable de elaborar, validar,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/568-2
+00:56:34.731 --> 00:56:39.683
+<v Ana Bel&#233;n de la Morena &#193;lvarez>revisar cada uno de los entregables y la
+fecha estimada de recepción,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/568-3
+00:56:39.683 --> 00:56:45.343
+<v Ana Bel&#233;n de la Morena &#193;lvarez>porque tenemos que terminar de cerrar el
+definition of ready y el definition of</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/568-4
+00:56:45.343 --> 00:56:45.697
+<v Ana Bel&#233;n de la Morena &#193;lvarez>down.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/570-0
+00:56:46.097 --> 00:56:50.417
+<v Ana Bel&#233;n de la Morena &#193;lvarez>De las principales épicas que se definan
+en el gira.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/569-0
+00:56:48.097 --> 00:56:48.577
+<v Miguel Traspuesto>Te gusta.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/575-0
+00:56:51.457 --> 00:56:54.612
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Y necesitamos nosotros internamente
+organizarnos, o sea,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/571-0
+00:56:51.537 --> 00:56:52.777
+<v Miguel Traspuesto>Vale dentro del.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/575-1
+00:56:54.612 --> 00:56:57.213
+<v Ana Bel&#233;n de la Morena &#193;lvarez>saber que si tenemos que validar un
+documento,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/572-0
+00:56:54.897 --> 00:56:55.257
+<v Miguel Traspuesto>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/573-0
+00:56:56.417 --> 00:56:56.817
+<v Miguel Traspuesto>Pues no.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/575-2
+00:56:57.213 --> 00:57:01.475
+<v Ana Bel&#233;n de la Morena &#193;lvarez>saber más o menos cuánto lo vamos a
+recibir y cuánto tiempo estimamos que va</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/574-0
+00:56:59.497 --> 00:57:01.057
+<v Miguel Traspuesto>Pero no.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/575-3
+00:57:01.475 --> 00:57:05.017
+<v Ana Bel&#233;n de la Morena &#193;lvarez>a llevar la validación para podernos
+también nosotros bloquear.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/576-0
+00:57:05.857 --> 00:57:08.900
+<v Miguel Traspuesto>Vale, sí, de eso os mandó,
+entiendo que sí,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/576-1
+00:57:08.900 --> 00:57:12.497
+<v Miguel Traspuesto>os mandó Urbano el la presentación del
+Geekov, ¿no?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-0
+00:57:12.937 --> 00:57:15.957
+<v Ana Bel&#233;n de la Morena &#193;lvarez>La presentación sí,
+pero quedamos el lunes en que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/578-0
+00:57:14.817 --> 00:57:15.377
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/577-0
+00:57:14.897 --> 00:57:15.257
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-1
+00:57:15.957 --> 00:57:20.063
+<v Ana Bel&#233;n de la Morena &#193;lvarez>elaboraríais un una matriz con todas las
+con todos los entregables,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/579-0
+00:57:16.577 --> 00:57:16.897
+<v Miguel Traspuesto>Yeah.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/580-0
+00:57:19.057 --> 00:57:19.537
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-2
+00:57:20.063 --> 00:57:24.955
+<v Ana Bel&#233;n de la Morena &#193;lvarez>la fecha estimada de entrega que tenéis,
+que además la tendremos que trasladar a</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/581-0
+00:57:22.497 --> 00:57:22.857
+<v Miguel Traspuesto>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-3
+00:57:24.955 --> 00:57:30.028
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Gira para revisar que no nos falta ningún
+entregable o que a lo mejor un entregable</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/582-0
+00:57:28.417 --> 00:57:29.337
+<v Miguel Traspuesto>Sí, sí, sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-4
+00:57:30.028 --> 00:57:34.498
+<v Ana Bel&#233;n de la Morena &#193;lvarez>lo tenemos que explicar en varios
+documentos por la envergadura que puede</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/583-0
+00:57:33.737 --> 00:57:34.137
+<v Miguel Traspuesto>Okay.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/586-5
+00:57:34.498 --> 00:57:37.457
+<v Ana Bel&#233;n de la Morena &#193;lvarez>suponer. Y adicional a eso,
+que vosotros sepáis.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/584-0
+00:57:36.737 --> 00:57:37.057
+<v Miguel Traspuesto>Yes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/591-0
+00:57:37.497 --> 00:57:40.795
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Es quien tiene que estar informado
+desentregable,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/585-0
+00:57:38.257 --> 00:57:38.617
+<v Miguel Traspuesto>Yes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/591-1
+00:57:40.795 --> 00:57:45.544
+<v Ana Bel&#233;n de la Morena &#193;lvarez>quien tiene que ser consultado,
+quien es responsable de aprobar y quien</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/587-0
+00:57:42.497 --> 00:57:42.977
+<v Miguel Traspuesto>Can you?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/588-0
+00:57:45.297 --> 00:57:45.617
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/591-2
+00:57:45.544 --> 00:57:49.897
+<v Ana Bel&#233;n de la Morena &#193;lvarez>es responsable de que ese entregable
+dentro de Ecoderes se tenga.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/589-0
+00:57:48.097 --> 00:57:48.897
+<v Miguel Traspuesto>Gracias.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/590-0
+00:57:50.417 --> 00:57:50.737
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/592-0
+00:57:50.737 --> 00:57:52.017
+<v Miguel Traspuesto>Correcto, sí, vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/593-0
+00:57:52.417 --> 00:57:55.555
+<v Juan Carlos Basurto Davila>¿Pero tengo que ir a la otra red,
+pero cuándo será la próxima vez que nos</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/593-1
+00:57:55.555 --> 00:57:56.657
+<v Juan Carlos Basurto Davila>vemos viernes está bien o?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-0
+00:57:57.297 --> 00:58:01.587
+<v Miguel Traspuesto>Yo, si queréis viernes,
+así intentamos solventar de aquí a mañana</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-1
+00:58:01.587 --> 00:58:05.292
+<v Miguel Traspuesto>los problemas que tiene el resto del
+equipo para entrar,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-2
+00:58:05.292 --> 00:58:10.427
+<v Miguel Traspuesto>así ya van a poder ver sesiones de las
+sesiones grabadas, las transcripciones,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-3
+00:58:10.427 --> 00:58:13.612
+<v Miguel Traspuesto>etcétera.
+Podemos empezar a trastear con vuestra</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-4
+00:58:13.612 --> 00:58:17.967
+<v Miguel Traspuesto>vuestro entorno y además,
+si ya hasta me das a nos das acceso a la</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/594-0
+00:58:15.537 --> 00:58:16.337
+<v Juan Carlos Basurto Davila>Vale, perfecto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/595-5
+00:58:17.967 --> 00:58:20.177
+<v Miguel Traspuesto>parte de box y tal para poder ver.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/596-0
+00:58:20.217 --> 00:58:24.076
+<v Miguel Traspuesto>Lo que hay detrás entre bambalinas,
+pues tiempo que ganamos para poder</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/596-1
+00:58:24.076 --> 00:58:26.577
+<v Miguel Traspuesto>descubrir cosas antes de la siguiente
+sesión.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/597-0
+00:58:27.457 --> 00:58:29.697
+<v Juan Carlos Basurto Davila>Vale, perfecto. lo.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/599-0
+00:58:28.817 --> 00:58:31.663
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Más allá,
+más allá de la sesión del viernes,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/599-1
+00:58:31.663 --> 00:58:36.597
+<v Ana Bel&#233;n de la Morena &#193;lvarez>el viernes sí sería interesante que
+adicional planificásemos ya la semana que</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/598-0
+00:58:33.897 --> 00:58:34.337
+<v Miguel Traspuesto>Casey.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/599-2
+00:58:36.597 --> 00:58:36.977
+<v Ana Bel&#233;n de la Morena &#193;lvarez>viene.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/600-0
+00:58:37.457 --> 00:58:40.217
+<v Miguel Traspuesto>Algún tipo de opción,
+digamos debería en el punto.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/602-0
+00:58:37.857 --> 00:58:42.060
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Vale exactamente cuáles son los objetivos
+que tenemos para la semana que viene,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/602-1
+00:58:42.060 --> 00:58:46.157
+<v Ana Bel&#233;n de la Morena &#193;lvarez>qué reuniones tenemos que convocar y a
+quién tenemos que invitar y cuáles son</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/601-0
+00:58:45.377 --> 00:58:47.977
+<v Miguel Traspuesto>Y de hecho, lo que pasa.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/602-2
+00:58:46.157 --> 00:58:48.522
+<v Ana Bel&#233;n de la Morena &#193;lvarez>las expectativas de la reunión.
+Y adicional,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/602-3
+00:58:48.522 --> 00:58:52.146
+<v Ana Bel&#233;n de la Morena &#193;lvarez>hay que dile al Urbano que tiene que
+empezar a montar los órganos de</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/602-4
+00:58:52.146 --> 00:58:52.777
+<v Ana Bel&#233;n de la Morena &#193;lvarez>seguimiento.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/603-0
+00:58:54.337 --> 00:58:54.737
+<v Miguel Traspuesto>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/604-0
+00:58:55.777 --> 00:58:57.897
+<v Juan Carlos Basurto Davila>Estaría bien de 11 a 12, perdón.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/605-0
+00:58:58.337 --> 00:59:00.257
+<v Miguel Traspuesto>Yo sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/606-0
+00:59:00.337 --> 00:59:01.377
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Por mi parte, sí.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/607-0
+00:59:01.537 --> 00:59:03.097
+<v Juan Carlos Basurto Davila>But blame.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/609-0
+00:59:02.097 --> 00:59:05.137
+<v Miguel Traspuesto>Y sí, como que no me.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/612-0
+00:59:04.177 --> 00:59:09.394
+<v Juan Carlos Basurto Davila>Vale, que no, que no puede.
+Qué pena porque no estuvo en esta reunión,</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/608-0
+00:59:04.257 --> 00:59:05.137
+<v Jose Antonio PILARTES>Por mí también.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/612-1
+00:59:09.394 --> 00:59:14.537
+<v Juan Carlos Basurto Davila>así que le va a tocar mover esos
+problemas. Vale, y a todo limpiando.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/610-0
+00:59:09.857 --> 00:59:10.097
+<v Ignacio Varcaro>No.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/611-0
+00:59:12.617 --> 00:59:13.457
+<v Miguel Traspuesto>What is?</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/615-0
+00:59:13.377 --> 00:59:17.857
+<v Ignacio Varcaro>Yo, Juan Carlos, no voy a estar, vale,
+te acordate que te que tenías hoy ahora.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/617-0
+00:59:14.897 --> 00:59:19.097
+<v Miguel Traspuesto>Sexbox hablemos de la tierra y el único
+es.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/614-0
+00:59:16.177 --> 00:59:17.337
+<v Juan Carlos Basurto Davila>sí, no te preocupes.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/616-0
+00:59:18.497 --> 00:59:18.977
+<v Juan Carlos Basurto Davila>Bye bye.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/619-0
+00:59:18.737 --> 00:59:23.137
+<v Ana Bel&#233;n de la Morena &#193;lvarez>La grabamos, no obstante, Ignacio,
+te toca el fin de semana vernos.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/620-0
+00:59:20.257 --> 00:59:25.497
+<v Juan Carlos Basurto Davila>Sí, sin problema y después la revisamos.
+Listo, gracias.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/618-0
+00:59:20.817 --> 00:59:21.177
+<v Ignacio Varcaro>Hi.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/631-0
+00:59:21.497 --> 00:59:31.537
+<v Miguel Traspuesto>Entonces, pues nada, chicos, fácil,
+buena tarde. No, hasta luego, chao.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/632-0
+00:59:26.097 --> 00:59:32.217
+<v Ana Bel&#233;n de la Morena &#193;lvarez>Hasta luego, gracias, hasta luego,
+gracias, hasta luego.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/621-0
+00:59:26.497 --> 00:59:26.897
+<v Ignacio Varcaro>Vale.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/624-0
+00:59:27.857 --> 00:59:30.297
+<v Juan Carlos Basurto Davila>Hasta luego, buenas noches. Chao, chao.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/622-0
+00:59:28.577 --> 00:59:29.457
+<v Anderson Ram&#237;rez Celis>Gracias.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/630-0
+00:59:30.337 --> 00:59:32.177
+<v Miguel Traspuesto>Está bien.</v>
+
+fa59b850-4b14-4fb1-84ea-77356158982b/633-0
+00:59:34.537 --> 00:59:36.377
+<v Angel PAZ>There's starting with a star.</v>

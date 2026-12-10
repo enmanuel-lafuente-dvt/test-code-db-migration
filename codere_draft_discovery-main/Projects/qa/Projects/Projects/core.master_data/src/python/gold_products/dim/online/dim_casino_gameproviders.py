@@ -1,0 +1,327 @@
+# Databricks notebook source
+# MAGIC %md
+# MAGIC ### Includes
+
+# COMMAND ----------
+
+from pyspark.sql.functions import col, row_number, when
+from pyspark.sql.window import Window
+from datetime import datetime, timedelta
+from utils.logs import Log
+from utils import functions_util, functions_delta
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Constants
+
+# COMMAND ----------
+
+# MAGIC %run ../../../constants
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Table Parameters
+
+# COMMAND ----------
+
+# PARÁMETROS DE TABLAS FUENTE
+TABLE_CDRID_GAMEPROVIDER = f"{CATALOG_PREFIX}silver_dynamics.codereid_cdrid_mscrm.cdr_gameproviderbase"
+TABLE_CDRID_STRINGMAP = f"{CATALOG_PREFIX}silver_dynamics.codereid_cdrid_mscrm.stringmapbase"
+TABLE_CABA_GAMEPROVIDER = f"{CATALOG_PREFIX}silver_dynamics.caba_mscrm.cdr_gameproviderbase"
+TABLE_CABA_STRINGMAP = f"{CATALOG_PREFIX}silver_dynamics.caba_mscrm.stringmapbase"
+
+# PARÁMETROS DE DESTINO
+DST_CATALOG = f"{CATALOG_PREFIX}gold_products" 
+DST_SCHEMA = "online"
+DST_TABLE = "dim_casino_game_providers"
+DST_FULL_TABLE_NAME = f"{DST_CATALOG}.{DST_SCHEMA}.{DST_TABLE}"
+LST_KEY = ['src_game_provider_id']
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Logs configuration
+
+# COMMAND ----------
+
+notebook_name = functions_util.get_notebook_name(dbutils)
+LogFileName = f"{notebook_name}_{TODAY_LOG.strftime('%H%M')}"
+ROOT_PATH = f"{ROOT_PATH_LOGS}/gold_products/dim/{notebook_name}"
+log = Log(ENV, dbutils, ROOT_PATH, TIME_PATH_LOG, LogFileName, stdout=True, save=True)
+log.info("## START PROCESS ##")
+log.info(f"Processing dimension table: {DST_FULL_TABLE_NAME}")
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Extract Data from CDRID
+
+# COMMAND ----------
+
+try:
+    log.info("START - Extracting data from CDRID")
+    
+    df_cdrid = spark.sql(f"""
+        SELECT 
+            gmp.cdr_gameProviderId as src_game_provider_id, 
+            gmp.cdr_name as game_provider,
+            CAST(gmp.statuscode AS STRING) as cod_status,
+            smb_sts.Value as status,
+            2 as source_code
+        FROM {TABLE_CDRID_GAMEPROVIDER} as gmp 
+        LEFT OUTER JOIN {TABLE_CDRID_STRINGMAP} AS smb_sts  
+            ON gmp.statuscode = smb_sts.AttributeValue 
+            AND smb_sts.ObjectTypeCode = 10018 
+            AND smb_sts.AttributeName = 'statuscode'
+    """)
+    
+    df_cdrid.createOrReplaceTempView("tmp_cdrid_gameprovider")
+    has_cdrid = bool(spark.sql("SELECT 1 FROM tmp_cdrid_gameprovider LIMIT 1").take(1))
+    log.info(f"CDRID data present: {'SI' if has_cdrid else 'NO'}")
+    
+except Exception as e:
+    log.error(f"Error extracting data from CDRID: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Extract Data from CABA
+
+# COMMAND ----------
+
+try:
+    log.info("START - Extracting data from CABA")
+    
+    df_caba = spark.sql(f"""
+        SELECT 
+            gmp.cdr_gameProviderId as src_game_provider_id, 
+            gmp.cdr_name as game_provider,
+            CAST(gmp.statuscode AS STRING) as cod_status,
+            smb_sts.Value as status,
+            5 as source_code
+        FROM {TABLE_CABA_GAMEPROVIDER} as gmp 
+        LEFT OUTER JOIN {TABLE_CABA_STRINGMAP} AS smb_sts
+            ON gmp.statuscode = smb_sts.AttributeValue 
+            AND smb_sts.ObjectTypeCode = 10034 
+            AND smb_sts.AttributeName = 'statuscode'
+    """)
+    
+    df_caba.createOrReplaceTempView("tmp_caba_gameprovider")
+    has_caba = bool(spark.sql("SELECT 1 FROM tmp_caba_gameprovider LIMIT 1").take(1))
+    log.info(f"CABA data present: {'SI' if has_caba else 'NO'}")
+    
+except Exception as e:
+    log.error(f"Error extracting data from CABA: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Union Data Sources
+
+# COMMAND ----------
+
+try:
+    log.info("START - Union CDRID and CABA data")
+    
+    # Unir CDRID y CABA
+    df_union = df_cdrid.unionByName(df_caba)
+    
+    # Eliminar duplicados con prioridad por fuente (CDRID > CABA)
+    priority = when(col("source_code") == 2, 1).when(col("source_code") == 5, 2).otherwise(99)
+    w = Window.partitionBy("src_game_provider_id").orderBy(priority)
+    df_union = (
+        df_union
+        .withColumn("rn", row_number().over(w))
+        .filter(col("rn") == 1)
+        .drop("rn")
+    )
+    
+    df_union.createOrReplaceTempView("tmp_union_gameprovider")
+    has_union = bool(spark.sql("SELECT 1 FROM tmp_union_gameprovider LIMIT 1").take(1))
+    log.info(f"Total unique records after union: {'SI' if has_union else 'NO'}")
+    
+except Exception as e:
+    log.error(f"Error in union operation: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Create Destination Table with Auto-increment ID
+
+# COMMAND ----------
+
+try:
+    log.info(f"START - Creating table structure if not exists {DST_FULL_TABLE_NAME}")
+    
+    spark.sql(f"""
+        CREATE TABLE IF NOT EXISTS {DST_FULL_TABLE_NAME} (
+            id_game_provider BIGINT GENERATED BY DEFAULT AS IDENTITY (START WITH 1 INCREMENT BY 1),
+            src_game_provider_id STRING,
+            game_provider STRING,
+            cod_status STRING,
+            status STRING,
+            source_code INT,
+            hashcode STRING,
+            insert_date TIMESTAMP,
+            update_date TIMESTAMP
+        )
+        USING DELTA
+        CLUSTER BY AUTO
+        TBLPROPERTIES (
+            delta.enableChangeDataFeed = false,
+            delta.autoOptimize.optimizeWrite = true,
+            delta.autoOptimize.autoCompact = true
+        )
+    """)
+    
+    log.info(f"Table structure created/verified for {DST_FULL_TABLE_NAME}")
+    
+except Exception as e:
+    log.error(f"ERROR creating table structure {DST_FULL_TABLE_NAME}: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Insert Special Records
+
+# COMMAND ----------
+
+
+try:
+    log.info("START - Inserting special records")
+    
+    # Registro DESCONOCIDO (id_game_provider = 0)
+    exists_desconocido = bool(spark.sql(f"""
+        SELECT 1
+        FROM {DST_FULL_TABLE_NAME} 
+        WHERE id_game_provider = 0
+        LIMIT 1
+    """).take(1))
+    
+    if not exists_desconocido:
+        spark.sql(f"""
+            INSERT INTO {DST_FULL_TABLE_NAME} 
+            (id_game_provider, src_game_provider_id, game_provider, 
+             cod_status, status, source_code, insert_date, update_date)
+            VALUES 
+            (0, '0', 'DESCONOCIDO', 
+             '0', 'DESCONOCIDO', 0, current_timestamp(), current_timestamp())
+        """)
+        log.info("DESCONOCIDO record inserted")
+    else:
+        log.info("DESCONOCIDO record already exists")
+    
+    # Registro GreenPlay (id_game_provider = -1)
+    exists_greenplay = bool(spark.sql(f"""
+        SELECT 1
+        FROM {DST_FULL_TABLE_NAME} 
+        WHERE id_game_provider = -1
+        LIMIT 1
+    """).take(1))
+    
+    if not exists_greenplay:
+        spark.sql(f"""
+            INSERT INTO {DST_FULL_TABLE_NAME} 
+            (id_game_provider, src_game_provider_id, game_provider, 
+             cod_status, status, source_code, insert_date, update_date)
+            VALUES 
+            (-1, '-1', 'GreenPlay', 
+             '1', 'Activo', 0, current_timestamp(), current_timestamp())
+        """)
+        log.info("GreenPlay record inserted")
+    else:
+        log.info("GreenPlay record already exists")
+    
+    # Registro Playtech (id_game_provider = -2)
+    exists_playtech = bool(spark.sql(f"""
+        SELECT 1
+        FROM {DST_FULL_TABLE_NAME} 
+        WHERE id_game_provider = -2
+        LIMIT 1
+    """).take(1))
+    
+    if not exists_playtech:
+        spark.sql(f"""
+            INSERT INTO {DST_FULL_TABLE_NAME} 
+            (id_game_provider, src_game_provider_id, game_provider, 
+             cod_status, status, source_code, insert_date, update_date)
+            VALUES 
+            (-2, '-2', 'Playtech', 
+             '1', 'Activo', 0, current_timestamp(), current_timestamp())
+        """)
+        log.info("Playtech record inserted")
+    else:
+        log.info("Playtech record already exists")
+    
+    log.info("Special records verification completed")
+    
+except Exception as e:
+    log.error(f"Error inserting special records: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Add Audit Columns
+
+# COMMAND ----------
+
+try:
+    log.info(f"START - Adding audit columns")
+    
+    # Aplicamos función para crear las columnas de auditoría
+    df_final = functions_delta.add_audit_columns(spark, df_union)
+    
+    log.info(f"FINISH - Audit columns added successfully")
+    
+except Exception as e:
+    log.error(f"ERROR adding audit columns: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Write Destination Table
+
+# COMMAND ----------
+
+try:
+    if not has_union:
+        log.info(f"NO DATA TO WRITE IN TABLE {DST_FULL_TABLE_NAME}")
+    else:
+        log.info(f"START - Merging data into dimension table {DST_FULL_TABLE_NAME}")
+        
+        # Merge en la tabla dimensión preservando auditoría
+        functions_delta.merge_data_uc_schema_evolution_by_key_for_audit_columns(spark, DST_FULL_TABLE_NAME, df_final, LST_KEY)
+        
+        log.info(f"FINISH - Successfully merged records in {DST_FULL_TABLE_NAME}")
+        
+except Exception as e:
+    log.error(f"ERROR merging data into table {DST_FULL_TABLE_NAME}: {e}")
+    raise e
+
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ### Process Summary
+
+# COMMAND ----------
+
+# Cerrar log
+log.info("## PROCESS COMPLETED SUCCESSFULLY ##")
+log.info(f"Data present - CDRID: {'SI' if has_cdrid else 'NO'}")
+log.info(f"Data present - CABA: {'SI' if has_caba else 'NO'}")
+log.info(f"Data present - UNION: {'SI' if has_union else 'NO'}")
+log.info(f"Destination table: {DST_FULL_TABLE_NAME}")
+log.info(f"Process type: Dimension merge (preserves audit columns)")
+log.close()
+
+# COMMAND ----------
+
+

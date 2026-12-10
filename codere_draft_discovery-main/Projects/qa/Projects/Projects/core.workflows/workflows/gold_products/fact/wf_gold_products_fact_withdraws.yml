@@ -1,0 +1,97 @@
+resources:
+  jobs:
+    wf_gold_products_fact_withdraws:
+      name: wf_gold_products_fact_withdraws
+      tasks:
+        - task_key: fact_withdraw_taxs_mex
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/sportbook/fact_withdraw_taxs
+            base_parameters:
+              COUNTRY: MEX
+              DAYS_BACK: ""
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_withdraws_transactions_2_1_caba
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_1_caba
+            base_parameters:
+              ACTION_CODE: U
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_withdraws_transactions_2_2_codere_id
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_2_codere_id
+            base_parameters:
+              ACTION_CODE: U
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_withdraws_transactions_2_3_playtech_mx
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_2_3_playtech_mx
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_withdraws_transactions_3_union
+          depends_on:
+            - task_key: fact_withdraws_transactions_2_1_caba
+            - task_key: fact_withdraws_transactions_2_2_codere_id
+            - task_key: fact_withdraws_transactions_2_3_playtech_mx
+          run_if: AT_LEAST_ONE_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_3_union
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_withdraws_transactions_4_postprocess_campos_calculados
+          depends_on:
+            - task_key: fact_withdraws_transactions_3_union
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_withdraws_transactions/fact_withdraws_transactions_4_postprocess_campos_calculados
+            base_parameters:
+              PROCESS_NULL_ONLY: "true"
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_withdraws
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+      job_clusters:
+        - job_cluster_key: large_gold_products_fact_withdraws
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: sportbook
+        Historico: "false"
+        Origen: silver_staging
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

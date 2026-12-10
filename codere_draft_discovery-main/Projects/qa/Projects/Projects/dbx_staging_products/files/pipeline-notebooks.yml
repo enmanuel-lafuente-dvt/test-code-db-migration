@@ -1,0 +1,163 @@
+trigger:
+  branches:
+    include:
+      - development
+      - sandbox
+  paths:
+    exclude:
+      - README.md
+pr:
+  branches:
+    include:
+      - development
+  paths:
+    exclude:
+      - README.md
+
+stages:
+- stage: toDevelopment
+  variables:
+    - group: OnDevelopment
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/development')
+  jobs:
+  - job: development
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - script: |
+        echo "Showing contents of .databrickscfg"
+        cat $HOME/.databrickscfg
+      displayName: "Check .databrickscfg File"
+
+    - checkout: self
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+
+    - script: |
+        echo "Copiando notebooks (arg, pan, ita, esp, ury) hacia notebooks-bundle"
+        for dir in arg pan ita esp ury; do
+          if [ -d "$dir" ]; then
+            cp -r "$dir" notebooks-bundle/
+            echo "Copiado: $dir"
+          else
+            echo "Directorio no encontrado (omitido): $dir"
+          fi
+        done
+      displayName: "Copiar notebooks a notebooks-bundle"
+
+    - task: AzureCLI@2
+      displayName: Deploy notebooks with Databricks CLI
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo " env = $(env)"
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+
+          # Despliegue de notebooks
+          cd notebooks-bundle
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)
+
+        keepAzSessionActive: true
+- stage: toQA
+  variables:
+    - group: OnPreproduction
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/sandbox')
+  jobs:
+  - job: preproduction
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI
+
+    - script: |
+        echo "Showing contents of .databrickscfg"
+        cat $HOME/.databrickscfg
+      displayName: "Check .databrickscfg File"
+
+    - checkout: self
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+
+    - script: |
+        echo "Copiando notebooks (arg, esp, ita, ury) hacia notebooks-bundle"
+        cp -r arg notebooks-bundle/arg
+        cp -r esp notebooks-bundle/esp
+        cp -r ita notebooks-bundle/ita
+        cp -r ury notebooks-bundle/ury
+      displayName: "Copiar notebooks a notebooks-bundle"
+
+    - task: AzureCLI@2
+      displayName: Deploy notebooks with Databricks CLI
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo " env = $(env)"
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+
+          # Despliegue de notebooks
+          cd notebooks-bundle
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)
+
+        keepAzSessionActive: true

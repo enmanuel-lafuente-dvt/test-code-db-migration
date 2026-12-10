@@ -1,0 +1,114 @@
+resources:
+  jobs:
+    wf_orch_gold_products_static_dim:
+      name: wf_orch_gold_products_static_dim
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: dim_arc_bet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_arc_bet
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_bet_classification
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_bet_classification
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_bet_status
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_bet_status
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_bet_type_leg
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_bet_type_leg
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_calendar
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_calendar
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_improve_bet_prize
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_improve_bet_prize
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_number_of_bet_lines
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_number_of_bet_lines
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_online_device
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_online_device
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_parlay_bet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_parlay_bet
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_payback_bet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_payback_bet
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_range_amount_placed_bet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_range_amount_placed_bet
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_transaction_status
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_transaction_status
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_type_of_bet
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_type_of_bet
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_vertical_game
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/statics/dim_vertical_game
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_static_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_gold_products_static_dim
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: gold_products
+        Origen: silver_staging
+      queue:
+        enabled: true

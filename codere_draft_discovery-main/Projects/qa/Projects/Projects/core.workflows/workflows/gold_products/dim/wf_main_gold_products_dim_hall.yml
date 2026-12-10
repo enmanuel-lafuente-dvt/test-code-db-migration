@@ -1,0 +1,48 @@
+resources:
+  jobs:
+    wf_main_gold_products_dim_hall:
+      name: wf_main_gold_products_dim_hall
+      tasks:
+        - task_key: fictitious_halls
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/fictitious_halls
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: silver_dim_hall
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/dynamics_css/dim_hall
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: gold_products_dim_hall
+          depends_on:
+            - task_key: silver_dim_hall
+            - task_key: fictitious_halls
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/dim/dim_hall
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_dim
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+      job_clusters:
+        - job_cluster_key: large_gold_products_dim
+          new_cluster: "${var.large_cluster_job}"
+        - job_cluster_key: small_gold_products_dim
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Origen: silver_staging
+      queue:
+        enabled: true

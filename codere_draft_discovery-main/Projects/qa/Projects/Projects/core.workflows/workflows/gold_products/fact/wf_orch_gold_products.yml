@@ -1,0 +1,83 @@
+resources:
+  jobs:
+    wf_orch_gold_products:
+      name: wf_orch_gold_products
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 4 15 0,7,14 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status}
+      tasks:
+        - task_key: wf_silver_staging_bgt
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_bgt.id}
+        - task_key: wf_silver_staging_playtech
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_staging_playtech.id}
+        - task_key: wf_orch_gold_products_dim
+          depends_on:
+            - task_key: wf_silver_staging_bgt
+            - task_key: wf_silver_staging_playtech
+          run_job_task:
+            job_id: ${resources.jobs.wf_orch_gold_products_dim.id}
+        - task_key: wf_gold_products_sportbook_fact_bet_unit_activity
+          depends_on:
+            - task_key: wf_orch_gold_products_dim
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_bet_unit_activity.id}
+        - task_key: wf_gold_products_fact_bet_ticket
+          depends_on:
+            - task_key: wf_gold_products_sportbook_fact_bet_unit_activity
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_bet_ticket.id}
+        - task_key: wf_gold_products_fact_transactions
+          depends_on:
+            - task_key: wf_gold_products_fact_bet_ticket
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_transactions.id}
+        - task_key: wf_gold_products_fact_bet_leg_transactions
+          depends_on:
+            - task_key: wf_gold_products_fact_transactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_bet_leg_transactions.id}
+        - task_key: wf_gold_products_sportbook_fact_sports_shop_transactions
+          depends_on:
+            - task_key: wf_gold_products_fact_bet_leg_transactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_sportbook_fact_sports_shop_transactions.id}
+        - task_key: wf_gold_products_online_fact_casino_slots
+          depends_on:
+            - task_key: wf_gold_products_sportbook_fact_sports_shop_transactions
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_online_fact_casino_slots.id}
+        - task_key: wf_gold_products_fact_deposits
+          depends_on:
+            - task_key: wf_gold_products_online_fact_casino_slots
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_deposits.id}
+        - task_key: wf_gold_products_fact_withdraws
+          depends_on:
+            - task_key: wf_gold_products_fact_deposits
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_withdraws.id}
+        - task_key: wf_gold_products_fact_bonus_casino
+          depends_on:
+            - task_key: wf_gold_products_fact_withdraws
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_bonus_casino.id}
+        - task_key: wf_gold_products_fact_balances
+          depends_on:
+            - task_key: wf_gold_products_fact_bonus_casino
+          run_job_task:
+            job_id: ${resources.jobs.wf_gold_products_fact_balances.id}
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

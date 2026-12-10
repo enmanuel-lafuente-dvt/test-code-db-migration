@@ -1,0 +1,129 @@
+resources:
+  jobs:
+    wf_orch_bgt_viena_hist_mapping:
+      name: wf_orch_bgt_viena_hist_mapping
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: bronze_hist_country_group
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_country_group
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_countrys
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_countrys
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_events
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_events
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_games
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_games
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_leagues
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_leagues
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_results
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_results
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: bronze_hist_mapping_sports
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/viena/hist_mapping_sports
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_country_group
+          depends_on:
+            - task_key: bronze_hist_country_group
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_country_group
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_countrys
+          depends_on:
+            - task_key: bronze_hist_mapping_countrys
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_countrys
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_events
+          depends_on:
+            - task_key: bronze_hist_mapping_events
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_events
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_games
+          depends_on:
+            - task_key: bronze_hist_mapping_games
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_games
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_leagues
+          depends_on:
+            - task_key: bronze_hist_mapping_leagues
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_leagues
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_results
+          depends_on:
+            - task_key: bronze_hist_mapping_results
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_results
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: silver_hist_mapping_sports
+          depends_on:
+            - task_key: bronze_hist_mapping_sports
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/viena/hist_mapping_sports
+            source: WORKSPACE
+          job_cluster_key: small_orch_bgt_viena_hist_mapping
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_orch_bgt_viena_hist_mapping
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: codere
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true

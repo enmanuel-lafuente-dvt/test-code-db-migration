@@ -1,0 +1,98 @@
+resources:
+  jobs:
+    wf_silver_bgt_victoria_userservice_umparametervalues:
+      name: wf_silver_bgt_victoria_userservice_umparametervalues
+      tasks:
+        - task_key: check_last_execution_mode
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/check_last_execution_mode
+            source: WORKSPACE
+          job_cluster_key: small_userservice_umparametervalues
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: check_mode
+          depends_on:
+            - task_key: check_last_execution_mode
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.check_last_execution_mode.values.last_execution_mode}}"
+            right: Full
+        - task_key: truncate_tables
+          depends_on:
+            - task_key: check_mode
+              outcome: "true"
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/truncate_tables
+            source: WORKSPACE
+          job_cluster_key: small_userservice_umparametervalues
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: generate_id_ranges
+          depends_on:
+            - task_key: truncate_tables
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/generate_id_ranges
+            source: WORKSPACE
+          job_cluster_key: small_userservice_umparametervalues
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_id_ranges
+          for_each_task:
+            inputs: "{{tasks.generate_id_ranges.values.range_id}}"
+            concurrency: 8
+            task:
+              task_key: by_blocks_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/victoria/victoria_userservice/umparametervalues
+                base_parameters:
+                  id_ini: "{{input.id_ini}}"
+                  id_fin: "{{input.id_fin}}"
+                source: WORKSPACE
+              job_cluster_key: small_userservice_umparametervalues
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: main_standard_process_incremental
+          depends_on:
+            - task_key: check_mode
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/victoria/victoria_userservice/umparametervalues
+            source: WORKSPACE
+          job_cluster_key: small_userservice_umparametervalues
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: register_checkpoint
+          depends_on:
+            - task_key: by_blocks
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/bgt/register_checkpoint
+            source: WORKSPACE
+          job_cluster_key: small_userservice_umparametervalues
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_userservice_umparametervalues
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: victoria_userservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DST_CATALOG
+          default: silver_bgt_victoria
+        - name: DST_SCHEMA
+          default: victoria_userservice
+        - name: DST_TABLE
+          default: umparametervalues
+        - name: PRIMARY_KEY
+          default: pv_ParameterValuesId
+        - name: SRC_CATALOG
+          default: bronze_bgt_victoria
+        - name: SRC_SCHEMA
+          default: victoria_userservice
+        - name: SRC_TABLE
+          default: umparametervalues

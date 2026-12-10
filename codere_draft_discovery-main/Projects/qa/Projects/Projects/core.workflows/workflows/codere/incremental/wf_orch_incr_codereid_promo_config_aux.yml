@@ -1,0 +1,409 @@
+resources:
+  jobs:
+    wf_orch_incr_codereid_promo_config_aux:
+      name: wf_orch_incr_codereid_promo_config_aux
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/6 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_codereid_promo_config}
+      tasks:
+        # =====================================================================
+        # FASE 1: AUX_CDRID — Monitoring + 3 notebooks en paralelo
+        # =====================================================================
+        - task_key: monitoring_aux_cdrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            base_parameters:
+              MONITORING_SOURCE: lhf_codereid_monitoring
+              MONITORING_SCHEMA: dbo
+              MONITORING_TABLE: controlreplagag
+              MONITORING_DATABASE: AUX_CDRID
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdridissuedpromotopbsvoucher
+          depends_on:
+            - task_key: monitoring_aux_cdrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/cdridissuedpromotopbsvoucher
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: depositdraw_aux_cdrid
+          depends_on:
+            - task_key: monitoring_aux_cdrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/depositdraw
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: taxretentionwithdraw
+          depends_on:
+            - task_key: monitoring_aux_cdrid
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/aux_crdrid/taxretentionwithdraw
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # =====================================================================
+        # FASE 2: PlaytechMX — Monitoring + 4 notebooks en paralelo
+        # Depende de que FASE 1 complete (ALL_DONE)
+        # =====================================================================
+        - task_key: monitoring_playtechmx
+          depends_on:
+            - task_key: cdridissuedpromotopbsvoucher
+            - task_key: depositdraw_aux_cdrid
+            - task_key: taxretentionwithdraw
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            base_parameters:
+              MONITORING_SOURCE: lhf_codereid_monitoring
+              MONITORING_SCHEMA: dbo
+              MONITORING_TABLE: controlreplagag
+              MONITORING_DATABASE: PlaytechMX
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: contactsplaytechsiebel
+          depends_on:
+            - task_key: monitoring_playtechmx
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/contactsplaytechsiebel
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: depositdraw_playtechmx
+          depends_on:
+            - task_key: monitoring_playtechmx
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/depositdraw
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playercards
+          depends_on:
+            - task_key: monitoring_playtechmx
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/playercards
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: transactions
+          depends_on:
+            - task_key: monitoring_playtechmx
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/transactions
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # =====================================================================
+        # FASE 3: CDRID_MSCRM — Monitoring + 4 cadenas en serie (max 4 paralelas)
+        # Depende de que FASE 2 complete (ALL_DONE)
+        # =====================================================================
+        - task_key: monitoring_cdrid_mscrm
+          depends_on:
+            - task_key: contactsplaytechsiebel
+            - task_key: depositdraw_playtechmx
+            - task_key: playercards
+            - task_key: transactions
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            base_parameters:
+              MONITORING_SOURCE: lhf_codereid_monitoring
+              MONITORING_SCHEMA: dbo
+              MONITORING_DATABASE: CDRID_MSCRM
+              MONITORING_TABLE: controlreplagag
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 1: auditbase → cdr_issuedpromobase → cdr_ticketpromopointsbase → iav_sistemabase
+        - task_key: auditbase
+          depends_on:
+            - task_key: monitoring_cdrid_mscrm
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/auditbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_issuedpromobase
+          depends_on:
+            - task_key: auditbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_issuedpromobase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_ticketpromopointsbase
+          depends_on:
+            - task_key: cdr_issuedpromobase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_ticketpromopointsbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: iav_sistemabase
+          depends_on:
+            - task_key: cdr_ticketpromopointsbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/iav_sistemabase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 2: cdr_coderecardassociationbase → cdr_playerpromotionbase → cdr_userbonusbase → stringmapbase
+        - task_key: cdr_coderecardassociationbase
+          depends_on:
+            - task_key: monitoring_cdrid_mscrm
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_coderecardassociationbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_playerpromotionbase
+          depends_on:
+            - task_key: cdr_coderecardassociationbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_playerpromotionbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_userbonusbase
+          depends_on:
+            - task_key: cdr_playerpromotionbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_userbonusbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: stringmapbase
+          depends_on:
+            - task_key: cdr_userbonusbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/stringmapbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 3: cdr_deliveredvoucherbase → cdr_partnerconfigurationbase → cdr_voucherbase → timezonedefinitionbase
+        - task_key: cdr_deliveredvoucherbase
+          depends_on:
+            - task_key: monitoring_cdrid_mscrm
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_deliveredvoucherbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_partnerconfigurationbase
+          depends_on:
+            - task_key: cdr_deliveredvoucherbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_partnerconfigurationbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_voucherbase
+          depends_on:
+            - task_key: cdr_partnerconfigurationbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_voucherbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonedefinitionbase
+          depends_on:
+            - task_key: cdr_voucherbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/timezonedefinitionbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 4: cdr_freebetpromobase → cdr_promodeliveryconfigbase → iav_partnerbase → timezonerulebase
+        - task_key: cdr_freebetpromobase
+          depends_on:
+            - task_key: monitoring_cdrid_mscrm
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_freebetpromobase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_promodeliveryconfigbase
+          depends_on:
+            - task_key: cdr_freebetpromobase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_promodeliveryconfigbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: iav_partnerbase
+          depends_on:
+            - task_key: cdr_promodeliveryconfigbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/iav_partnerbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonerulebase
+          depends_on:
+            - task_key: iav_partnerbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/timezonerulebase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: delete_check_dynamics
+          depends_on:
+            - task_key: iav_sistemabase
+            - task_key: stringmapbase
+            - task_key: timezonedefinitionbase
+            - task_key: timezonerulebase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/delete_check_dynamics
+            source: WORKSPACE
+          job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          max_retries: 1
+          min_retry_interval_millis: 60000
+      # =========================================================================
+      # CLUSTER
+      # =========================================================================
+      job_clusters:
+        - job_cluster_key: medium_silver_codereid_promo_config_aux_cluster
+          new_cluster: "${var.medium_cluster_job}"
+      tags:
+        Origen: CODEREID
+        deploy: bundle
+      queue:
+        enabled: true

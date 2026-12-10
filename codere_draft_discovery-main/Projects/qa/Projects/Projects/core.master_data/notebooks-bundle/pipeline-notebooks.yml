@@ -1,0 +1,350 @@
+trigger:
+  branches:
+    include:
+      - development
+      - sandbox
+      - production
+  paths:
+    exclude:
+      - README.md 
+pr:
+  branches:
+    include:
+      - development
+      - sandbox
+      - production
+  paths:
+    exclude:
+      - README.md
+
+stages:
+# ===================== STAGE 1: DEV =====================
+- stage: toDevelopment
+  variables:
+    - group: OnDevelopment
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/development')
+  jobs:
+  - job: development
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+   
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI   
+
+    - script: |
+        echo "Showing contents of .databrickscfg"
+        cat $HOME/.databrickscfg
+      displayName: "Check .databrickscfg File" 
+
+
+    - checkout: self
+      persistCredentials: true
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+      
+    - script: |
+        echo "Copiando src hacia notebooks-bundle sin modificar el repo principal"
+        cp -r src notebooks-bundle/src
+      displayName: "Agregar src a notebooks-bundle"  
+
+    - task: AzureCLI@2
+      displayName: Deploy only notebooks with Databricks CLI
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo " env = $(env)"        
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+          
+          # Despliegue de notebooks
+          cd notebooks-bundle         
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)
+        keepAzSessionActive: true 
+
+# ===================== STAGE 2: QA =====================    
+- stage: toQA
+  variables:
+    - group: OnPreproduction
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/sandbox')
+  jobs:
+  - job: preproduction
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+   
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI   
+
+    - script: |
+        echo "Showing contents of .databrickscfg"
+        cat $HOME/.databrickscfg
+      displayName: "Check .databrickscfg File" 
+
+
+    - checkout: self
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+      
+    - script: |
+        echo "Copiando src hacia notebooks-bundle sin modificar el repo principal"
+        cp -r src notebooks-bundle/src
+      displayName: "Agregar src a notebooks-bundle"  
+
+    - task: AzureCLI@2
+      displayName: Deploy only notebooks with Databricks CLI
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo " env = $(env)"        
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+          
+          # Despliegue de notebooks
+          cd notebooks-bundle         
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)        
+          
+        keepAzSessionActive: true   
+
+# ===================== STAGE 3: PRD =====================
+- stage: toProduction
+  variables:
+    - group: OnProduction
+  condition: |
+    eq(variables['Build.SourceBranch'], 'refs/heads/production')
+  jobs:
+  - job: production
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+   
+    steps:
+    - script: env | sort
+      displayName: 'Environment / Context'
+
+    - script: |
+        python --version
+      displayName: 'Check Python version'
+
+    - bash: |
+          echo "antes del install "
+          # Install Databricks CLI - see https://learn.microsoft.com/en-us/azure/databricks/dev-tools/ci-cd/ci-cd-azure-devops
+            curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+          #
+
+          # Verify installation
+          databricks --version
+
+          # Create databricks config file
+          file=~/.databrickscfg
+
+          if [ -f $file ] ; then
+              rm $file
+          fi        
+
+          echo "[DEFAULT]" >> ~/.databrickscfg
+          echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: Setup Databricks CLI   
+
+    - script: |
+        echo "Showing contents of .databrickscfg"
+        cat $HOME/.databrickscfg
+      displayName: "Check .databrickscfg File" 
+
+
+    - checkout: self
+      persistCredentials: true
+      displayName: 'Checkout & Build.Reason: $(Build.Reason) & Build.SourceBranchName: $(Build.SourceBranchName)'
+      
+    - script: |
+        echo "Copiando src hacia notebooks-bundle sin modificar el repo principal"
+        cp -r src notebooks-bundle/src
+      displayName: "Agregar src a notebooks-bundle"  
+
+    - task: AzureCLI@2
+      displayName: Deploy only notebooks with Databricks CLI
+      inputs:
+        azureSubscription: 'sc-dbx-pro-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          echo " env = $(env)"        
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+          
+          # Despliegue de notebooks
+          cd notebooks-bundle         
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)        
+          
+        keepAzSessionActive: true
+
+# ===================== STAGE 4: TAG =====================   
+- stage: Create_Tag
+  displayName: 'Crear Tag '
+  dependsOn:
+  - toDevelopment
+  - toQA
+  - toProduction
+  condition:  |
+    or(
+      and(eq(variables['Build.SourceBranchName'], 'development'), succeeded('toDevelopment')),
+      and(eq(variables['Build.SourceBranchName'], 'sandbox'), succeeded('toQA')),
+      and(eq(variables['Build.SourceBranchName'], 'production'), succeeded('toProduction'))
+    )
+  jobs:
+  - job: create_tag
+    displayName: 'Crear y validar Git/ADO Tag'
+    pool: codereaa-dbx-managed-pool
+    variables:
+      TAG_BRANCH: $(Build.SourceBranchName)
+    steps:
+    - checkout: self
+      persistCredentials: true
+      displayName: 'Checkout con credenciales'
+    - script: |           
+        set -euo pipefail
+        # --- AUTH no interactiva para operaciones Git (fetch/ls-remote) ---
+        git config --unset-all http.https://dev.azure.com/.extraheader || true
+        git config http.https://dev.azure.com/.extraheader "AUTHORIZATION: bearer $(System.AccessToken)"
+        git remote set-url origin "$(Build.Repository.Uri)"
+
+        # Normalizar rama (quitar refs/heads/)
+        RAW_BRANCH="${TAG_BRANCH:-${BUILD_SOURCEBRANCHNAME}}"
+        RAW_BRANCH="${RAW_BRANCH#refs/heads/}"
+
+        echo "Usando último commit de origin/${RAW_BRANCH}"
+
+        # Fetch dirigido a esa rama
+        git fetch --no-tags --prune origin "+refs/heads/${RAW_BRANCH}:refs/remotes/origin/${RAW_BRANCH}"
+
+        TARGET_SHA=$(git rev-parse "refs/remotes/origin/${RAW_BRANCH}")
+        COMMIT_MSG=$(git show -s --format=%B "${TARGET_SHA}")
+        echo "Último commit SHA: ${TARGET_SHA}"
+
+        # Buscar URL Jira en el commit message
+        JIRA_URL=$(echo "$COMMIT_MSG" | grep -Eo 'https://[a-zA-Z0-9._-]+\.atlassian\.net/browse/[A-Za-z0-9]+-[0-9]+')
+
+        if [ -z "$JIRA_URL" ]; then
+          echo "No se encontró Jira URL en el commit. No se creará tag."
+          exit 0
+        fi
+
+        echo "Jira URL detectada: $JIRA_URL"
+
+        # Extraer Jira ID
+        JIRA_ID=$(echo "$JIRA_URL" | sed -E 's#.*/browse/([A-Za-z0-9]+-[0-9]+).*#\1#')
+        echo "Jira ID extraído: $JIRA_ID"
+
+        # Nombre del tag
+        TAG_NAME="${TAG_BRANCH}-${JIRA_ID}-${BUILD_BUILDNUMBER}"
+        echo "Tag a crear: $TAG_NAME"       
+
+        # Guardar en variable de pipeline
+        echo "##vso[task.setvariable variable=JIRA_ID]$JIRA_ID"
+        echo "##vso[task.setvariable variable=TAG_NAME]$TAG_NAME"
+      displayName: 'Generar tag Git'
+      env:
+        System.AccessToken: $(System.AccessToken)
+        TAG_BRANCH: $(TAG_BRANCH)
+        
+    - script: |
+        echo "Configurando Git con token del pipeline..."
+        git config user.email "buildagent@codere.com"
+        git config user.name "Azure DevOps Pipeline"
+
+        # Configurar remote con System.AccessToken para poder hacer push
+        git remote set-url origin https://$(System.AccessToken)@dev.azure.com/codereAA/Data%20Core/_git/core.master_data
+
+        # Crear tag local
+        echo "Creando tag local: $TAG_NAME"
+        git tag -a "$TAG_NAME" -m "Tag automático para $JIRA_ID" || {
+          echo "Error: no se pudo crear el tag local"
+          exit 1
+        }
+
+        # Verificar que existe en local
+        if git tag | grep -q "$TAG_NAME"; then
+          echo "Tag local $TAG_NAME creado correctamente"
+        else
+          echo "Error: el tag local $TAG_NAME no existe"
+          exit 1
+        fi
+
+        # Push del tag al remoto
+        echo "Push tag a remoto..."
+        git push origin "$TAG_NAME" || {
+          echo "Error: Fallo al subir el tag al remoto"
+          exit 1
+        }
+
+        # Verificar en remoto
+        if git ls-remote --tags origin | grep -q "refs/tags/$TAG_NAME"; then
+          echo "Tag remoto $TAG_NAME creado correctamente"
+        else
+          echo "Error: el tag $TAG_NAME no se encuentra en remoto"
+          exit 1
+        fi
+
+        # Crear tag también en Azure DevOps Build
+        echo "##vso[build.addbuildtag]$TAG_NAME"
+        echo "Tag $TAG_NAME creado en ADO y Git correctamente"
+      displayName: 'Crear y validar Git/ADO Tag'
+      env:
+        System.AccessToken: $(System.AccessToken)
+        TAG_NAME: $(TAG_NAME)
+        JIRA_ID: $(JIRA_ID)
+        TAG_BRANCH: $(TAG_BRANCH)

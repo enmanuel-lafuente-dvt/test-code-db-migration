@@ -1,0 +1,117 @@
+resources:
+  jobs:
+    wf_bronze_bgt_valencia_bettingservice_betresultproperties:
+      name: wf_bronze_bgt_valencia_bettingservice_betresultproperties
+      tasks:
+        - task_key: Check_Mode
+          condition_task:
+            op: EQUAL_TO
+            left: "{{job.parameters.MODE}}"
+            right: Full
+        - task_key: Check_Record_Checkpoint
+          depends_on:
+            - task_key: Check_Mode
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/check_record_checkpoint
+            source: WORKSPACE
+          job_cluster_key: small_bettingservice_betresultproperties
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: Check_Zero_Record_Number
+          depends_on:
+            - task_key: Check_Record_Checkpoint
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.Check_Record_Checkpoint.values.checkpoint_raws_number}}"
+            right: "0"
+        - task_key: truncate_tables
+          depends_on:
+            - task_key: Check_Mode
+              outcome: "true"
+            - task_key: Check_Zero_Record_Number
+              outcome: "true"
+          run_if: AT_LEAST_ONE_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/truncate_tables
+            source: WORKSPACE
+          job_cluster_key: small_bettingservice_betresultproperties
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: Main_Standard_Process
+          depends_on:
+            - task_key: Check_Zero_Record_Number
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betresultproperties
+            source: WORKSPACE
+          job_cluster_key: small_bettingservice_betresultproperties
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: generate_id_ranges
+          depends_on:
+            - task_key: truncate_tables
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/generate_id_ranges
+            source: WORKSPACE
+          job_cluster_key: small_bettingservice_betresultproperties
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_id_ranges
+          for_each_task:
+            inputs: "{{tasks.generate_id_ranges.values.range_id}}"
+            concurrency: 1
+            task:
+              task_key: by_blocks_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/valencia/valencia_bettingservice/betresultproperties
+                base_parameters:
+                  id_ini: "{{input.id_ini}}"
+                  id_fin: "{{input.id_fin}}"
+                source: WORKSPACE
+              job_cluster_key: large_bettingservice_betresultproperties
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: Register_checkpoint_update_log
+          depends_on:
+            - task_key: by_blocks
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/bronze/bgt/register_checkpoint_update_log
+            source: WORKSPACE
+          job_cluster_key: small_bettingservice_betresultproperties
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_bettingservice_betresultproperties
+          new_cluster: "${var.small_cluster_job}"
+        - job_cluster_key: large_bettingservice_betresultproperties
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: valencia_bettingservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: CONNECTION_STRING_KEY
+          default: sql-connectionString-bgt-valencia-BettingService
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: DST_CATALOG
+          default: bronze_bgt_valencia
+        - name: DST_SCHEMA
+          default: valencia_bettingservice
+        - name: DST_TABLE
+          default: betresultproperties
+        - name: MODE
+          default: Incremental
+        - name: PRIMARY_KEY
+          default: brp_BetResultPropertiesId
+        - name: SRC_SCHEMA
+          default: dbo
+        - name: SRC_TABLE
+          default: betresultproperties

@@ -1,0 +1,100 @@
+resources:
+  jobs:
+    wf_silver_staging_bgt_sports_bet_leg_tickets_victoria:
+      name: wf_silver_staging_bgt_sports_bet_leg_tickets_victoria
+      tasks:
+        - task_key: Calculate_Range
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/calculate_range
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: Decide_Strategy
+          depends_on:
+            - task_key: Calculate_Range
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.Calculate_Range.values.use_blocks}}"
+            right: "true"
+        - task_key: Main_Standard_Process
+          depends_on:
+            - task_key: Decide_Strategy
+              outcome: "false"
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/bgt_sports_bet_leg_tickets
+            base_parameters:
+              start_date: "{{tasks.Calculate_Range.values.start_date}}"
+              end_date: "{{tasks.Calculate_Range.values.end_date}}"
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: generate_id_ranges
+          depends_on:
+            - task_key: Decide_Strategy
+              outcome: "true"
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/generate_id_ranges
+            base_parameters:
+              dimension: "{{tasks.Calculate_Range.values.dimension}}"
+              start: "{{tasks.Calculate_Range.values.start_date}}"
+              end: "{{tasks.Calculate_Range.values.end_date}}"
+              estimated_volume: "{{tasks.Calculate_Range.values.estimated_volume}}"
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: by_blocks
+          depends_on:
+            - task_key: generate_id_ranges
+          for_each_task:
+            inputs: "{{tasks.generate_id_ranges.values.range_id}}"
+            concurrency: 8
+            task:
+              task_key: by_blocks_iteration
+              notebook_task:
+                notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/bgt_sports_bet_leg_tickets_blocks
+                base_parameters:
+                  dimension: "{{input.dimension}}"
+                  id_ini: "{{input.id_ini}}"
+                  id_fin: "{{input.id_fin}}"
+                  date_ini: "{{input.date_ini}}"
+                  date_fin: "{{input.date_fin}}"
+                  start_date: "{{tasks.Calculate_Range.values.start_date}}"
+                  end_date: "{{tasks.Calculate_Range.values.end_date}}"
+                source: WORKSPACE
+              job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+              max_retries: 3
+              min_retry_interval_millis: 60000
+        - task_key: Register_checkpoint
+          depends_on:
+            - task_key: by_blocks
+            - task_key: Main_Standard_Process
+          run_if: AT_LEAST_ONE_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/bgt_sports_bet_leg_tickets/register_checkpoint
+            base_parameters:
+              end_date: "{{tasks.Calculate_Range.values.end_date}}"
+            source: WORKSPACE
+          job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: large_silver_staging_bgt_sports_bet_leg_tickets_victoria
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: bgt_victoria
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: LICENSE
+          default: victoria
+        - name: MODE
+          default: Incremental

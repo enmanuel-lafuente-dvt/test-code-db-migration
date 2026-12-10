@@ -1,0 +1,1720 @@
+WEBVTT
+
+f65285f9-ddd2-448e-969e-48d8cdc5689d-0
+00:00:02.880 --> 00:00:06.801
+¿Vale,
+hoy hablamos de que lo que íbamos a ver
+
+f65285f9-ddd2-448e-969e-48d8cdc5689d-1
+00:00:06.801 --> 00:00:13.308
+es un un código o varios códigos que
+hemos pasado a data bridge y su homólogo
+
+f65285f9-ddd2-448e-969e-48d8cdc5689d-2
+00:00:13.308 --> 00:00:17.980
+en el en SIS,
+cómo poder ver las equivalencias y demás?
+
+f65285f9-ddd2-448e-969e-48d8cdc5689d-3
+00:00:17.980 --> 00:00:24.988
+El que vamos a tratar ahora es digamos el
+de BGT Sport ver ticket que en que en SIS
+
+f65285f9-ddd2-448e-969e-48d8cdc5689d-4
+00:00:24.988 --> 00:00:29.160
+que en el SQS ver se conoce como ticket
+cabecera.
+
+c30c53bf-85c8-479d-9a9a-34e180c4c994-0
+00:00:31.760 --> 00:00:40.670
+Sería este proceso de aquí al final el de
+ticket cabecera se ha pasado a B G T
+
+c30c53bf-85c8-479d-9a9a-34e180c4c994-1
+00:00:40.670 --> 00:00:49.243
+Sport bet ticket en el SIS va aquí tenéis
+diferenciado por ticket Pictorio,
+
+c30c53bf-85c8-479d-9a9a-34e180c4c994-2
+00:00:49.243 --> 00:00:57.477
+ticket Valencia y ticket Madrid.
+Aquí recordad que todos los códigos que
+
+c30c53bf-85c8-479d-9a9a-34e180c4c994-3
+00:00:57.477 --> 00:01:04.020
+tenemos están siendo la misma estructura,
+los mismos CDS.
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-0
+00:01:04.120 --> 00:01:08.951
+Los imports el costants y aquí ya no
+diferenciamos digamos 3 Códigos Python
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-1
+00:01:08.951 --> 00:01:12.192
+distintos,
+sino que tenemos el mismo parametrizado
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-2
+00:01:12.192 --> 00:01:16.896
+donde le pasamos la licencia y le pasamos
+el modo directamente y ya está.
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-3
+00:01:16.896 --> 00:01:21.473
+Y ahora ya dejamos de tener como 3
+distintos en lo que tenemos el mismo
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-4
+00:01:21.473 --> 00:01:25.033
+Código Python.
+Luego en nivel workflow sí que están los
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-5
+00:01:25.033 --> 00:01:30.055
+Workforce de Madrid de Valencia y Vitoria,
+pero cada 1 le pasa su parámetro al
+
+e4b42a38-10cd-4bbd-98bd-df971c86ee8e-6
+00:01:30.055 --> 00:01:32.280
+Código Python y ya hace su trabajo.
+
+efeca8bb-a058-4da4-8e28-2561d285488c-0
+00:01:33.480 --> 00:01:39.094
+También comentaros que cuando entramos a
+atrabix vemos el Código en formato
+
+efeca8bb-a058-4da4-8e28-2561d285488c-1
+00:01:39.094 --> 00:01:42.344
+notebook,
+pero si por ejemplo entrásemos al
+
+efeca8bb-a058-4da4-8e28-2561d285488c-2
+00:01:42.344 --> 00:01:46.702
+repositorio de devox o a cualquier
+visualizador de código,
+
+efeca8bb-a058-4da4-8e28-2561d285488c-3
+00:01:46.702 --> 00:01:51.873
+vemos que aquí aparecen como una unas
+cosas que no vemos en Databrics
+
+efeca8bb-a058-4da4-8e28-2561d285488c-4
+00:01:51.873 --> 00:01:57.709
+Almohadilla MAGIC Almohadilla Command es
+que databrics te permite trabajar con
+
+efeca8bb-a058-4da4-8e28-2561d285488c-5
+00:01:57.709 --> 00:02:01.107
+códigos. Pi.
+SQLY demás donde en databrics lo
+
+efeca8bb-a058-4da4-8e28-2561d285488c-6
+00:02:01.107 --> 00:02:01.920
+observamos.
+
+fc01a6f2-9aef-4030-8a6d-94ea3252f9fe-0
+00:02:02.360 --> 00:02:07.339
+Como un notebook,
+pero luego se almacena como código punto
+
+fc01a6f2-9aef-4030-8a6d-94ea3252f9fe-1
+00:02:07.339 --> 00:02:13.838
+Pi. No es la extensión esta de y P, V,
+n o esta extensión más larga que hay,
+
+fc01a6f2-9aef-4030-8a6d-94ea3252f9fe-2
+00:02:13.838 --> 00:02:19.746
+sino que es un puro Código Python,
+pero con esta serie de comandos te
+
+fc01a6f2-9aef-4030-8a6d-94ea3252f9fe-3
+00:02:19.746 --> 00:02:25.148
+permite verlo de esta manera en data
+bricks. Al final, digamos,
+
+fc01a6f2-9aef-4030-8a6d-94ea3252f9fe-4
+00:02:25.148 --> 00:02:28.440
+todo sigue la misma estructura. No, no.
+
+c9eeff64-bcea-47fc-8a03-042230dbfaad-0
+00:02:28.840 --> 00:02:34.964
+No nos hemos inventado nada,
+sino que hemos ido sacando todo lo que
+
+c9eeff64-bcea-47fc-8a03-042230dbfaad-1
+00:02:34.964 --> 00:02:40.998
+había dentro de los de los códigos de SIS.
+Cada caja que contenía,
+
+c9eeff64-bcea-47fc-8a03-042230dbfaad-2
+00:02:40.998 --> 00:02:47.302
+tanto si eran query de S, Q,
+l o eran procesos almacenados como este,
+
+c9eeff64-bcea-47fc-8a03-042230dbfaad-3
+00:02:47.302 --> 00:02:54.777
+por ejemplo. ¿No, aquí qué estás lanzando?
+Pues un momento es que se me ha cerrado
+
+c9eeff64-bcea-47fc-8a03-042230dbfaad-4
+00:02:54.777 --> 00:02:57.840
+todo con reiniciando el ordenador.
+
+076fa725-1558-42e5-902d-1681244d02c5-0
+00:03:13.280 --> 00:03:16.830
+Lo que hemos ido es sacando el código,
+digamos SQL.
+
+076fa725-1558-42e5-902d-1681244d02c5-1
+00:03:16.830 --> 00:03:21.269
+De aquí lo que va a cambiar es la forma
+de pasar los parámetros.
+
+076fa725-1558-42e5-902d-1681244d02c5-2
+00:03:21.269 --> 00:03:25.366
+Aquí los pasáis de x manera por por el
+sistema en cuestión,
+
+076fa725-1558-42e5-902d-1681244d02c5-3
+00:03:25.366 --> 00:03:30.487
+pero nosotros lo que hemos ido es
+heredando lo que es la query y hemos ido
+
+076fa725-1558-42e5-902d-1681244d02c5-4
+00:03:30.487 --> 00:03:34.789
+pasándola al notebook. Tenemos logs,
+demás creamos checkpoint.
+
+076fa725-1558-42e5-902d-1681244d02c5-5
+00:03:34.789 --> 00:03:39.159
+Aquí hay una lógica de si es incremental,
+es by date o es full.
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-0
+00:03:41.320 --> 00:03:46.978
+Y aquí empezaría lo que son las queries.
+Aquí creamos tablas temporales en el
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-1
+00:03:46.978 --> 00:03:51.912
+sentido de tenemos un esquema dentro de
+Server Station llamado ETL,
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-2
+00:03:51.912 --> 00:03:56.265
+donde ahí estamos almacenando todas las
+tablas intermedias.
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-3
+00:03:56.265 --> 00:04:01.053
+No cargamos nada en memoria,
+sino que vamos escribiendo cada cada
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-4
+00:04:01.053 --> 00:04:05.479
+parte de la TL la escribimos en en
+databrick y luego leemos,
+
+fdaff5bb-6fa6-44d6-8fb6-1ac6a1367e75-5
+00:04:05.479 --> 00:04:09.759
+porque si no saturábamos mucho la memoria
+RAM del cluster.
+
+04026586-315f-40ae-b376-e18b7c0055de-0
+00:04:11.160 --> 00:04:14.987
+Pero si os vais fijando al final todo el
+rato sigue.
+
+04026586-315f-40ae-b376-e18b7c0055de-1
+00:04:14.987 --> 00:04:20.692
+Estamos heredando el código del S Q L a
+no ser que hayamos hecho algún pequeño
+
+04026586-315f-40ae-b376-e18b7c0055de-2
+00:04:20.692 --> 00:04:26.398
+cambio para optimizar por algún lateral
+joint que hemos visto alguna historia.
+
+04026586-315f-40ae-b376-e18b7c0055de-3
+00:04:26.398 --> 00:04:29.792
+Si hemos heredado al máximo posible el
+Código,
+
+04026586-315f-40ae-b376-e18b7c0055de-4
+00:04:29.792 --> 00:04:34.559
+el código que se que ya ha estado
+funcionando, cambiando, eso sí,
+
+04026586-315f-40ae-b376-e18b7c0055de-5
+00:04:34.559 --> 00:04:39.253
+las formas de lectura y demás.
+Por ejemplo, la de Band Lex View,
+
+04026586-315f-40ae-b376-e18b7c0055de-6
+00:04:39.253 --> 00:04:40.120
+vamos a ver.
+
+75e714a1-a981-4278-b433-3f22e0884fc6-0
+00:04:51.600 --> 00:04:58.800
+Al final aquí hemos heredado esta lógica
+y la tenemos aquí parametrizada por el
+
+75e714a1-a981-4278-b433-3f22e0884fc6-1
+00:04:58.800 --> 00:05:04.380
+catálogo de destino,
+la tabla de destino como se llame YY sus
+
+75e714a1-a981-4278-b433-3f22e0884fc6-2
+00:05:04.380 --> 00:05:10.860
+shows, los orígenes, si es Valencia,
+victoria y demás. Como podéis ver,
+
+75e714a1-a981-4278-b433-3f22e0884fc6-3
+00:05:10.860 --> 00:05:15.360
+esta casi al 90% heredado la de número de
+líneas.
+
+cf5b17d9-77d5-4f0f-9db7-83a594b17709-0
+00:05:27.480 --> 00:05:33.970
+Tenemos aquí lo que sería el el SQLY.
+Aquí tenemos su homólogo heredado y
+
+cf5b17d9-77d5-4f0f-9db7-83a594b17709-1
+00:05:33.970 --> 00:05:40.285
+parametrizado para que funcione un
+databris con su try catch, etcétera,
+
+cf5b17d9-77d5-4f0f-9db7-83a594b17709-2
+00:05:40.285 --> 00:05:45.197
+la de is payback Crew.
+Los nombres se han antiguamente.
+
+cf5b17d9-77d5-4f0f-9db7-83a594b17709-3
+00:05:45.197 --> 00:05:49.319
+Aquí estamos trabajando con vistas
+temporales.
+
+055c85bd-ed04-43b0-a0b1-1b1162b1db88-0
+00:05:50.320 --> 00:05:53.018
+Pero luego,
+hablando con reuniones con los data
+
+055c85bd-ed04-43b0-a0b1-1b1162b1db88-1
+00:05:53.018 --> 00:05:56.223
+engines de Databreaks,
+pasamos todo a hacerlo con tablas
+
+055c85bd-ed04-43b0-a0b1-1b1162b1db88-2
+00:05:56.223 --> 00:05:59.146
+temporales.
+Lo que los nombres de las celdas han se
+
+055c85bd-ed04-43b0-a0b1-1b1162b1db88-3
+00:05:59.146 --> 00:06:02.969
+han han quedado como fi,
+pero está todo está siendo tabla temporal,
+
+055c85bd-ed04-43b0-a0b1-1b1162b1db88-4
+00:06:02.969 --> 00:06:04.600
+aunque aquí se llame como fi.
+
+688a9c2c-923d-4ef7-9f43-057cf8e120ef-0
+00:06:23.600 --> 00:06:28.120
+¿Es esta de aquí los no logs ya no
+existen aquí dentro,
+
+688a9c2c-923d-4ef7-9f43-057cf8e120ef-1
+00:06:28.120 --> 00:06:32.721
+pero es como vamos a repasar un poco 1 a
+1, pero así es,
+
+688a9c2c-923d-4ef7-9f43-057cf8e120ef-2
+00:06:32.721 --> 00:06:39.422
+todos los códigos de la capa staying y la
+capa Goku? Me ha preguntado Gonzalo. Sí,
+
+688a9c2c-923d-4ef7-9f43-057cf8e120ef-3
+00:06:39.422 --> 00:06:45.153
+son tablas temporales dentro de data
+bricks, sí, o k o k vale, sí, sí,
+
+688a9c2c-923d-4ef7-9f43-057cf8e120ef-4
+00:06:45.153 --> 00:06:50.320
+todo dentro de data bricks.
+Aquí ya estamos en la capa staying.
+
+8bc5c0fa-fa6b-434d-9d14-ad0ec0556d0c-0
+00:06:50.920 --> 00:06:57.061
+Donde nos alimentamos de la capa
+schillver,
+
+8bc5c0fa-fa6b-434d-9d14-ad0ec0556d0c-1
+00:06:57.061 --> 00:07:07.949
+pero ya todo el leemos y escribimos
+dentro de data bricks o K genial gracias,
+
+8bc5c0fa-fa6b-434d-9d14-ad0ec0556d0c-2
+00:07:07.949 --> 00:07:19.395
+aquí tenéis voy ahora abriendo según los
+nombres por no estar abriendo ahora cada
+
+8bc5c0fa-fa6b-434d-9d14-ad0ec0556d0c-3
+00:07:19.395 --> 00:07:31.260
+cajita de 6 para ver cuál es el correcto.
+Como a veces hay varios, pero al final es.
+
+8a3908e3-4a81-4ecc-bfd8-2cbab0c5398d-0
+00:07:31.400 --> 00:07:37.307
+Abrir la cajita del SIS,
+ver exactamente qué proceso está llamando
+
+8a3908e3-4a81-4ecc-bfd8-2cbab0c5398d-1
+00:07:37.307 --> 00:07:41.540
+y igual no es el V dos y ese y este de
+aquí no,
+
+8a3908e3-4a81-4ecc-bfd8-2cbab0c5398d-2
+00:07:41.540 --> 00:07:48.241
+pero al final es esta metodología,
+cada cajita del SIS ver qué proceso está
+
+8a3908e3-4a81-4ecc-bfd8-2cbab0c5398d-3
+00:07:48.241 --> 00:07:54.766
+llamando e ir a abrirlo y ya está.
+Y luego en la tarde tenéis su homólogo
+
+8a3908e3-4a81-4ecc-bfd8-2cbab0c5398d-4
+00:07:54.766 --> 00:07:56.530
+fecha de resolución.
+
+c2a4dadc-4d78-4546-9844-5bc5b1d2447d-0
+00:08:14.640 --> 00:08:29.662
+La parte de mejora tu premio como veis es
+que es que está siendo idéntico,
+
+c2a4dadc-4d78-4546-9844-5bc5b1d2447d-1
+00:08:29.662 --> 00:08:40.880
+solamente cambian los parámetros y demás
+Sports ticket.
+
+67836869-44ba-4fd6-8661-728a8ab7ee1a-0
+00:09:18.200 --> 00:09:55.130
+Hago ticket nodo reasignado multiplicador.
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-0
+00:10:17.360 --> 00:10:22.556
+Aquí ya es el Read final data, es decir,
+todo lo que hemos creado ya temporalmente
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-1
+00:10:22.556 --> 00:10:26.250
+ya es la lectura y enriquecimiento de lo
+que podía quedar.
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-2
+00:10:26.250 --> 00:10:31.384
+Hacemos un conteo más que nada para ver
+los datos que ha llegado y tener como una
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-3
+00:10:31.384 --> 00:10:35.391
+auditoría de cada momento,
+que como los conteos dentro de data,
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-4
+00:10:35.391 --> 00:10:39.711
+briks dentro de las tablas del tatable
+son muy rápidos y eficientes.
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-5
+00:10:39.711 --> 00:10:44.594
+Hacemos un conteo para que quede como
+constancia de cada ejecución. ¿Cuántos?
+
+ddcde9ef-f2c3-4782-84ee-494ca51f0160-6
+00:10:44.594 --> 00:10:46.159
+¿Cuántos se ha ingresado?
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-0
+00:10:46.600 --> 00:10:49.595
+¿Cuántos datos se han ingresado por
+revisar?
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-1
+00:10:49.595 --> 00:10:54.721
+Añadimos las columnas de auditoría.
+Esta es una de las funciones que tenemos
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-2
+00:10:54.721 --> 00:10:58.649
+customizada en la librería,
+donde se añade el insert date,
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-3
+00:10:58.649 --> 00:11:03.708
+el Update date y un hashcode que se
+utiliza emulando pues el sistema sys no
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-4
+00:11:03.708 --> 00:11:08.634
+un hashcode tanto para para actualizar y
+demás una función de creación de
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-5
+00:11:08.634 --> 00:11:13.827
+destinación de tablas si no existe,
+también usando las funciones customizadas
+
+7a115d53-6dc3-4334-ab06-a5907ae75df9-6
+00:11:13.827 --> 00:11:14.360
+con las.
+
+4959ba91-1301-4944-baa5-6b9b464ef5a1-0
+00:11:15.040 --> 00:11:22.651
+¿Con las optimizaciones que tiene Spark
+de clustering y demás la función de
+
+4959ba91-1301-4944-baa5-6b9b464ef5a1-1
+00:11:22.651 --> 00:11:30.964
+escritura y actualizamos el checkpoint y
+ya cerramos logs y demás más o menos esta
+
+4959ba91-1301-4944-baa5-6b9b464ef5a1-2
+00:11:30.964 --> 00:11:36.772
+es la metodología, no?
+Así que te de un código, es decir,
+
+4959ba91-1301-4944-baa5-6b9b464ef5a1-3
+00:11:36.772 --> 00:11:41.480
+revisar SIS si SIS por ejemplo,
+tiene y tiene.
+
+bb32f641-b755-408c-b26e-c5e657c9e5fd-0
+00:11:42.360 --> 00:11:50.033
+3 ramas orquestadas, pues hacemos 1 P.
+I para todo parametrizado por su licencia,
+
+bb32f641-b755-408c-b26e-c5e657c9e5fd-1
+00:11:50.033 --> 00:11:56.489
+su destino, su short y demás,
+y luego ya las pailas que lo lanzan sí
+
+bb32f641-b755-408c-b26e-c5e657c9e5fd-2
+00:11:56.489 --> 00:12:02.946
+que van a estar parametrizadas con con
+los valores correspondientes.
+
+bb32f641-b755-408c-b26e-c5e657c9e5fd-3
+00:12:02.946 --> 00:12:09.402
+¿Hasta aquí alguna duda o algo que
+quieras preguntar antes de seguir
+
+bb32f641-b755-408c-b26e-c5e657c9e5fd-4
+00:12:09.402 --> 00:12:10.900
+avanzando, vale?
+
+ddc89430-854b-4ee6-affb-9e821f53bf09-0
+00:12:16.520 --> 00:12:21.385
+Pues vamos a ver, por ejemplo,
+la din customer card,
+
+ddc89430-854b-4ee6-affb-9e821f53bf09-1
+00:12:21.385 --> 00:12:28.361
+una preguntilla que no, no lo pillé. Sí,
+no sé si es que estaba despistado,
+
+ddc89430-854b-4ee6-affb-9e821f53bf09-2
+00:12:28.361 --> 00:12:35.980
+pero cuando dices que no habéis utilizado
+tablas físicas para para para las deltas
+
+ddc89430-854b-4ee6-affb-9e821f53bf09-3
+00:12:35.980 --> 00:12:41.396
+que existen. Bueno,
+la forma en la que se carga no que con
+
+ddc89430-854b-4ee6-affb-9e821f53bf09-4
+00:12:41.396 --> 00:12:45.160
+deltas y luego se carga al destino final.
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-0
+00:12:45.960 --> 00:12:50.794
+Y dijiste que no, que fuera,
+porque sería mucha memoria para para los
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-1
+00:12:50.794 --> 00:12:54.316
+clusters.
+Cuál es la alternativa exactamente si no
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-2
+00:12:54.316 --> 00:12:58.459
+son tablas físicas,
+porque tablas de data brix eso no lo no
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-3
+00:12:58.459 --> 00:13:02.948
+conocía que podía ser eso,
+que no podían persistir en. Es decir,
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-4
+00:13:02.948 --> 00:13:08.266
+exactamente cómo funciona, si se puede,
+si no es muy largo y sí me tengo que
+
+25e7266d-7851-4ec0-9ec5-b5eb22b9ad8d-5
+00:13:08.266 --> 00:13:10.199
+documentar yo por mi cuenta.
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-0
+00:13:10.880 --> 00:13:15.845
+Sí, sí, ahora, ahora mira al principio.
+Cuando empezamos aquí lo trabajamos todo
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-1
+00:13:15.845 --> 00:13:19.768
+con vistas temporales.
+Una vista temporal en databricks digamos
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-2
+00:13:19.768 --> 00:13:24.549
+que vive. Hay distintos tipos de vistas.
+En databricks hay una clase de vista
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-3
+00:13:24.549 --> 00:13:29.086
+temporal que esa tabla solamente vive
+mientras el cluster está en marcha.
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-4
+00:13:29.086 --> 00:13:32.151
+Cuando el cluster se apaga,
+esa vista desaparece,
+
+806f0a3e-5659-4c1b-9de8-8eafa54ec3c5-5
+00:13:32.151 --> 00:13:35.400
+pero todo queda cargando la memoria RAM
+del cluster.
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-0
+00:13:36.280 --> 00:13:38.985
+Vale,
+cuando hicimos lo que dices que satura la
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-1
+00:13:38.985 --> 00:13:42.480
+memoria del clúster,
+no el hecho de tener una vista temporal,
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-2
+00:13:42.480 --> 00:13:45.693
+sí, para tablas,
+digamos dimensionales o tablas pequeñas
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-3
+00:13:45.693 --> 00:13:48.849
+se puede usar una vista,
+ya que son datos muy pequeños.
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-4
+00:13:48.849 --> 00:13:52.175
+Pero aquí en esta tabla,
+aunque no sea una tabla de hechos
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-5
+00:13:52.175 --> 00:13:54.881
+oficiales,
+Estas son agregaciones de tablas muy
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-6
+00:13:54.881 --> 00:13:57.530
+grandes.
+Si usamos la vista tenemos peligro de
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-7
+00:13:57.530 --> 00:14:01.927
+sobrecargar mucho la memoria RAM del
+Clúster y entonces hace una escritura en
+
+1c509be8-3c93-4fe0-925a-59edddeb4c4f-8
+00:14:01.927 --> 00:14:03.279
+disco que sale muy cara.
+
+ef335861-83a9-425f-8f81-db92687c6053-0
+00:14:03.920 --> 00:14:08.773
+Y sale más barato y más óptimo escribir
+cada cada paso de la ETL,
+
+ef335861-83a9-425f-8f81-db92687c6053-1
+00:14:08.773 --> 00:14:14.436
+escribirla en endelda table hemos creado
+un esquema en stating llamado ETLY.
+
+ef335861-83a9-425f-8f81-db92687c6053-2
+00:14:14.436 --> 00:14:19.363
+Ahí y ahí estamos escribiendo cada paso
+de la ETL. Los escribimos.
+
+ef335861-83a9-425f-8f81-db92687c6053-3
+00:14:19.363 --> 00:14:24.952
+¿Es que lo que hacemos es ser más fieles
+aún a la arquitectura? Sí, sí, sí,
+
+ef335861-83a9-425f-8f81-db92687c6053-4
+00:14:24.952 --> 00:14:29.806
+estamos yendo fieles a 1 a 1.
+Arquitectura clásica, de escritura,
+
+ef335861-83a9-425f-8f81-db92687c6053-5
+00:14:29.806 --> 00:14:32.160
+de lectura y escritura en tabla.
+
+830b4611-07b3-4db1-be39-454651228308-0
+00:14:33.040 --> 00:14:37.549
+Vale, también abre,
+abre no continua control. Sí,
+
+830b4611-07b3-4db1-be39-454651228308-1
+00:14:37.549 --> 00:14:44.945
+sí que el esquema de TL no es más que los
+dólar dólar change o los esquemas Delta
+
+830b4611-07b3-4db1-be39-454651228308-2
+00:14:44.945 --> 00:14:47.200
+que hay en en el staging.
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-0
+00:14:48.000 --> 00:14:51.299
+Sí, más o menos sí.
+En su momento lo hablamos con los data
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-1
+00:14:51.299 --> 00:14:55.549
+engines de Databricks y nos recomendaron
+que para la volumetría que se está
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-2
+00:14:55.549 --> 00:14:58.848
+manejando aquí, las tablas,
+las vistas temporales, perdón,
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-3
+00:14:58.848 --> 00:15:02.707
+las visas temporales no eran recomendadas
+para esta alta Volumetría.
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-4
+00:15:02.707 --> 00:15:06.789
+Para baja para baja volumetría. Sí,
+igual sí que tenemos dimensiones con
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-5
+00:15:06.789 --> 00:15:09.530
+vistas temporales,
+pero para este tipo de tabla.
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-6
+00:15:09.530 --> 00:15:14.059
+Y luego si hay un fallo para debuggear
+las vistas temporales una vez se apaga el
+
+14423c33-8d66-46d9-bbbc-ad2ff52937a0-7
+00:15:14.059 --> 00:15:16.800
+cluster Job,
+ya no podemos debuggear nada ahora.
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-0
+00:15:17.040 --> 00:15:21.439
+Quedando todo esto ahí,
+sí que podemos debuggear más rápido. Vale,
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-1
+00:15:21.439 --> 00:15:26.496
+entonces se trunca el proceso en aquella
+tabla de la de esquema de Tele. Sí,
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-2
+00:15:26.496 --> 00:15:31.158
+en el resto de procesos. Bueno,
+pues ya está, esa era la interrupción,
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-3
+00:15:31.158 --> 00:15:35.033
+perdona, nada, nada,
+cualquier pregunta hacedla sin ningún
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-4
+00:15:35.033 --> 00:15:39.170
+problema y yo creo que es más operativa.
+Así de esto, Gonzalo,
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-5
+00:15:39.170 --> 00:15:44.620
+no sé hacer un poco más de seguimiento de
+las ley de estas vistas que sean tablas.
+
+7c2f2b91-f544-4ffa-bed5-c1b16920f33b-6
+00:15:44.620 --> 00:15:45.999
+¿Cómo perdona, Pablo?
+
+745d580b-57b6-4078-8abb-83424b3b5960-0
+00:15:46.480 --> 00:15:50.859
+No que al final cuando la hemos puesto,
+cuando la te abrís y surgió ese programa
+
+745d580b-57b6-4078-8abb-83424b3b5960-1
+00:15:50.859 --> 00:15:53.779
+de performance.
+Sí que es verdad que luego para nivel
+
+745d580b-57b6-4078-8abb-83424b3b5960-2
+00:15:53.779 --> 00:15:57.725
+operativo, para mantenimientos,
+es más fácil ver cómo persiste la tabla.
+
+745d580b-57b6-4078-8abb-83424b3b5960-3
+00:15:57.725 --> 00:16:01.294
+Vale que tener la vista vale,
+porque al final tienes que volver a
+
+745d580b-57b6-4078-8abb-83424b3b5960-4
+00:16:01.294 --> 00:16:04.322
+ejecutar toda la vista.
+Entonces si tú quieres validar,
+
+745d580b-57b6-4078-8abb-83424b3b5960-5
+00:16:04.322 --> 00:16:08.052
+si tú quieres validar datos,
+imagínate porque tienes algún problema,
+
+745d580b-57b6-4078-8abb-83424b3b5960-6
+00:16:08.052 --> 00:16:09.080
+hay una incidencia.
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-0
+00:16:10.920 --> 00:16:15.549
+¿Es más complejo generar pistas con su
+core, su core, su core, sabes?
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-1
+00:16:15.549 --> 00:16:20.045
+¿Entonces será más complejo a nivel
+operativo de mantenimiento? Sí,
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-2
+00:16:20.045 --> 00:16:24.079
+era el tema operativo y el tema también
+del de los clusters.
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-3
+00:16:24.079 --> 00:16:28.510
+Si no tendríamos que comentar la RAM y
+demás. Al final pues bueno,
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-4
+00:16:28.510 --> 00:16:33.933
+lo hemos pasado todo a tablas temporales,
+excepto algunas dimensiones y demás que
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-5
+00:16:33.933 --> 00:16:38.959
+siguen manteniendo pistas temporales por
+lo pequeñitas que son y porque no,
+
+52512603-36ea-486c-b1ed-40ddc1bfb94c-6
+00:16:38.959 --> 00:16:40.480
+no tienen recursos, no.
+
+54f52260-4bfd-4f4f-80e7-23f6faf624be-0
+00:16:41.000 --> 00:16:48.754
+¿Son son insignificantes los los datos
+que se mueven? Vale, hasta aquí, digamos,
+
+54f52260-4bfd-4f4f-80e7-23f6faf624be-1
+00:16:48.754 --> 00:16:54.307
+sería un ejemplo.
+¿Alguien más quiere hacer una pregunta?
+
+54f52260-4bfd-4f4f-80e7-23f6faf624be-2
+00:16:54.307 --> 00:16:58.998
+Vale, pues pasamos a la dinkamptomer card,
+vale,
+
+54f52260-4bfd-4f4f-80e7-23f6faf624be-3
+00:16:58.998 --> 00:17:06.179
+la tengo que abrir porque se me ha
+realizado esta mañana el ordenador y he
+
+54f52260-4bfd-4f4f-80e7-23f6faf624be-4
+00:17:06.179 --> 00:17:10.200
+estado abriendo, tengo que reabrirlo todo.
+
+af7ba6bc-2b64-471b-a27e-cf39ce599397-0
+00:17:54.080 --> 00:17:59.878
+Pero ya más o menos es como os he estado
+explicando este código ya largo.
+
+af7ba6bc-2b64-471b-a27e-cf39ce599397-1
+00:17:59.878 --> 00:18:06.225
+Es lo mismo es revisar la estructura del
+si se puede simplificar un poco a nivel
+
+af7ba6bc-2b64-471b-a27e-cf39ce599397-2
+00:18:06.225 --> 00:18:12.180
+parametrización se ha hecho y si no,
+pues ha seguido también un orden bueno
+
+af7ba6bc-2b64-471b-a27e-cf39ce599397-3
+00:18:12.180 --> 00:18:18.370
+mientras abre aquí al final los headers
+pensad que son igual la importación de
+
+af7ba6bc-2b64-471b-a27e-cf39ce599397-4
+00:18:18.370 --> 00:18:20.800
+funciones, el tema de los logs.
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-0
+00:18:21.360 --> 00:18:24.980
+Luego se parametrizar el tema de la
+lectura,
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-1
+00:18:24.980 --> 00:18:29.727
+el destino surisky y las queries que las
+queries que haya.
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-2
+00:18:29.727 --> 00:18:34.715
+Aquí creamos la tabla ya con 1 I D
+Autogenerado de Databrics.
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-3
+00:18:34.715 --> 00:18:40.749
+Eso es lo que estamos haciendo de nuevo
+en la en las tablas dimensionales.
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-4
+00:18:40.749 --> 00:18:47.185
+Las optimizamos aquí directamente y no
+usamos nuestra función customizada de la
+
+dbe62a13-5f69-48e4-98bf-84788fb5318f-5
+00:18:47.185 --> 00:18:49.759
+librería, sino que ponemos aquí.
+
+f50b7342-7428-4da3-aaba-af34097840ac-0
+00:18:51.000 --> 00:18:55.568
+Las optimizaciones,
+creamos la tabla y añadimos el dato
+
+f50b7342-7428-4da3-aaba-af34097840ac-1
+00:18:55.568 --> 00:19:01.198
+desconocido que eso parece.
+No os voy a decir todas las dimensiones,
+
+f50b7342-7428-4da3-aaba-af34097840ac-2
+00:19:01.198 --> 00:19:07.153
+pero en casi todas aparece la el el
+añadir el dato desconocido y bueno y
+
+f50b7342-7428-4da3-aaba-af34097840ac-3
+00:19:07.153 --> 00:19:14.007
+continuar heredando el código de SIS como
+está ahora viendo como está viendo el SIS
+
+f50b7342-7428-4da3-aaba-af34097840ac-4
+00:19:14.007 --> 00:19:17.759
+por no estar esperando va número
+desconocido.
+
+ed19b5a7-6d61-4001-a60a-fd1bff3002ed-0
+00:19:18.560 --> 00:19:23.971
+Aquí hay,
+siempre suele haber hacerse algo de caché,
+
+ed19b5a7-6d61-4001-a60a-fd1bff3002ed-1
+00:19:23.971 --> 00:19:29.076
+pero nosotros ya no hacemos ya el caché
+como tal,
+
+ed19b5a7-6d61-4001-a60a-fd1bff3002ed-2
+00:19:29.076 --> 00:19:36.222
+o hacemos una visa temporal o
+directamente escribimos aquí como hemos
+
+ed19b5a7-6d61-4001-a60a-fd1bff3002ed-3
+00:19:36.222 --> 00:19:41.123
+estamos,
+como heredando los nombres de SIS para
+
+ed19b5a7-6d61-4001-a60a-fd1bff3002ed-4
+00:19:41.123 --> 00:19:45.820
+que sea más fácil identificar el qué caja
+es.
+
+1bfca9d2-a75e-40b3-b2f7-2422f5633e23-0
+00:20:05.400 --> 00:20:11.969
+¿Queréis revisar este como la anterior
+cajita a Cajita o queréis alguna duda?
+
+1bfca9d2-a75e-40b3-b2f7-2422f5633e23-1
+00:20:11.969 --> 00:20:18.286
+O demás porque todos los entraron en
+sharload data. Ahí creo que teníamos.
+
+1bfca9d2-a75e-40b3-b2f7-2422f5633e23-2
+00:20:18.286 --> 00:20:23.255
+Creo que esto lo conversamos.
+Había una serie lookups, no,
+
+1bfca9d2-a75e-40b3-b2f7-2422f5633e23-3
+00:20:23.255 --> 00:20:28.561
+esto me dijiste que nos habían cambiado
+por por consultas SQL,
+
+1bfca9d2-a75e-40b3-b2f7-2422f5633e23-4
+00:20:28.561 --> 00:20:33.110
+no dependiendo el compañero que haya
+hecho el Código.
+
+79a1a883-68d8-428b-ae8b-9e4f19615498-0
+00:20:34.520 --> 00:20:42.317
+O ha hecho consultas s Q l o directamente
+ha hecho entroad duplicates o ya no sé
+
+79a1a883-68d8-428b-ae8b-9e4f19615498-1
+00:20:42.317 --> 00:20:48.960
+cada 1. ¿Cómo lo ha estado haciendo?
+¿A ver, aquí está cargando, no?
+
+79a1a883-68d8-428b-ae8b-9e4f19615498-2
+00:20:48.960 --> 00:20:53.869
+Si todo lo que hace ahí son son los
+lookups, vale,
+
+79a1a883-68d8-428b-ae8b-9e4f19615498-3
+00:20:53.869 --> 00:20:59.356
+aquí está teniendo un lookup no,
+pues todos son lookups.
+
+79a1a883-68d8-428b-ae8b-9e4f19615498-4
+00:20:59.356 --> 00:21:03.400
+¿Y cómo lo tienes en el Código? Pues aquí.
+
+9a29383c-5443-4539-8306-4f76edef8dd1-0
+00:21:03.960 --> 00:21:06.636
+Mira,
+aquí estoy viendo que hace una
+
+9a29383c-5443-4539-8306-4f76edef8dd1-1
+00:21:06.636 --> 00:21:10.253
+duplicación,
+al final lo que está haciendo es una
+
+9a29383c-5443-4539-8306-4f76edef8dd1-2
+00:21:10.253 --> 00:21:15.678
+duplicación por alinsky hace todo el
+código y al final en este en customer
+
+9a29383c-5443-4539-8306-4f76edef8dd1-3
+00:21:15.678 --> 00:21:21.031
+card justamente lo que se hace es hacer
+una duplicación y se se carga los
+
+9a29383c-5443-4539-8306-4f76edef8dd1-4
+00:21:21.031 --> 00:21:24.721
+duplicados que haya podido venir de los
+dead Jobs.
+
+9a29383c-5443-4539-8306-4f76edef8dd1-5
+00:21:24.721 --> 00:21:29.639
+Solo que estoy viendo en este código de
+aquí de Team customer card.
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-0
+00:21:32.000 --> 00:21:36.208
+Add Partner Data,
+el de partner está haciendo left con la
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-1
+00:21:36.208 --> 00:21:40.344
+de in lincence left. ¿Vale?
+En este código, por ejemplo,
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-2
+00:21:40.344 --> 00:21:45.350
+look UPS se ha hecho a lo último una
+duplicación de datos y ya está.
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-3
+00:21:45.350 --> 00:21:48.833
+No se ha hecho,
+digamos código celda por celda,
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-4
+00:21:48.833 --> 00:21:52.606
+sino que al final se hace la duplicación
+y ya está.
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-5
+00:21:52.606 --> 00:21:58.193
+Y aquí Juan Carlos ha sido más como
+dependiendo el código y el compañero que
+
+b02168f9-1e85-4644-86ce-7d2c98cedf43-6
+00:21:58.193 --> 00:22:00.080
+lo ha hecho ha decidido o.
+
+8a5e6c9c-7599-4583-a217-0361ea92d60e-0
+00:22:00.800 --> 00:22:05.572
+Hacerlo mediante las Row number en x
+circunstancias o al final del Código.
+
+8a5e6c9c-7599-4583-a217-0361ea92d60e-1
+00:22:05.572 --> 00:22:10.344
+Se ha metido un roll duplicage una
+duplicación por alisky y eliminamos los
+
+8a5e6c9c-7599-4583-a217-0361ea92d60e-2
+00:22:10.344 --> 00:22:14.480
+duplicados que se hayan podido crear de
+los por los lookup de 6.
+
+b8572f90-1d97-4e22-8c10-91691ecc71d6-0
+00:22:29.840 --> 00:22:37.180
+A ver, el número es PEIS, por ejemplo,
+sala, licencia, números.
+
+b8572f90-1d97-4e22-8c10-91691ecc71d6-1
+00:22:37.180 --> 00:22:44.406
+Justamente este no lo he tocado yo,
+así que no sabría decirte,
+
+b8572f90-1d97-4e22-8c10-91691ecc71d6-2
+00:22:44.406 --> 00:22:51.747
+pero estoy viendo esto.
+Left Join Left join directamente lo que
+
+b8572f90-1d97-4e22-8c10-91691ecc71d6-3
+00:22:51.747 --> 00:22:58.399
+hace es son left join y a lo último hace
+una duplicación.
+
+b8572f90-1d97-4e22-8c10-91691ecc71d6-4
+00:22:58.399 --> 00:23:05.740
+Al final hemos estado validando y todo
+sale correcto, sino que.
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-0
+00:23:10.080 --> 00:23:15.159
+Es dando. He dado duplicación al final,
+pues tenemos el mismo resultado que el
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-1
+00:23:15.159 --> 00:23:19.660
+Lucas que tenéis en el SIS.
+Porque aquí en el SIS es el otro problema
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-2
+00:23:19.660 --> 00:23:23.068
+que tuvimos,
+que cada Luca hace un join directamente
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-3
+00:23:23.068 --> 00:23:26.732
+con el primer dato, que pille sin,
+sin hacer duplicados.
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-4
+00:23:26.732 --> 00:23:31.812
+No hay como una regla lógica que siga el
+Luca internamente que podamos emular,
+
+b534c16f-7063-4e75-a1ed-d6bbf1e4e038-5
+00:23:31.812 --> 00:23:34.320
+si no como es aleatorio, pues al final.
+
+42bd44e1-b971-4bad-9b82-ebfe46831ffd-0
+00:23:34.800 --> 00:23:39.086
+Da igual que vayamos haciendo duplicación
+por cada tabla,
+
+42bd44e1-b971-4bad-9b82-ebfe46831ffd-1
+00:23:39.086 --> 00:23:44.630
+por cada subcelda que al final de todo
+hacemos la duplicación y ya está la
+
+42bd44e1-b971-4bad-9b82-ebfe46831ffd-2
+00:23:44.630 --> 00:23:48.547
+duplicación.
+Esta que comentas es es como en el SQL,
+
+42bd44e1-b971-4bad-9b82-ebfe46831ffd-3
+00:23:48.547 --> 00:23:52.390
+es un distinc,
+no entiendo sí un distinc de todo el
+
+42bd44e1-b971-4bad-9b82-ebfe46831ffd-4
+00:23:52.390 --> 00:23:56.160
+registro y se los duplicados afuera. No,
+sí, vale.
+
+472cc838-5fad-4f99-8a1a-2c3ff2cfb58b-0
+00:24:03.880 --> 00:24:09.307
+¿Vale más o menos esto está así de esta
+manera? YE igual,
+
+472cc838-5fad-4f99-8a1a-2c3ff2cfb58b-1
+00:24:09.307 --> 00:24:16.232
+pues vamos a ver ahora un poco a alto
+nivel, algo más largo, por ejemplo,
+
+472cc838-5fad-4f99-8a1a-2c3ff2cfb58b-2
+00:24:16.232 --> 00:24:21.847
+la Dink customer.
+Sabemos que todo que esa esa dimensión es
+
+472cc838-5fad-4f99-8a1a-2c3ff2cfb58b-3
+00:24:21.847 --> 00:24:27.930
+bastante liosa y larga en contactos,
+búsqueda, rol no está aquí.
+
+dc768895-fc2b-4cea-9fb0-8ea341239abc-0
+00:25:02.920 --> 00:25:06.801
+Vale, os voy poniendo un contexto,
+la Dink contactos.
+
+dc768895-fc2b-4cea-9fb0-8ea341239abc-1
+00:25:06.801 --> 00:25:12.336
+Aquí hay una parte que se almacena en
+stating y una parte que se almacena en
+
+dc768895-fc2b-4cea-9fb0-8ea341239abc-2
+00:25:12.336 --> 00:25:18.374
+gold. ¿Por qué se ha decidido hacerlo así?
+Porque en un futuro la idea es que la la
+
+dc768895-fc2b-4cea-9fb0-8ea341239abc-3
+00:25:18.374 --> 00:25:24.268
+Team Ay la Team contactos recibiera más
+datos de otro de otras fuentes de origen.
+
+dc768895-fc2b-4cea-9fb0-8ea341239abc-4
+00:25:24.268 --> 00:25:27.000
+Actualmente recibe datos de origen de.
+
+1591b95e-453c-4968-9481-e20a382b2470-0
+00:25:33.200 --> 00:25:39.436
+De Cava de Code IDY de Playtec sabrá que
+en un futuro se podría recibir de de una
+
+1591b95e-453c-4968-9481-e20a382b2470-1
+00:25:39.436 --> 00:25:45.825
+fuente origen nueva. Una fuente origen X,
+pues sería customers barra baja X aquí es
+
+1591b95e-453c-4968-9481-e20a382b2470-2
+00:25:45.825 --> 00:25:51.910
+donde se hace todas las transformaciones
+y toda la parte dura de cada fuente de
+
+1591b95e-453c-4968-9481-e20a382b2470-3
+00:25:51.910 --> 00:25:54.039
+origen respecto al customer.
+
+a3e016e2-39c8-429c-935e-1fb147d15993-0
+00:25:58.120 --> 00:26:05.421
+Como vemos aquí vamos almacenando los
+mismos widgets import logs y aquí sí que
+
+a3e016e2-39c8-429c-935e-1fb147d15993-1
+00:26:05.421 --> 00:26:09.765
+ya tenemos,
+pues aquí ya hay más cubo en estas
+
+a3e016e2-39c8-429c-935e-1fb147d15993-2
+00:26:09.765 --> 00:26:16.604
+dimensión custom ya hay más cubo,
+todos los orígenes que tenga parámetros
+
+a3e016e2-39c8-429c-935e-1fb147d15993-3
+00:26:16.604 --> 00:26:23.259
+de destino, sistema. Es decir,
+aquí está toda la transformación dura de
+
+a3e016e2-39c8-429c-935e-1fb147d15993-4
+00:26:23.259 --> 00:26:25.200
+Cava en Code ID está.
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-0
+00:26:26.040 --> 00:26:31.746
+Toda la transformación dura de Code ID,
+toda la cantidad de campos y demás.
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-1
+00:26:31.746 --> 00:26:37.453
+Y aquí lo de play Tech, es decir,
+si tenemos que tocar solamente una fuente
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-2
+00:26:37.453 --> 00:26:41.432
+de origen,
+porque esa fuente de Coder ID se añade un
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-3
+00:26:41.432 --> 00:26:45.487
+campo nuevo,
+pero que ni existe ni en Cava ni en play
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-4
+00:26:45.487 --> 00:26:48.790
+Tech hay que tocar coder.
+ID añadirse aquí,
+
+8b30d030-38dc-416c-bbf0-1182564d8ce9-5
+00:26:48.790 --> 00:26:52.320
+pero luego esto lo tenemos en la capa
+staging.
+
+7162c4c9-eba5-4ca4-9b93-9b9efbdc5d95-0
+00:26:52.880 --> 00:27:02.274
+En la capa gota es donde tendremos la la
+dimensión de contactos unificada que la
+
+7162c4c9-eba5-4ca4-9b93-9b9efbdc5d95-1
+00:27:02.274 --> 00:27:11.321
+tenemos aquí y esta lo que hace es la
+unificación de la capa staging por cada
+
+7162c4c9-eba5-4ca4-9b93-9b9efbdc5d95-2
+00:27:11.321 --> 00:27:17.700
+fuente de origen, se se lee,
+se se revisa los conteos,
+
+7162c4c9-eba5-4ca4-9b93-9b9efbdc5d95-3
+00:27:17.700 --> 00:27:21.760
+que existan datos se hace el Union.
+
+8ea25724-ece2-4a67-ae4c-46a4d8cbebdd-0
+00:27:23.240 --> 00:27:29.299
+Se enriquece entonces en la capa,
+en la capa gold se enriquece con el
+
+8ea25724-ece2-4a67-ae4c-46a4d8cbebdd-1
+00:27:29.299 --> 00:27:35.185
+manager, con el con el gestor,
+con la licencia, con hold, etcétera.
+
+8ea25724-ece2-4a67-ae4c-46a4d8cbebdd-2
+00:27:35.185 --> 00:27:40.293
+Y es cuando se escribe, ya ya se escribe,
+se unifica todo,
+
+8ea25724-ece2-4a67-ae4c-46a4d8cbebdd-3
+00:27:40.293 --> 00:27:47.131
+se se tipa todo con el mismo tipado para
+que tenga la misma estructura y ya se
+
+8ea25724-ece2-4a67-ae4c-46a4d8cbebdd-4
+00:27:47.131 --> 00:27:51.200
+escribe y luego hace el dilet de los
+clientes.
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-0
+00:27:51.680 --> 00:27:57.812
+Que es como lo tenéis en el SIS,
+que hay un Direct luego de todo la
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-1
+00:27:57.812 --> 00:28:03.944
+sistema de Dink customer,
+hay una de una parte de de eliminación de
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-2
+00:28:03.944 --> 00:28:09.715
+clientes, por ejemplo.
+Estas era mostraros esta porque ya se ha
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-3
+00:28:09.715 --> 00:28:17.110
+cambiado un poco aquí la estructura aquí
+dentro de la Dink customer que tenéis en
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-4
+00:28:17.110 --> 00:28:21.078
+el 6.
+Dentro de ella Teníais las cachés que
+
+837b7c9a-76d3-4bd3-9b3b-8bff0659900b-5
+00:28:21.078 --> 00:28:26.760
+ahora son es el enriquecimiento de campos
+que se hace en gold.
+
+1d09b460-4fbd-433a-869b-a4b4897a16dc-0
+00:28:28.080 --> 00:28:31.860
+Si es común para todas las fuentes de
+origen,
+
+1d09b460-4fbd-433a-869b-a4b4897a16dc-1
+00:28:31.860 --> 00:28:38.107
+origen CDRI es el el el notebook que
+habéis visto para poder ID origen Cava
+
+1d09b460-4fbd-433a-869b-a4b4897a16dc-2
+00:28:38.107 --> 00:28:44.601
+tiene todas las transformaciones de Cava
+y luego está origen playtec que tiene
+
+1d09b460-4fbd-433a-869b-a4b4897a16dc-3
+00:28:44.601 --> 00:28:48.546
+todo,
+todas las transformaciones en notebook de
+
+1d09b460-4fbd-433a-869b-a4b4897a16dc-4
+00:28:48.546 --> 00:28:55.040
+playtec todo se almacena la capa staging,
+luego en la capa go se unifica todo.
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-0
+00:28:55.200 --> 00:29:01.608
+Se enriquece con los campos que tengan
+todo en común y se crea la dimensión de
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-1
+00:29:01.608 --> 00:29:07.043
+customer, luego aquí dentro,
+aunque ponga que este es el código la
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-2
+00:29:07.043 --> 00:29:13.207
+link customer, luego se crea aquí,
+aparte una una tabla nueva llamada carga
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-3
+00:29:13.207 --> 00:29:17.182
+histórica usuario salas esta también la
+tenemos,
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-4
+00:29:17.182 --> 00:29:22.536
+tenemos el código key por separado,
+es customer historical false,
+
+e043fe5f-d14c-4adc-8ab5-b15554b6a42b-5
+00:29:22.536 --> 00:29:27.890
+lo tenemos aquí por separado, por ejemplo.
+Este es un ejemplo de.
+
+cee9788f-d2b6-4e27-bf07-998df9208607-0
+00:29:28.600 --> 00:29:34.113
+Como hemos estructurado en data bricks,
+lo que sería la de customer separado por
+
+cee9788f-d2b6-4e27-bf07-998df9208607-1
+00:29:34.113 --> 00:29:37.720
+capas cada 1.
+Cada fuente de origen tiene su propio,
+
+cee9788f-d2b6-4e27-bf07-998df9208607-2
+00:29:37.720 --> 00:29:41.532
+su propio notebook.
+Y si hay que añadir por ejemplo una
+
+cee9788f-d2b6-4e27-bf07-998df9208607-3
+00:29:41.532 --> 00:29:45.071
+fuente nueva,
+customer barra baja greenplay. Bueno,
+
+cee9788f-d2b6-4e27-bf07-998df9208607-4
+00:29:45.071 --> 00:29:50.380
+greenplay sí que está descatálado no,
+pero si fuese ahora customer barra baja
+
+cee9788f-d2b6-4e27-bf07-998df9208607-5
+00:29:50.380 --> 00:29:53.852
+greenplay,
+pues se quedaría aquí un nuevo notebook
+
+cee9788f-d2b6-4e27-bf07-998df9208607-6
+00:29:53.852 --> 00:29:57.459
+para gameplay.
+Luego iríamos a la tabla al código de
+
+cee9788f-d2b6-4e27-bf07-998df9208607-7
+00:29:57.459 --> 00:29:57.799
+Gold.
+
+2d7f56ef-4c23-4dd5-8855-436a5cc5134b-0
+00:29:58.200 --> 00:30:04.336
+De Dink customer.
+Y aquí lo que haríamos es introducir una
+
+2d7f56ef-4c23-4dd5-8855-436a5cc5134b-1
+00:30:04.336 --> 00:30:10.680
+lectura nueva que leyese table barra baja
+greenplay clients.
+
+2d7f56ef-4c23-4dd5-8855-436a5cc5134b-2
+00:30:10.680 --> 00:30:19.104
+Si se necesita algo más aquí de de origen
+y luego se lee una nueva celda que que
+
+2d7f56ef-4c23-4dd5-8855-436a5cc5134b-3
+00:30:19.104 --> 00:30:26.800
+leyese la nueva tabla. Añadirse una nueva,
+una, un nuevo Unión y ya está.
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-0
+00:30:27.480 --> 00:30:30.362
+Sí,
+sería una forma de ampliación de la Dink
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-1
+00:30:30.362 --> 00:30:33.309
+customer,
+siempre y cuando tuvieses una nueva
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-2
+00:30:33.309 --> 00:30:38.114
+fuente de origen que añadir en esta.
+No me voy a poner ahora Cajita Cajita
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-3
+00:30:38.114 --> 00:30:40.996
+porque aquí podemos tirarnos toda la
+mañana.
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-4
+00:30:40.996 --> 00:30:44.840
+Pero es como hemos visto en la primera
+parte de la reunión,
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-5
+00:30:44.840 --> 00:30:48.940
+en la en la tabla de DGT de tickets,
+que sí que la hemos visto,
+
+baddd7ad-64a5-49e7-a85b-7b38d7d59fda-6
+00:30:48.940 --> 00:30:52.719
+caja a caja se ha se ha heredado el
+máximo código posible.
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-0
+00:30:53.600 --> 00:30:58.498
+Y si hay alguna pequeña discrepancia ha
+sido más que nada por algún left lateral
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-1
+00:30:58.498 --> 00:31:02.067
+join o alguna cosa,
+así que se ha cambiado más para Spark,
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-2
+00:31:02.067 --> 00:31:06.905
+pero luego tenemos el mismo resultado ya
+que hemos estado validando todas estas
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-3
+00:31:06.905 --> 00:31:10.897
+tablas. Me quedé una duda,
+Gonzalo estaba diciendo que eliminamos
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-4
+00:31:10.897 --> 00:31:15.251
+contactos, se marcan contactos,
+se cambia el Estado pero no se elimina.
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-5
+00:31:15.251 --> 00:31:19.303
+¿Vale? Sí, lo lo he dicho mal,
+sino que marcamos que se elimina el
+
+48f83dcb-1b2f-48b5-82e5-80f0454e0355-6
+00:31:19.303 --> 00:31:21.360
+contacto, marcamos que se elimina.
+
+f23e3eb2-af1f-4b94-90d6-b22adcb21b01-0
+00:31:23.400 --> 00:31:27.547
+Sí, sí, marcamos, marcamos,
+no no eliminamos,
+
+f23e3eb2-af1f-4b94-90d6-b22adcb21b01-1
+00:31:27.547 --> 00:31:32.507
+sino que marcamos o k por aquí sí,
+se añade. Se añade,
+
+f23e3eb2-af1f-4b94-90d6-b22adcb21b01-2
+00:31:32.507 --> 00:31:37.286
+por aquí estaba como que se añadía, sí,
+sí, pero no,
+
+f23e3eb2-af1f-4b94-90d6-b22adcb21b01-3
+00:31:37.286 --> 00:31:43.418
+pero no eliminamos el cliente status,
+igual ha eliminado, es decir,
+
+f23e3eb2-af1f-4b94-90d6-b22adcb21b01-4
+00:31:43.418 --> 00:31:49.640
+se se añade eliminado y se añade la fecha
+de de eliminación y demás.
+
+a91c90c0-e633-46c5-a658-2367ae461feb-0
+00:31:58.840 --> 00:32:04.350
+¿Queréis revisar algo o tenéis alguna
+duda más de lo que hemos visto hasta
+
+a91c90c0-e633-46c5-a658-2367ae461feb-1
+00:32:04.350 --> 00:32:10.155
+ahora? ¿Más o menos en estas 3 reuniones?
+El primer día lo que vimos es a alto
+
+a91c90c0-e633-46c5-a658-2367ae461feb-2
+00:32:10.155 --> 00:32:13.462
+nivel,
+todos los repositorios que existen de
+
+a91c90c0-e633-46c5-a658-2367ae461feb-3
+00:32:13.462 --> 00:32:17.503
+apuestas deportivas.
+Cómo está dividida la capa blound
+
+a91c90c0-e633-46c5-a658-2367ae461feb-4
+00:32:17.503 --> 00:32:21.177
+facehilberg en las 3 fuente de origen que
+tienen,
+
+a91c90c0-e633-46c5-a658-2367ae461feb-5
+00:32:21.177 --> 00:32:26.982
+luego tenemos la capa de Master data que
+contiene la los datos de Staging y de
+
+a91c90c0-e633-46c5-a658-2367ae461feb-6
+00:32:26.982 --> 00:32:27.350
+Gold.
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-0
+00:32:28.000 --> 00:32:34.244
+Luego tenemos el repositorio de workflows
+que está siendo común con otros equipos y
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-1
+00:32:34.244 --> 00:32:40.266
+luego tenemos la el repositorio de las
+funciones de customizadas de la librería.
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-2
+00:32:40.266 --> 00:32:45.322
+Eso lo vimos el primer día.
+Ayer lo que estuvimos viendo es tema de
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-3
+00:32:45.322 --> 00:32:51.567
+Bunders YY tema de workflows y demás como
+estaba esto ejecutándose y la capa bronce
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-4
+00:32:51.567 --> 00:32:54.689
+y silver.
+Y hoy hemos visto cómo sería el
+
+c4109140-245a-4f7e-bf45-00e2b90d46c3-5
+00:32:54.689 --> 00:32:56.920
+equivalente de un proceso SIS.
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-0
+00:32:57.200 --> 00:33:02.228
+¿A un proceso de steching y luego ya
+hemos visto un poco más rápido, no?
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-1
+00:33:02.228 --> 00:33:06.361
+¿Cómo sería la la Dink customer Card y ya
+la Dink customer?
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-2
+00:33:06.361 --> 00:33:11.114
+¿Cómo sería su estructura?
+Como una un proceso SIS complejo se ha se
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-3
+00:33:11.114 --> 00:33:15.453
+ha pasado a data bricks,
+hasta aquí lo que os tenía preparado.
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-4
+00:33:15.453 --> 00:33:19.931
+¿Queréis revisar algo?
+¿Tenéis en mente algo que os haya quedado
+
+54c5d811-adcd-4ad1-95ba-87c7877b9b0e-5
+00:33:19.931 --> 00:33:21.240
+claro estos 3 días?
+
+e24c20af-0073-43fb-95c2-d7b07f358212-0
+00:33:27.120 --> 00:33:31.450
+Al final está siendo, es todo igual.
+Sé que ahora es como no,
+
+e24c20af-0073-43fb-95c2-d7b07f358212-1
+00:33:31.450 --> 00:33:36.758
+como una charla hasta que alguien no se
+ponga a ello y empiece a desglosar,
+
+e24c20af-0073-43fb-95c2-d7b07f358212-2
+00:33:36.758 --> 00:33:40.250
+pues no, no surgen las dudas,
+pero es todo igual.
+
+e24c20af-0073-43fb-95c2-d7b07f358212-3
+00:33:40.250 --> 00:33:45.000
+Es in the post IT Method buscar su
+homólogo en el en SIS y revisar.
+
+d745a299-271e-4fd9-8585-f969c93dc910-0
+00:33:45.520 --> 00:33:48.535
+Al final Alex Ibicen como han estado
+validando,
+
+d745a299-271e-4fd9-8585-f969c93dc910-1
+00:33:48.535 --> 00:33:52.620
+pues ellos ya más o menos esto lo tienen
+bastante interiorizado.
+
+d745a299-271e-4fd9-8585-f969c93dc910-2
+00:33:52.620 --> 00:33:56.892
+Validamos algo no cuadra,
+pues hay que abrir el proceso SIS hay que
+
+d745a299-271e-4fd9-8585-f969c93dc910-3
+00:33:56.892 --> 00:34:01.730
+comparar contra el Código PIYE ir
+revisando paso a paso dónde está el error,
+
+d745a299-271e-4fd9-8585-f969c93dc910-4
+00:34:01.730 --> 00:34:05.060
+pero para los demás es como hemos visto
+hasta ahora,
+
+d745a299-271e-4fd9-8585-f969c93dc910-5
+00:34:05.060 --> 00:34:08.202
+abrir proceso SIS abrir código PIE,
+ir revisando,
+
+d745a299-271e-4fd9-8585-f969c93dc910-6
+00:34:08.202 --> 00:34:13.354
+estamos ya validando la capa de hechos,
+todo lo demás hasta dimensiones está todo
+
+d745a299-271e-4fd9-8585-f969c93dc910-7
+00:34:13.354 --> 00:34:13.920
+validado.
+
+c01d7aa4-05a0-4785-97aa-a108f36307fd-0
+00:34:15.360 --> 00:34:23.105
+Y ya poco más que añadir,
+si no hay más dudas,
+
+c01d7aa4-05a0-4785-97aa-a108f36307fd-1
+00:34:23.105 --> 00:34:27.390
+pues ya ya dejó de grabar.

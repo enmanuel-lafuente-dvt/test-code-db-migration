@@ -1,0 +1,45 @@
+resources:
+  jobs:
+    wf_main_playtech_genbet_api_campaigns:
+      name: wf_main_playtech_genbet_api_campaigns
+      email_notifications:
+        on_failure:
+        - ${var.email_notifications_failure}
+      tasks:
+      - task_key: wf_bronze_genbet_api_campaigns
+        run_job_task:
+          job_id: ${resources.jobs.wf_bronze_genbet_api_campaigns.id}
+      - task_key: wf_silver_playtech_genbet_api_campaigns
+        depends_on:
+        - task_key: wf_bronze_genbet_api_campaigns
+        run_job_task:
+          job_id: ${resources.jobs.wf_silver_playtech_genbet_api_campaigns.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Historico: ''
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: MODE
+        default: Incremental
+      - name: CHECKPOINT_TABLE
+        default: load_checkpoint
+      - name: DAYS_TO_PROCESS
+        default: '2'
+      - name: API_EXECUTION_DATE
+        default: ''
+      - name: SCHEMA_CHECKPOINT
+        default: Config
+      - name: API_EXECUTION_MODE
+        default: Standard
+      - name: API_HOUR_END
+        default: '23'
+      - name: API_HOUR_START
+        default: '0'
+      - name: API_REPORT_NAME
+        default: CAMPAIGNS

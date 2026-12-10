@@ -1,0 +1,495 @@
+resources:
+  jobs:
+    wf_main_pazbibdita_ita:
+      name: wf_main_pazbibdita_ita
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 0 0 1 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_pazbibdita_ita}
+
+      tasks:
+        # =====================================================================
+        # biitaawpdm (source: lhf_pazbibdita_biitaawpdm, schema: dm)
+        # =====================================================================
+        - task_key: silver_biitaawpdm_dim_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_ubicazione"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_location
+              primary_keys:             id_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_dim_machine
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_apparecchio"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_machine
+              primary_keys:             id_machine
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_dim_machine_physical_status
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine_physical_status
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_stato_fisico_app"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_machine_physical_status
+              primary_keys:             id_physical_status
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_dim_machine_commercial_status
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_machine_commercial_status
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_stato_commerciale_app"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_machine_commercial_status
+              primary_keys:             id_commercial_status
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_dim_manager
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_manager
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_gestore"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_manager
+              primary_keys:             id_gestore
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_dim_model
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/dim_model
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpdm", "schema_name": "dm", "table_name": "dim_modello"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        dim_model
+              primary_keys:             id_model
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpdm_fact_awp_reading
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpdm/fact_awp_reading
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaallin", "schema_name": "dbo", "table_name": "ALLIN_FACT_LETTURE_AWP"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpdm
+              target_table_name:        fact_awp_reading
+              primary_keys:             src_awp_id,src_origin
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # biitaawpselstg (source: lhf_pazbibdita_biitaawpselstg)
+        # =====================================================================
+        - task_key: silver_biitaawpselstg_active_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpselstg/active_location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpselstg", "schema_name": "ana", "table_name": "dwh_v_locali_attivi"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpselstg
+              target_table_name:        active_location
+              primary_keys:             aams_location_code
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # biitaawpsismistg (source: lhf_pazbibdita_biitaawpsismistg)
+        # =====================================================================
+        - task_key: silver_biitaawpsismistg_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpsismistg", "schema_name": "ana", "table_name": "locale"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpsismistg
+              target_table_name:        location
+              primary_keys:             id_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpsismistg_machine
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/machine
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpsismistg", "schema_name": "ana", "table_name": "macchina"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpsismistg
+              target_table_name:        machine
+              primary_keys:             id_machine
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpsismistg_machine_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/machine_location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpsismistg", "schema_name": "ana", "table_name": "maclocale"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpsismistg
+              target_table_name:        machine_location
+              primary_keys:             id_machine_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpsismistg_model
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/model
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpsismistg", "schema_name": "ana", "table_name": "modello"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpsismistg
+              target_table_name:        model
+              primary_keys:             id_model
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitaawpsismistg_sismi_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitaawpsismistg/sismi_location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaawpsismistg", "schema_name": "dbo", "table_name": "locali_sismi"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitaawpsismistg
+              target_table_name:        sismi_location
+              primary_keys:             id_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # biitadwh (source: lhf_pazbibdita_biitadwh)
+        # =====================================================================
+        - task_key: silver_biitadwh_awp_reading
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/awp_reading
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "fct", "table_name": "letture_awp"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        awp_reading
+              primary_keys:             id_reading
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_awp_reading_other_concessionaire
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/awp_reading_other_concessionaire
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "fct", "table_name": "letture_awp_altro_conc"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        awp_reading_other_concessionaire
+              primary_keys:             id_reading
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "dim", "table_name": "ubicazione"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        location
+              primary_keys:             id_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_location_ranking
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/location_ranking
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "dim", "table_name": "ranking_ubicazione"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        location_ranking
+              primary_keys:             id_location_ranking
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_manager
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/manager
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "dim", "table_name": "gestori"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        manager
+              primary_keys:             id_manager
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_model
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/model
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "dim", "table_name": "modello"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        model
+              primary_keys:             id_model
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitadwh_vlt_message
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitadwh/vlt_message
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitadwh", "schema_name": "fct", "table_name": "messaggi_600"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitadwh
+              target_table_name:        vlt_message
+              primary_keys:             id_message
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # biitavltdm (source: lhf_pazbibdita_biitavltdm, schema: dm)
+        # =====================================================================
+        - task_key: silver_biitavltdm_dim_game_system
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_game_system
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitavltdm", "schema_name": "dm", "table_name": "dim_sistema_gioco"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitavltdm
+              target_table_name:        dim_game_system
+              primary_keys:             id_game_system
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitavltdm_dim_location
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_location
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitavltdm", "schema_name": "dm", "table_name": "dim_ubicazione"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitavltdm
+              target_table_name:        dim_location
+              primary_keys:             id_location
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitavltdm_dim_manager
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_manager
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitavltdm", "schema_name": "dm", "table_name": "dim_gestore"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitavltdm
+              target_table_name:        dim_manager
+              primary_keys:             id_manager
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitavltdm_dim_vlt
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitavltdm/dim_vlt
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitavltdm", "schema_name": "dm", "table_name": "dim_vlt"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitavltdm
+              target_table_name:        dim_vlt
+              primary_keys:             id_vlt
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_biitavltdm_fact_vlt_game_message
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/biitavltdm/fact_vlt_game_message
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_biitaallin", "schema_name": "dbo", "table_name": "ALLIN_FACT_MESSAGGI600_VLT"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       biitavltdm
+              target_table_name:        fact_vlt_game_message
+              primary_keys:             id_src_vlt_message
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # =====================================================================
+        # mds
+        # =====================================================================
+        - task_key: silver_mds_game_configuration
+          notebook_task:
+            notebook_path: ${var.notebook_base_pazbibdita}/silver/mds/game_configuration
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    silver
+              write_mode:               full
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pazbibdita_mds", "schema_name": "mdm", "table_name": "configurazione_giochi"}}'
+              base_target_catalog_name: silver_pazbibdita
+              target_schema_name:       mds
+              target_table_name:        game_configuration
+              primary_keys:             id_game_config
+            source: WORKSPACE
+          job_cluster_key: cluster_pazbibdita_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: cluster_pazbibdita_ita
+          new_cluster: ${var.medium_cluster_job}
+
+      tags:
+        Origen: pazbibdita
+        BBDD: LHF
+        Region: ITA
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

@@ -1,0 +1,77 @@
+variables:
+  small_cluster_job: 
+    type: "complex"
+    default:
+      cluster_name: ""
+      spark_version: 15.4.x-scala2.12
+      azure_attributes: {}
+      spark_env_vars:
+        ENV: pr
+        PYSPARK_PYTHON: /databricks/python3/bin/python3
+      init_scripts:
+        - volumes:
+            destination: /Volumes/pr_resources/default/lib/install_core_library.sh
+      instance_pool_id: 0224-201647-grime4-pool-9mf5r642      
+      driver_instance_pool_id: 0224-201647-grime4-pool-9mf5r642
+      data_security_mode: SINGLE_USER
+      runtime_engine: PHOTON
+      autoscale:
+        min_workers: 1
+        max_workers: 4        
+  medium_cluster_job:
+    type: "complex"
+    default:
+      cluster_name: ""
+      spark_version: 15.4.x-scala2.12
+      azure_attributes: {}
+      spark_env_vars:
+        ENV: pr
+        PYSPARK_PYTHON: /databricks/python3/bin/python3
+      init_scripts:
+        - volumes:
+            destination: /Volumes/pr_resources/default/lib/install_core_library.sh
+      instance_pool_id: 0224-201647-grime4-pool-9mf5r642      
+      driver_instance_pool_id: 0224-201647-grime4-pool-9mf5r642
+      data_security_mode: SINGLE_USER
+      runtime_engine: PHOTON
+      autoscale:
+        min_workers: 1
+        max_workers: 8     
+  large_cluster_job:
+    type: "complex"
+    default:
+      cluster_name: ""
+      spark_version: 15.4.x-scala2.12
+      azure_attributes: {}
+      spark_env_vars:
+        ENV: pr
+        PYSPARK_PYTHON: /databricks/python3/bin/python3
+      init_scripts:
+        - volumes:
+            destination: /Volumes/pr_resources/default/lib/install_core_library.sh
+      instance_pool_id: 0224-201647-grime4-pool-9mf5r642      
+      driver_instance_pool_id: 0224-201647-grime4-pool-9mf5r642
+      data_security_mode: SINGLE_USER
+      runtime_engine: PHOTON
+      autoscale:
+        min_workers: 1
+        max_workers: 12 
+  small_cluster_job_r17: 
+    type: "complex"
+    default:
+      cluster_name: ""
+      spark_version: 17.0.x-scala2.13
+      azure_attributes: {}
+      spark_env_vars:
+        ENV: pr
+        PYSPARK_PYTHON: /databricks/python3/bin/python3
+      init_scripts:
+        - volumes:
+            destination: /Volumes/pr_resources/default/lib/install_core_library.sh
+      instance_pool_id: 0224-201647-grime4-pool-9mf5r642      
+      driver_instance_pool_id: 0224-201647-grime4-pool-9mf5r642
+      data_security_mode: SINGLE_USER
+      runtime_engine: PHOTON
+      autoscale:
+        min_workers: 1
+        max_workers: 4 						 

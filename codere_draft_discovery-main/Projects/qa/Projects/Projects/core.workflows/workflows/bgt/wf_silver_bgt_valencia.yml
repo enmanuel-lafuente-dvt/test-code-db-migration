@@ -1,0 +1,690 @@
+resources:
+  jobs:
+    wf_silver_bgt_valencia:
+      name: wf_silver_bgt_valencia
+      schedule:
+        quartz_cron_expression: 0 0 6,12,18,0 * * ? *
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_bgt_silver_valencia}
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+      tasks:
+        # ══════════════════════════════════════════════
+        # CARRIL 1: valencia_bettingservice (2 full, 11 incremental)
+        # ══════════════════════════════════════════════
+        # Full
+        - task_key: _betproducttypes_bettingservice
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "_betproducttypes"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: _betproducttypes
+              metadata_keys: process_date
+              primary_keys: bpt_BetProductTypesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: _betproductsubtypes_bettingservice
+          depends_on:
+            - task_key: _betproducttypes_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "_betproductsubtypes"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: _betproductsubtypes
+              primary_keys: bpst_BetProductSubTypesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # Incremental
+        - task_key: bettickettransactions_bettingservice
+          depends_on:
+            - task_key: _betproductsubtypes_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "bettickettransactions"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: bettickettransactions
+              primary_keys: btt_BetTicketTransactionsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betticketbonusofferinformations_bettingservice
+          depends_on:
+            - task_key: bettickettransactions_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betticketbonusofferinformations"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betticketbonusofferinformations
+              primary_keys: btboi_BetTicketBonusOfferInformationsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betticketadditionalinfos_bettingservice
+          depends_on:
+            - task_key: betticketbonusofferinformations_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betticketadditionalinfos"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betticketadditionalinfos
+              primary_keys: btai_BetTicketAdditionalInfosId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: bets_bettingservice
+          depends_on:
+            - task_key: betticketadditionalinfos_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "bets"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: bets
+              primary_keys: be_BetsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: bettickets_bettingservice
+          depends_on:
+            - task_key: bets_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "bettickets"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: bettickets
+              primary_keys: bt_BetTicketsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betlegs_bettingservice
+          depends_on:
+            - task_key: bettickets_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betlegs"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betlegs
+              primary_keys: bl_BetLegsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betresults_bettingservice
+          depends_on:
+            - task_key: betlegs_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betresults"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betresults
+              primary_keys: br_BetResultsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betresultproperties_bettingservice
+          depends_on:
+            - task_key: betresults_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betresultproperties"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betresultproperties
+              primary_keys: brp_BetResultPropertiesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: large_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betdefinitions_bettingservice
+          depends_on:
+            - task_key: betresultproperties_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betdefinitions"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betdefinitions
+              primary_keys: bd_BetDefinitionsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: bettypelegs_bettingservice
+          depends_on:
+            - task_key: betdefinitions_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "bettypelegs"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: bettypelegs
+              primary_keys: btl_BetTypeLegsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: betticketproperties_bettingservice
+          depends_on:
+            - task_key: bettypelegs_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bettingservice", "table_name": "betticketproperties"}}'
+              target_schema_name: valencia_bettingservice
+              target_table_name: betticketproperties
+              primary_keys: btp_BetTicketPropertiesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 2: valencia_bonusservice (1 full, 2 incremental)
+        # ══════════════════════════════════════════════
+        # Full
+        - task_key: _bonustypes_bonusservice
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bonusservice", "table_name": "_bonustypes"}}'
+              target_schema_name: valencia_bonusservice
+              target_table_name: _bonustypes
+              primary_keys: bt_BonusTypeId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # Incremental
+        - task_key: bonusoffers_bonusservice
+          depends_on:
+            - task_key: _bonustypes_bonusservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bonusservice", "table_name": "bonusoffers"}}'
+              target_schema_name: valencia_bonusservice
+              target_table_name: bonusoffers
+              primary_keys: bo_BonusOfferId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: bonusvouchers_bonusservice
+          depends_on:
+            - task_key: bonusoffers_bonusservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_bonusservice", "table_name": "bonusvouchers"}}'
+              target_schema_name: valencia_bonusservice
+              target_table_name: bonusvouchers
+              primary_keys: bv_BonusVoucherId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 3: valencia_paymentservice (1 full, 4 incremental)
+        # ══════════════════════════════════════════════
+        # Full
+        - task_key: _transactiontypes_paymentservice
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_paymentservice", "table_name": "_transactiontypes"}}'
+              target_schema_name: valencia_paymentservice
+              target_table_name: _transactiontypes
+              primary_keys: tt_TransactionTypesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # Incremental
+        - task_key: accounts_paymentservice
+          depends_on:
+            - task_key: _transactiontypes_paymentservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_paymentservice", "table_name": "accounts"}}'
+              target_schema_name: valencia_paymentservice
+              target_table_name: accounts
+              primary_keys: a_AccountsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: currencies_paymentservice
+          depends_on:
+            - task_key: accounts_paymentservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_paymentservice", "table_name": "currencies"}}'
+              target_schema_name: valencia_paymentservice
+              target_table_name: currencies
+              primary_keys: cu_CurrenciesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: transactions_paymentservice
+          depends_on:
+            - task_key: currencies_paymentservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_paymentservice", "table_name": "transactions"}}'
+              target_schema_name: valencia_paymentservice
+              target_table_name: transactions
+              primary_keys: t_TransactionsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: large_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: journalentries_paymentservice
+          depends_on:
+            - task_key: transactions_paymentservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_paymentservice", "table_name": "journalentries"}}'
+              target_schema_name: valencia_paymentservice
+              target_table_name: journalentries
+              primary_keys: j_JournalEntriesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: large_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 4: valencia_userservice (2 full, 8 incremental)
+        # ══════════════════════════════════════════════
+        - task_key: _umnodetypes_userservice
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "_umnodetypes"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: _umnodetypes
+              primary_keys: nt_NodeTypesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umparametergroupdefinitions_userservice
+          depends_on:
+            - task_key: _umnodetypes_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umparametergroupdefinitions"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umparametergroupdefinitions
+              primary_keys: pgd_ParameterGroupDefinitionsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: full
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umnodes_userservice
+          depends_on:
+            - task_key: umparametergroupdefinitions_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umnodes"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umnodes
+              primary_keys: n_NodesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umparametervalues_userservice
+          depends_on:
+            - task_key: umnodes_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umparametervalues"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umparametervalues
+              primary_keys: pv_ParameterValuesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: dictionaryresources_userservice
+          depends_on:
+            - task_key: umparametervalues_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "dictionaryresources"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: dictionaryresources
+              primary_keys: dir_DictionaryResourcesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: dictionaryentries_userservice
+          depends_on:
+            - task_key: dictionaryresources_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "dictionaryentries"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: dictionaryentries
+              primary_keys: di_DictionaryEntriesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umnodenodemappings_userservice
+          depends_on:
+            - task_key: dictionaryentries_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umnodenodemappings"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umnodenodemappings
+              primary_keys: nnm_NodeNodeMappingsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umparameterdefinitions_userservice
+          depends_on:
+            - task_key: umnodenodemappings_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umparameterdefinitions"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umparameterdefinitions
+              primary_keys: p_ParameterDefinitionsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umnodeparametergroupdefinitionmappings_userservice
+          depends_on:
+            - task_key: umparameterdefinitions_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umnodeparametergroupdefinitionmappings"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umnodeparametergroupdefinitionmappings
+              primary_keys: npgdm_NodeParameterGroupDefinitionMappingsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: umnodeparameterdefinitionmappings_userservice
+          depends_on:
+            - task_key: umnodeparametergroupdefinitionmappings_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_userservice", "table_name": "umnodeparameterdefinitionmappings"}}'
+              target_schema_name: valencia_userservice
+              target_table_name: umnodeparameterdefinitionmappings
+              primary_keys: npdm_NodeParameterDefinitionMappingsId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 5: valencia_generalservice (2 tablas incremental)
+        # ══════════════════════════════════════════════
+        # Incremental
+        - task_key: dictionaryresources_generalservice
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_generalservice", "table_name": "dictionaryresources"}}'
+              target_schema_name: valencia_generalservice
+              target_table_name: dictionaryresources
+              primary_keys: dir_DictionaryResourcesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+        - task_key: dictionaryentries_generalservice
+          depends_on:
+            - task_key: dictionaryresources_generalservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_bgt}/src/python/aadd/silver/etl_bronze_to_silver
+            base_parameters:
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_bgt_valencia", "schema_name": "valencia_generalservice", "table_name": "dictionaryentries"}}'
+              target_schema_name: valencia_generalservice
+              target_table_name: dictionaryentries
+              primary_keys: di_DictionaryEntriesId
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          job_cluster_key: small_bgt
+          max_retries: 3
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_bgt
+          new_cluster: ${var.small_cluster_job}
+        - job_cluster_key: large_bgt
+          new_cluster: ${var.large_cluster_job}
+
+      tags:
+        Origen: bgt
+        deploy: bundle
+        layer: silver
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: layer
+          default: silver
+        - name: base_target_catalog_name
+          default: silver_bgt_valencia

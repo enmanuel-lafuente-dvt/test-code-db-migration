@@ -1,0 +1,6 @@
+# Databricks predefined globals
+builtins = ["spark", "dbutils", "display"]
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]

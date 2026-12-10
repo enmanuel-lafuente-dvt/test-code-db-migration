@@ -1,0 +1,74 @@
+resources:
+  jobs:
+    wf_orch_codereid_cdrid_mscrm_dynamics_config:
+      name: wf_orch_codereid_cdrid_mscrm_dynamics_config
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 6 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: stringmapbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/stringmapbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonedefinitionbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/timezonedefinitionbase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonerulebase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/timezonerulebase
+            source: WORKSPACE
+          job_cluster_key: small_codereid_cdrid_mscrm_dynamics_config
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: wf_silver_codereid_cdrid_mscrm_auditbase
+          depends_on:
+            - task_key: monitoring        
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_codereid_cdrid_mscrm_auditbase.id}
+      job_clusters:
+        - job_cluster_key: small_codereid_cdrid_mscrm_dynamics_config
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: CDRID_MSCRM
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: CDRID_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

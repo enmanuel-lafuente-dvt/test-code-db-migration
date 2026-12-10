@@ -1,0 +1,992 @@
+resources:
+  jobs:
+    wf_orch_playtech_migration_der:
+      name: wf_orch_playtech_migration_der
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        # ========================================
+        # LÍNEA 1: 9 tablas en secuencia
+        # ========================================
+        - task_key: ACCOUNT_TYPES_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/accounttypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: ACCOUNT_TYPES_SILVER
+          depends_on:
+            - task_key: ACCOUNT_TYPES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/accounttypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BILLING_SETTINGS_BRONZE
+          depends_on:
+            - task_key: ACCOUNT_TYPES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/billingsettings
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BILLING_SETTINGS_SILVER
+          depends_on:
+            - task_key: BILLING_SETTINGS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/billingsettings
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BIN2BANK_BRONZE
+          depends_on:
+            - task_key: BILLING_SETTINGS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/bin2bank
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BIN2BANK_SILVER
+          depends_on:
+            - task_key: BIN2BANK_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/bin2bank
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BUSINESS_CONTEXTS_BRONZE
+          depends_on:
+            - task_key: BIN2BANK_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/businesscontexts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BUSINESS_CONTEXTS_SILVER
+          depends_on:
+            - task_key: BUSINESS_CONTEXTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/businesscontexts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CASINO_CLIENT_SKINS_BRONZE
+          depends_on:
+            - task_key: BUSINESS_CONTEXTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/casinoclientskins
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CASINO_CLIENT_SKINS_SILVER
+          depends_on:
+            - task_key: CASINO_CLIENT_SKINS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/casinoclientskins
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CASINOS_BRONZE
+          depends_on:
+            - task_key: CASINO_CLIENT_SKINS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/casinos
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CASINOS_SILVER
+          depends_on:
+            - task_key: CASINOS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/casinos
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CLIENT_CHANNELS_BRONZE
+          depends_on:
+            - task_key: CASINOS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/clientchannels
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CLIENT_CHANNELS_SILVER
+          depends_on:
+            - task_key: CLIENT_CHANNELS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/clientchannels
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CLIENT_PARAMETERS_BRONZE
+          depends_on:
+            - task_key: CLIENT_CHANNELS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/clientparameters
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CLIENT_PARAMETERS_SILVER
+          depends_on:
+            - task_key: CLIENT_PARAMETERS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/clientparameters
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CONTEXT_BRONZE
+          depends_on:
+            - task_key: CLIENT_PARAMETERS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/context
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CONTEXT_SILVER
+          depends_on:
+            - task_key: CONTEXT_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/context
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 2: 8 tablas en secuencia
+        # ========================================
+        - task_key: COUNTRIES_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/countries
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: COUNTRIES_SILVER
+          depends_on:
+            - task_key: COUNTRIES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/countries
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CURRENCIES_BRONZE
+          depends_on:
+            - task_key: COUNTRIES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/currencies
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CURRENCIES_SILVER
+          depends_on:
+            - task_key: CURRENCIES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/currencies
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CURRENCY_RATES_BRONZE
+          depends_on:
+            - task_key: CURRENCIES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/currencyrates
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CURRENCY_RATES_SILVER
+          depends_on:
+            - task_key: CURRENCY_RATES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/currencyrates
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEPOSIT_GROUPS_BRONZE
+          depends_on:
+            - task_key: CURRENCY_RATES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/depositgroups
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEPOSIT_GROUPS_SILVER
+          depends_on:
+            - task_key: DEPOSIT_GROUPS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/depositgroups
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEVICES_BRONZE
+          depends_on:
+            - task_key: DEPOSIT_GROUPS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/devices
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEVICES_SILVER
+          depends_on:
+            - task_key: DEVICES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/devices
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: FAILED_DEPOSIT_ATTEMPTS_BRONZE
+          depends_on:
+            - task_key: DEVICES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/faileddepositattempts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: FAILED_DEPOSIT_ATTEMPTS_SILVER
+          depends_on:
+            - task_key: FAILED_DEPOSIT_ATTEMPTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/faileddepositattempts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: FAILED_LOGIN_ATTEMPTS_BRONZE
+          depends_on:
+            - task_key: FAILED_DEPOSIT_ATTEMPTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/failedloginattempts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: FAILED_LOGIN_ATTEMPTS_SILVER
+          depends_on:
+            - task_key: FAILED_LOGIN_ATTEMPTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/failedloginattempts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 3: 8 tablas en secuencia
+        # ========================================
+        - task_key: FORGOTTEN_PLAYERS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/forgottenplayers
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: FORGOTTEN_PLAYERS_SILVER
+          depends_on:
+            - task_key: FORGOTTEN_PLAYERS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/forgottenplayers
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEVICE_CONTEXTS_BRONZE
+          depends_on:
+            - task_key: FORGOTTEN_PLAYERS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/devicecontexts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: DEVICE_CONTEXTS_SILVER
+          depends_on:
+            - task_key: DEVICE_CONTEXTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/devicecontexts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAMING_VENUES_BRONZE
+          depends_on:
+            - task_key: DEVICE_CONTEXTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/gamingvenues
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAMING_VENUES_SILVER
+          depends_on:
+            - task_key: GAMING_VENUES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/gamingvenues
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LANGUAGES_BRONZE
+          depends_on:
+            - task_key: GAMING_VENUES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/languages
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LANGUAGES_SILVER
+          depends_on:
+            - task_key: LANGUAGES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/languages
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LEDGER_ENTRY_TYPES_BRONZE
+          depends_on:
+            - task_key: LANGUAGES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/ledgerentrytypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LEDGER_ENTRY_TYPES_SILVER
+          depends_on:
+            - task_key: LEDGER_ENTRY_TYPES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/ledgerentrytypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: MERCHANTS_BRONZE
+          depends_on:
+            - task_key: LEDGER_ENTRY_TYPES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/merchants
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: MERCHANTS_SILVER
+          depends_on:
+            - task_key: MERCHANTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/merchants
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: NETWORKS_BRONZE
+          depends_on:
+            - task_key: MERCHANTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/networks
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: NETWORKS_SILVER
+          depends_on:
+            - task_key: NETWORKS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/networks
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAME_LIST_BRONZE
+          depends_on:
+            - task_key: NETWORKS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/gamelist
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: GAME_LIST_SILVER
+          depends_on:
+            - task_key: GAME_LIST_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/gamelist
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 4: 8 tablas en secuencia
+        # ========================================
+        - task_key: PAYMENT_REQUESTS_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/paymentrequests
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_REQUESTS_SILVER
+          depends_on:
+            - task_key: PAYMENT_REQUESTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/paymentrequests
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_CUSTOM_BRONZE
+          depends_on:
+            - task_key: PAYMENT_REQUESTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_custom
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_CUSTOM_SILVER
+          depends_on:
+            - task_key: PLAYER_CUSTOM_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_custom
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_DECRYPTED_BRONZE
+          depends_on:
+            - task_key: PLAYER_CUSTOM_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_decrypted
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_DECRYPTED_SILVER
+          depends_on:
+            - task_key: PLAYER_DECRYPTED_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_decrypted
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_NETWORK_BRONZE
+          depends_on:
+            - task_key: PLAYER_DECRYPTED_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_network
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_NETWORK_SILVER
+          depends_on:
+            - task_key: PLAYER_NETWORK_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_network
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_METHODS_BRONZE
+          depends_on:
+            - task_key: PLAYER_NETWORK_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/paymentmethods
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_METHODS_SILVER
+          depends_on:
+            - task_key: PAYMENT_METHODS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/paymentmethods
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PERSONAL_BRONZE
+          depends_on:
+            - task_key: PAYMENT_METHODS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_personal
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PERSONAL_SILVER
+          depends_on:
+            - task_key: PLAYER_PERSONAL_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_personal
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 5: 8 tablas en secuencia
+        # ========================================
+        - task_key: PLAYER_VERIFICATION_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_verification
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_VERIFICATION_SILVER
+          depends_on:
+            - task_key: PLAYER_VERIFICATION_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_verification
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_COMMUNICATION_OPTOUTS_BRONZE
+          depends_on:
+            - task_key: PLAYER_VERIFICATION_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playercommunicationoptouts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_COMMUNICATION_OPTOUTS_SILVER
+          depends_on:
+            - task_key: PLAYER_COMMUNICATION_OPTOUTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playercommunicationoptouts
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_COMMUNICATION_PREFS_BRONZE
+          depends_on:
+            - task_key: PLAYER_COMMUNICATION_OPTOUTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playercommunicationprefs
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_COMMUNICATION_PREFS_SILVER
+          depends_on:
+            - task_key: PLAYER_COMMUNICATION_PREFS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playercommunicationprefs
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENT_ADJUSTMENTS_BRONZE
+          depends_on:
+            - task_key: PLAYER_COMMUNICATION_PREFS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerpaymentadjustments
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENT_ADJUSTMENTS_SILVER
+          depends_on:
+            - task_key: PLAYER_PAYMENT_ADJUSTMENTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerpaymentadjustments
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_REGULATION_STATUSES_BRONZE
+          depends_on:
+            - task_key: PLAYER_PAYMENT_ADJUSTMENTS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerregulationstatuses
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_REGULATION_STATUSES_SILVER
+          depends_on:
+            - task_key: PLAYER_REGULATION_STATUSES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerregulationstatuses
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_RESPONSIBLE_GAMING_LIMITS_BRONZE
+          depends_on:
+            - task_key: PLAYER_REGULATION_STATUSES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerresponsiblegaminglimits
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_RESPONSIBLE_GAMING_LIMITS_SILVER
+          depends_on:
+            - task_key: PLAYER_RESPONSIBLE_GAMING_LIMITS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerresponsiblegaminglimits
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 6: 8 tablas en secuencia
+        # ========================================
+        - task_key: PLAYER_RISK_PROFILES_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerriskprofiles
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_RISK_PROFILES_SILVER
+          depends_on:
+            - task_key: PLAYER_RISK_PROFILES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerriskprofiles
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SELF_EXCLUSIONS_BRONZE
+          depends_on:
+            - task_key: PLAYER_RISK_PROFILES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerselfexclusions
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SELF_EXCLUSIONS_SILVER
+          depends_on:
+            - task_key: PLAYER_SELF_EXCLUSIONS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerselfexclusions
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNT_BRONZE
+          depends_on:
+            - task_key: PLAYER_SELF_EXCLUSIONS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_account
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_ACCOUNT_SILVER
+          depends_on:
+            - task_key: PLAYER_ACCOUNT_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_account
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PROVINCES_BRONZE
+          depends_on:
+            - task_key: PLAYER_ACCOUNT_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/provinces
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PROVINCES_SILVER
+          depends_on:
+            - task_key: PROVINCES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/provinces
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: REGIONS_BRONZE
+          depends_on:
+            - task_key: PROVINCES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/regions
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: REGIONS_SILVER
+          depends_on:
+            - task_key: REGIONS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/regions
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: SITES_BRONZE
+          depends_on:
+            - task_key: REGIONS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/sites
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: SITES_SILVER
+          depends_on:
+            - task_key: SITES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/sites
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: WALLET_ACTION_TYPES_BRONZE
+          depends_on:
+            - task_key: SITES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/walletactiontypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: WALLET_ACTION_TYPES_SILVER
+          depends_on:
+            - task_key: WALLET_ACTION_TYPES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/walletactiontypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ========================================
+        # LÍNEA 7: 8 tablas en secuencia
+        # ========================================
+        - task_key: WALLET_GAME_ACTION_TYPES_BRONZE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/walletgameactiontypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: WALLET_GAME_ACTION_TYPES_SILVER
+          depends_on:
+            - task_key: WALLET_GAME_ACTION_TYPES_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/walletgameactiontypes
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SIGNUP_BRONZE
+          depends_on:
+            - task_key: WALLET_GAME_ACTION_TYPES_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_signup
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_SIGNUP_SILVER
+          depends_on:
+            - task_key: PLAYER_SIGNUP_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_signup
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_TRACKING_BRONZE
+          depends_on:
+            - task_key: PLAYER_SIGNUP_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/player_tracking
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_TRACKING_SILVER
+          depends_on:
+            - task_key: PLAYER_TRACKING_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/player_tracking
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BONUSHOURLYSTATS_BRONZE
+          depends_on:
+            - task_key: PLAYER_TRACKING_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/bonushourlystats
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: BONUSHOURLYSTATS_SILVER
+          depends_on:
+            - task_key: BONUSHOURLYSTATS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/bonushourlystats
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENTS_BRONZE
+          depends_on:
+            - task_key: BONUSHOURLYSTATS_SILVER
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/bronze/der/playerpayments
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PLAYER_PAYMENTS_SILVER
+          depends_on:
+            - task_key: PLAYER_PAYMENTS_BRONZE
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/der/playerpayments
+            source: WORKSPACE
+          job_cluster_key: large_migration_der
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+      job_clusters:
+        - job_cluster_key: large_migration_der
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Migration: ''
+        Origen: DER
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_INI
+          default: ""
+        - name: DATE_FIN
+          default: ""
+        - name: MODE
+          default: Incremental

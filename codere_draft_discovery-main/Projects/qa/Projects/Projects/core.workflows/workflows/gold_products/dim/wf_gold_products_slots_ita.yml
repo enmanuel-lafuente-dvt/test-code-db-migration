@@ -1,0 +1,105 @@
+resources:
+  jobs:
+    wf_gold_products_slots_ita:
+      name: wf_gold_products_slots_ita
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 0 0 8 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_gold_products_ita}
+
+      tasks:
+        - task_key: dim_local_category_ita
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/ita/dim_local_category_ita
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               full
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_local_category_ita
+              primary_keys:             hall_id
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: dim_slot_machine_ita
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/ita/dim_slot_machine_ita
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               full
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_slot_machine_ita
+              primary_keys:             id_slot
+              checkpoint_key:           start_date
+              checkpoint_type:          date
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: dim_slot_agreement_ita
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/ita/dim_slot_agreement_ita
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               full
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        dim_slot_agreement_ita
+              primary_keys:             hall_id,id_slot,start_date
+              checkpoint_key:           start_date
+              checkpoint_type:          date
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: fact_machine_counter_ita
+          notebook_task:
+            notebook_path: ${var.notebook_base_gold_products}/ita/fact_machine_counter_ita
+            base_parameters:
+              task_run_id:              "{{task.run_id}}"
+              layer:                    gold
+              write_mode:               full
+              base_target_catalog_name: gold_products
+              target_schema_name:       slots
+              target_table_name:        fact_machine_counter_ita
+              primary_keys:             id_slot,hall_id,start_date
+              checkpoint_key:           start_date
+              checkpoint_type:          date
+            source: WORKSPACE
+          job_cluster_key: small_gold_products_ita
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_gold_products_ita
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: gold_products
+        BBDD: LHF
+        Region: ITA
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

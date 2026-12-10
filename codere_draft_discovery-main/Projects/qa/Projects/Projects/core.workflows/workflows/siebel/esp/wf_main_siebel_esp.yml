@@ -1,0 +1,542 @@
+resources:
+  jobs:
+    wf_main_siebel_esp:
+      name: wf_main_siebel_esp
+
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+
+      schedule:
+        quartz_cron_expression: 0 0 9 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_siebel_esp}
+
+      tasks:
+
+        # -- CADENA 1: s_addr_per ----------------------------------------------
+        - task_key: bronze_s_addr_per
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_ADDR_PER"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_addr_per
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_addr_per
+          depends_on:
+            - task_key: bronze_s_addr_per
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_addr_per"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_addr_per
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 2: s_asset -------------------------------------------------
+        - task_key: bronze_s_asset
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_ASSET"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_asset
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_asset
+          depends_on:
+            - task_key: bronze_s_asset
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_asset"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_asset
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 3: s_asset_x -----------------------------------------------
+        - task_key: bronze_s_asset_x
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_ASSET_X"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_asset_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_asset_x
+          depends_on:
+            - task_key: bronze_s_asset_x
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_asset_x"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_asset_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 4: s_contact -----------------------------------------------
+        - task_key: bronze_s_contact
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_CONTACT"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_contact
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_contact
+          depends_on:
+            - task_key: bronze_s_contact
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_contact"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_contact
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 5: s_contact_x ---------------------------------------------
+        - task_key: bronze_s_contact_x
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_CONTACT_X"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_contact_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_contact_x
+          depends_on:
+            - task_key: bronze_s_contact_x
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_contact_x"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_contact_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 6: s_lst_of_val --------------------------------------------
+        - task_key: bronze_s_lst_of_val
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_LST_OF_VAL"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_lst_of_val
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_lst_of_val
+          depends_on:
+            - task_key: bronze_s_lst_of_val
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_lst_of_val"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_lst_of_val
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 7: s_org_ext -----------------------------------------------
+        - task_key: bronze_s_org_ext
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_ORG_EXT"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_org_ext
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_org_ext
+          depends_on:
+            - task_key: bronze_s_org_ext
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_org_ext"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_org_ext
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 8: s_org_ext_x ---------------------------------------------
+        - task_key: bronze_s_org_ext_x
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_ORG_EXT_X"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_org_ext_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_org_ext_x
+          depends_on:
+            - task_key: bronze_s_org_ext_x
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_org_ext_x"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_org_ext_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 9: s_prod_int ----------------------------------------------
+        - task_key: bronze_s_prod_int
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_PROD_INT"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_prod_int
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_prod_int
+          depends_on:
+            - task_key: bronze_s_prod_int
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_prod_int"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_prod_int
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 10: s_prod_int_x -------------------------------------------
+        - task_key: bronze_s_prod_int_x
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_PROD_INT_X"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_prod_int_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_prod_int_x
+          depends_on:
+            - task_key: bronze_s_prod_int_x
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_prod_int_x"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_prod_int_x
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        # -- CADENA 11: s_user -------------------------------------------------
+        - task_key: bronze_s_user
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/bronze/bronze_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: bronze
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "lhf_pr_siebel_esp", "schema_name": "dbo", "table_name": "S_USER"}}'
+              base_target_catalog_name: bronze_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_user
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+        - task_key: silver_s_user
+          depends_on:
+            - task_key: bronze_s_user
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_siebel}/silver/silver_generic_etl
+            base_parameters:
+              task_run_id: "{{task.run_id}}"
+              env: ${var.env}
+              layer: silver
+              write_mode: incremental
+              source: '{"source": {"type": "catalog", "base_catalog_name": "bronze_siebel", "schema_name": "psieapesp", "table_name": "s_user"}}'
+              base_target_catalog_name: silver_siebel
+              target_schema_name: psieapesp
+              target_table_name: s_user
+              primary_keys: ROW_ID
+              metadata_keys: _ingestion_timestamp
+              checkpoint_key: LAST_UPD
+              checkpoint_type: timestamp
+            source: WORKSPACE
+          job_cluster_key: small_siebel_esp
+          max_retries: 2
+          min_retry_interval_millis: 300000
+
+      job_clusters:
+        - job_cluster_key: small_siebel_esp
+          new_cluster: ${var.small_cluster_job}
+
+      tags:
+        Origen: siebel
+        BBDD: LHF
+        Region: ESP
+
+      queue:
+        enabled: true
+
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: env
+          default: ${var.env}

@@ -1,0 +1,59 @@
+resources:
+  jobs:
+    wf_silver_staging_bgt_viena:
+      name: wf_silver_staging_bgt_viena
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: mapping_bgt_gentbet_events
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_gentbet_events
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: mapping_bgt_gentbet_games
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_genbet_games
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: mapping_bgt_gentbet_leagues
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_genbet_leagues
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: mapping_bgt_gentbet_locations
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_genbet_locations
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: mapping_bgt_gentbet_results
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_gentbet_results
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: mapping_bgt_gentbet_sports
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/bgt/mapping_bgt_genbet_sports
+            source: WORKSPACE
+          job_cluster_key: small_bgt_silver_staging_viena
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_bgt_silver_staging_viena
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Capa: STAGING
+        Carga: FULL LOAD
+        Origen: bgt
+      queue:
+        enabled: true

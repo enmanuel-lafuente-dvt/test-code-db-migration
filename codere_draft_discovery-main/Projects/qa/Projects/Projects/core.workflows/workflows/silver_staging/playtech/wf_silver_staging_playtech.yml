@@ -1,0 +1,120 @@
+resources:
+  jobs:
+    wf_silver_staging_playtech:
+      name: wf_silver_staging_playtech
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: GAME_TYPE_PLAYTECH_MAPPING
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_game_type_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LEG_TYPE_PLAYTECH_MAPPING
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_leg_type_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: PAYMENT_METHID_PLAYTECH_MAPPING
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_payment_method_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: SPORTS_PLAYTECH_MAPPING
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/static/playtech_sports_mapping_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: CONTACTS_PLAYTECH_SIEBEL
+          depends_on:
+            - task_key: GAME_TYPE_PLAYTECH_MAPPING
+            - task_key: LEG_TYPE_PLAYTECH_MAPPING
+            - task_key: PAYMENT_METHID_PLAYTECH_MAPPING
+            - task_key: SPORTS_PLAYTECH_MAPPING
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_contacts_siebel
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: ACTIVE_NODES_PLAYTECH
+          depends_on:
+            - task_key: CONTACTS_PLAYTECH_SIEBEL
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_active_nodes_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: TICKETS_PLAYTECH
+          depends_on:
+            - task_key: ACTIVE_NODES_PLAYTECH
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_sport_bet_tickets_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech_r17
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: RESOLVED_TICKETS_PLAYTECH
+          depends_on:
+            - task_key: TICKETS_PLAYTECH
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_sport_bet_ticket_resolved_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LEG_TICKETS_PLAYTECH
+          depends_on:
+            - task_key: RESOLVED_TICKETS_PLAYTECH
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_sport_bet_leg_tickets_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: LEG_TRANSACTIONS_PLAYTECH
+          depends_on:
+            - task_key: TRANSACTIONS_PLAYTECH
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_sport_bet_leg_transactions_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: TRANSACTIONS_PLAYTECH
+          depends_on:
+            - task_key: LEG_TICKETS_PLAYTECH
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/silver_staging/playtech/playtech_sport_bet_transactions_mx
+            source: WORKSPACE
+          job_cluster_key: small_silver_staging_playtech
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_silver_staging_playtech
+          new_cluster: "${var.small_cluster_job}"
+        - job_cluster_key: small_silver_staging_playtech_r17
+          new_cluster: "${var.small_cluster_job_r17}"
+      tags:
+        BBDD: ""
+        Historico: "false"
+        Origen: playtech
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

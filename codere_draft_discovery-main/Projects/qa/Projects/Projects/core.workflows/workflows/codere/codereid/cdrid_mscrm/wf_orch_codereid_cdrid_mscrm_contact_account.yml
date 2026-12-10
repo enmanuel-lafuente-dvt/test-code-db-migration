@@ -1,0 +1,132 @@
+resources:
+  jobs:
+    wf_orch_codereid_cdrid_mscrm_contact_account:
+      name: wf_orch_codereid_cdrid_mscrm_contact_account
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 6 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: accountbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/accountbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_countrybase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_countrybase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_externaltrackerbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_externaltrackerbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_forbidactionbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_forbidactionbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_player_acount_changesbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_player_acount_changesbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_playermanagerbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_playermanagerbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_vipmanagerbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_vipmanagerbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_zipcodebase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/cdr_zipcodebase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: contactbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/contactbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: customeraddressbase
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/cdrid_mscrm/customeraddressbase
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: medium_codereid_cdrid_mscrm_contact_account
+          new_cluster: "${var.medium_cluster_job}"
+      tags:
+        BBDD: CDRID_MSCRM
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: CDRID_MSCRM
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

@@ -1,0 +1,139 @@
+trigger:
+  branches:
+    include:
+      - development
+  paths:
+    exclude:
+      - README.md
+
+pr:
+  branches:
+    include:
+      - development
+  paths:
+    exclude:
+      - README.md
+
+stages:
+# =============================================================================
+# PR validation — runs on every PR to development
+# =============================================================================
+- stage: Validate
+  condition: eq(variables['Build.Reason'], 'PullRequest')
+  jobs:
+  - job: validate
+    timeoutInMinutes: 10
+    pool: codereaa-dbx-managed-pool
+    variables:
+      - group: OnDevelopment
+
+    steps:
+    - checkout: self
+      displayName: 'Checkout repo'
+
+    - script: |
+        pip install ruff --quiet
+        ruff check .
+      displayName: 'Lint Python notebooks (ruff)'
+
+    - bash: |
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+        databricks --version
+
+        file=~/.databrickscfg
+        if [ -f $file ] ; then rm $file; fi
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: 'Setup Databricks CLI'
+
+    - task: AzureCLI@2
+      displayName: 'Validate bundle'
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+          databricks bundle validate -t $(env)
+        keepAzSessionActive: true
+
+# =============================================================================
+# Deploy to Development — runs on merge to development
+# =============================================================================
+- stage: toDevelopment
+  condition: eq(variables['Build.SourceBranch'], 'refs/heads/development')
+  variables:
+    - group: OnDevelopment
+  jobs:
+  - job: development
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - checkout: self
+      displayName: 'Checkout repo'
+
+    - bash: |
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+        databricks --version
+
+        file=~/.databrickscfg
+        if [ -f $file ] ; then rm $file; fi
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: 'Setup Databricks CLI'
+
+    - task: AzureCLI@2
+      displayName: 'Validate and deploy to DEV'
+      inputs:
+        azureSubscription: 'sc-dbx-dv-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)
+        keepAzSessionActive: true
+
+# =============================================================================
+# Deploy to QA — runs on merge to sandbox
+# =============================================================================
+- stage: toQA
+  condition: eq(variables['Build.SourceBranch'], 'refs/heads/sandbox')
+  variables:
+    - group: OnPreproduction
+  jobs:
+  - job: preproduction
+    timeoutInMinutes: 15
+    pool: codereaa-dbx-managed-pool
+
+    steps:
+    - checkout: self
+      displayName: 'Checkout repo'
+
+    - bash: |
+        curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
+        databricks --version
+
+        file=~/.databrickscfg
+        if [ -f $file ] ; then rm $file; fi
+        echo "[DEFAULT]" >> ~/.databrickscfg
+        echo "host =$(DATABRICKS_HOST)" >> ~/.databrickscfg
+      displayName: 'Setup Databricks CLI'
+
+    - task: AzureCLI@2
+      displayName: 'Validate and deploy to QA'
+      inputs:
+        azureSubscription: 'sc-dbx-qa-core'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          export BUNDLE_VAR_instance_pool_id=$(instance_pool_id)
+          export BUNDLE_VAR_tag_env=$(env)
+
+          databricks bundle validate -t $(env)
+          databricks bundle deploy -t $(env)
+        keepAzSessionActive: true

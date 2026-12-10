@@ -1,0 +1,316 @@
+resources:
+  jobs:
+    bronze_bgt_madrid_g3:
+      name: bronze_bgt_madrid_g3
+      tasks:
+        # ══════════════════════════════════════════════
+        # CARRIL 1: madrid_bettingservice (8 tablas incremental)
+        # ══════════════════════════════════════════════
+        - task_key: bets_bettingservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.bets
+              primary_key: be_BetsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: be_BetsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: bets
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: bettickets_bettingservice
+          depends_on:
+            - task_key: bets_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.bettickets
+              primary_key: bt_BetTicketsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bt_BetTicketsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: bettickets
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: betlegs_bettingservice
+          depends_on:
+            - task_key: bettickets_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.betlegs
+              primary_key: bl_BetLegsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bl_BetLegsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: betlegs
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: betresults_bettingservice
+          depends_on:
+            - task_key: betlegs_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.betresults
+              primary_key: br_BetResultsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: br_BetResultsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: betresults
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: betresultproperties_bettingservice
+          depends_on:
+            - task_key: betresults_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.betresultproperties
+              primary_key: brp_BetResultPropertiesId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: brp_BetResultPropertiesId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: betresultproperties
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: betdefinitions_bettingservice
+          depends_on:
+            - task_key: betresultproperties_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.betdefinitions
+              primary_key: bd_BetDefinitionsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: bd_BetDefinitionsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: betdefinitions
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: bettypelegs_bettingservice
+          depends_on:
+            - task_key: betdefinitions_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.bettypelegs
+              primary_key: btl_BetTypeLegsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: btl_BetTypeLegsId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: bettypelegs
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: betticketproperties_bettingservice
+          depends_on:
+            - task_key: bettypelegs_bettingservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-BettingService
+              qualified_table: dbo.betticketproperties
+              primary_key: btp_BetTicketPropertiesId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: btp_BetTicketPropertiesId,LastLoadedIncrementId
+              target_schema_name: madrid_bettingservice_framework
+              target_table_name: betticketproperties
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        # ══════════════════════════════════════════════
+        # CARRIL 2: madrid_userservice (4 tablas incremental)
+        # ══════════════════════════════════════════════
+        - task_key: umnodenodemappings_userservice
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo.umnodenodemappings
+              primary_key: nnm_NodeNodeMappingsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: nnm_NodeNodeMappingsId,LastLoadedIncrementId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: umnodenodemappings
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: umparameterdefinitions_userservice
+          depends_on:
+            - task_key: umnodenodemappings_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo.umparameterdefinitions
+              primary_key: p_ParameterDefinitionsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: p_ParameterDefinitionsId,LastLoadedIncrementId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: umparameterdefinitions
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: umnodeparametergroupdefinitionmappings_userservice
+          depends_on:
+            - task_key: umparameterdefinitions_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo.umnodeparametergroupdefinitionmappings
+              primary_key: npgdm_NodeParameterGroupDefinitionMappingsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: npgdm_NodeParameterGroupDefinitionMappingsId,LastLoadedIncrementId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: umnodeparametergroupdefinitionmappings
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+        - task_key: umnodeparameterdefinitionmappings_userservice
+          depends_on:
+            - task_key: umnodeparametergroupdefinitionmappings_userservice
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: /Workspace/Users/guillem.urbano@codere.com/core.rep_bgt/src/python/aadd/bronze/etl_with_update_log
+            base_parameters:
+              connection_string_secret_scope: dbx-core-sc
+              connection_string_secret_key: sql-connectionString-bgt-madrid-UserService
+              qualified_table: dbo.umnodeparameterdefinitionmappings
+              primary_key: npdm_NodeParameterDefinitionMappingsId
+              base_target_catalog_name: bronze_bgt_madrid
+              layer: bronze
+              primary_keys: npdm_NodeParameterDefinitionMappingsId,LastLoadedIncrementId
+              target_schema_name: madrid_userservice_framework
+              target_table_name: umnodeparameterdefinitionmappings
+              task_run_id: "{{task.run_id}}"
+              write_mode: incremental
+              checkpoint_key: LastLoadedIncrementId
+              checkpoint_type: integer
+            source: WORKSPACE
+          existing_cluster_id: 0220-133436-meg84a7m
+          max_retries: 3
+          min_retry_interval_millis: 60000
+
+      tags:
+        Origen: bgt
+        deploy: bundle
+        layer: bronze
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"

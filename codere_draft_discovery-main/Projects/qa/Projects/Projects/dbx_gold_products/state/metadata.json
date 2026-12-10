@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "dbx_gold_products",
+      "target": "qa",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/dbx_gold_products",
+        "commit": "818d7d9120309629267f7c5e5c548e0528d7f57a",
+        "bundle_root_path": "notebooks-bundle"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/dbx_gold_products/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

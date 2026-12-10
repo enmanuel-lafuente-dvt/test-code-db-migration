@@ -1,0 +1,148 @@
+resources:
+  jobs:
+    wf_gold_products_fact_bet_ticket:
+      name: wf_gold_products_fact_bet_ticket
+      tasks:
+        - task_key: sportbook_fact_bet_tickets_col
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: COL
+              SCHEMA: sportbook
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: sportbook_fact_bet_tickets_esp
+          depends_on:
+            - task_key: sportbook_fact_bet_tickets_col
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: ESP
+              SCHEMA: sportbook
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: sportbook_fact_bet_tickets_mex
+          depends_on:
+            - task_key: sportbook_fact_bet_tickets_esp
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: MEX
+              SCHEMA: sportbook
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: sportbook_fact_bet_tickets_pan
+          depends_on:
+            - task_key: sportbook_fact_bet_tickets_mex
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: PAN
+              SCHEMA: sportbook
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: online_fact_bet_tickets_col
+          depends_on:
+            - task_key: sportbook_fact_bet_tickets_pan
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: COL
+              SCHEMA: online
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: online_fact_bet_tickets_esp
+          depends_on:
+            - task_key: online_fact_bet_tickets_col
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: ESP
+              SCHEMA: online
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: online_fact_bet_tickets_mex
+          depends_on:
+            - task_key: online_fact_bet_tickets_esp
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: MEX
+              SCHEMA: online
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: online_fact_bet_tickets_pan
+          depends_on:
+            - task_key: online_fact_bet_tickets_mex
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/fact_sports_bet_tickets
+            base_parameters:
+              COUNTRY: PAN
+              SCHEMA: online
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_bet_ticket
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+      job_clusters:
+        - job_cluster_key: large_gold_products_fact_bet_ticket
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: sportbook
+        Historico: "false"
+        Origen: silver_staging
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: DAYS_BACK
+          default: "0"
+        - name: MODE
+          default: Incremental

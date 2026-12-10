@@ -1,0 +1,78 @@
+resources:
+  jobs:
+    wf_orch_codereid_playtechmx:
+      name: wf_orch_codereid_playtechmx
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 4 0/30 * * * ?
+        timezone_id: UTC
+        pause_status: PAUSED
+      tasks:
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/monitoring/Check_Health_Database
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_playtechmx
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: contactsplaytechsiebel
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/contactsplaytechsiebel
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_playtechmx
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: depositdraw
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/depositdraw
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_playtechmx
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: playercards
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/playercards
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_playtechmx
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: transactions
+          depends_on:
+            - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/codereid/playtechmx/transactions
+            source: WORKSPACE
+          job_cluster_key: medium_codereid_playtechmx
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: medium_codereid_playtechmx
+          new_cluster: "${var.medium_cluster_job}"
+      tags:
+        BBDD: PLAYTECHMX
+        Origen: CODEREID
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental
+        - name: MONITORING_DATABASE
+          default: PlaytechMX
+        - name: MONITORING_SCHEMA
+          default: dbo
+        - name: MONITORING_SOURCE
+          default: lhf_codereid_monitoring
+        - name: MONITORING_TABLE
+          default: controlreplagag

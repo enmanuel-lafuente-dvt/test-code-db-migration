@@ -1,0 +1,258 @@
+resources:
+  jobs:
+    wf_silver_staging_esp_nivel_1:
+      name: wf_silver_staging_esp_nivel_1
+      schedule:
+        quartz_cron_expression: 0 30 0 * * ?
+        timezone_id: Europe/Madrid
+        pause_status: ${var.schedule_pause_status_staging_products_esp_n1}
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure_rebai}
+          - ${var.email_notifications_failure_codere}
+      tasks:
+        - task_key: autorizacion_hueco
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/autorizacion_hueco
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_local_estructura_recaudacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_local_estructura_recaudacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_contadores_incremental
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_contadores_incremental
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: modelo_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/modelo_siebel
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: maquina_siebel
+          depends_on:
+            - task_key: modelo_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/maquina_siebel
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: modelo_equipamiento
+          depends_on:
+            - task_key: modelo_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/tablas_maestras/08_modelo_equipamiento
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_modelo_equipamiento
+          depends_on:
+            - task_key: modelo_equipamiento
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/tablas_maestras/09_dim_modelo_equipamiento
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: equipamiento
+          depends_on:
+            - task_key: maquina_siebel
+            - task_key: modelo_equipamiento
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/equipamiento/01_build_equipamiento
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_equipamiento
+          depends_on:
+            - task_key: equipamiento
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/02_build_dim_equipamiento
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_concepto
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_concepto
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_concesiones
+          depends_on:
+            - task_key: negociacion_concepto
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_concesiones
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_derecho_no_oficial
+          depends_on:
+            - task_key: negociacion_concepto
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_derecho_no_oficial
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_local_delegacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_local_delegacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_tasa_cantidad_fija
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_tasa_cantidad_fija
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: negociacion_porcentaje_reparto_local
+          depends_on:
+            - task_key: negociacion_tasa_cantidad_fija
+            - task_key: negociacion_local_delegacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/negociacion_porcentaje_reparto_local
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: punto_de_venta_red_propia
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/punto_de_venta_red_propia
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_punto_de_venta
+          depends_on:
+            - task_key: punto_de_venta_red_propia
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_punto_de_venta
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_ingreso
+          depends_on:
+            - task_key: dim_equipamiento
+            - task_key: dim_punto_de_venta
+            - task_key: negociacion_porcentaje_reparto_local
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_ingreso
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: dim_equipamiento_enriched
+          depends_on:
+            - task_key: fct_ingreso
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/dim_equipamiento/02_build_dim_equipamiento
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: update_punto_de_venta_recaudacion
+          depends_on:
+            - task_key: fct_ingreso
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/update_punto_de_venta_recaudacion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: sesion_contadores_01
+          depends_on:
+            - task_key: dim_equipamiento_enriched
+            - task_key: update_punto_de_venta_recaudacion
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/01_sesion_contadores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: sesion_contadores_aux_02
+          depends_on:
+            - task_key: sesion_contadores_01
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/02_sesion_contadores_aux
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: sesion_contadores_2_03
+          depends_on:
+            - task_key: sesion_contadores_aux_02
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/03_sesion_contadores_2
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_sesiones_contadores_04
+          depends_on:
+            - task_key: sesion_contadores_2_03
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/04_fct_sesiones_contadores
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_sesion_media_05
+          depends_on:
+            - task_key: fct_sesiones_contadores_04
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/05_fct_sesion_media
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: fct_sesion_06
+          depends_on:
+            - task_key: fct_sesion_media_05
+          notebook_task:
+            notebook_path: ${var.notebook_base_staging_products}/esp/fct_sesion/06_fct_sesion
+            source: WORKSPACE
+          job_cluster_key: small_staging_esp_n1
+          max_retries: 3
+          min_retry_interval_millis: 60000
+      job_clusters:
+        - job_cluster_key: small_staging_esp_n1
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        Capa: STAGING
+        Nivel: Nivel 1
+        Origen: ESP
+      queue:
+        enabled: true
+      parameters:
+        - name: job_id
+          default: "{{job.id}}"
+        - name: job_run_id
+          default: "{{job.run_id}}"
+        - name: job_name
+          default: "{{job.name}}"

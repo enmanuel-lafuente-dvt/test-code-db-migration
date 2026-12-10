@@ -1,0 +1,38 @@
+resources:
+  jobs:
+    wf_silver_playtech_genbet_api_settled_bets:
+      name: wf_silver_playtech_genbet_api_settled_bets
+      tasks:
+      - task_key: incremental
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet_api/settled_bets
+          source: WORKSPACE
+        job_cluster_key: small_settled_bets
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      - task_key: add_fields
+        depends_on:
+          - task_key: incremental
+        notebook_task:
+          notebook_path: ${var.notebook_base_playtech}/src/python/aadd/silver/genbet_api/settled_bets_two_fields
+          source: WORKSPACE
+        job_cluster_key: small_settled_bets
+        max_retries: 3
+        min_retry_interval_millis: 60000
+      job_clusters:
+      - job_cluster_key: small_settled_bets
+        new_cluster: ${var.small_cluster_job}
+      tags:
+        BBDD: PLAYTECH
+        Carga: Incremental
+        Historico: ''
+        Origen: GENBET API
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: MODE
+        default: Incremental

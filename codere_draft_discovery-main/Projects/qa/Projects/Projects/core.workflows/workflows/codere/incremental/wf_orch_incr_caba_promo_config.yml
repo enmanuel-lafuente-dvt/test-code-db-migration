@@ -1,0 +1,238 @@
+resources:
+  jobs:
+    wf_orch_incr_caba_promo_config:
+      name: wf_orch_incr_caba_promo_config
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      schedule:
+        quartz_cron_expression: 0 0 0/6 * * ?
+        timezone_id: UTC
+        pause_status: ${var.schedule_pause_status_caba_promo_config}
+      tasks:
+        # =====================================================================
+        # MONITORING: CABA_MSCRM
+        # =====================================================================
+        - task_key: monitoring
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/monitoring/Check_Health_Database
+            base_parameters:
+              MONITORING_SOURCE: lhf_caba_monitoring
+              MONITORING_SCHEMA: dbo
+              MONITORING_TABLE: controlreplagag
+              MONITORING_DATABASE: CABA_MSCRM
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 1: cdr_deliveredvoucherbase → cdr_promodeliveryconfigbase → iav_partnerbase → timezonerulebase
+        - task_key: cdr_deliveredvoucherbase
+          depends_on:
+            - task_key: monitoring
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_deliveredvoucherbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_promodeliveryconfigbase
+          depends_on:
+            - task_key: cdr_deliveredvoucherbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_promodeliveryconfigbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: iav_partnerbase
+          depends_on:
+            - task_key: cdr_promodeliveryconfigbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/iav_partnerbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonerulebase
+          depends_on:
+            - task_key: iav_partnerbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/timezonerulebase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 2: cdr_freebetpromobase → cdr_voucherbase → cdr_partnerconfigurationbase
+        - task_key: cdr_freebetpromobase
+          depends_on:
+            - task_key: monitoring
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_freebetpromobase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_voucherbase
+          depends_on:
+            - task_key: cdr_freebetpromobase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_voucherbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdr_partnerconfigurationbase
+          depends_on:
+            - task_key: cdr_voucherbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_partnerconfigurationbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 3: cdr_issuedpromobase → cdridissuedpromotopbsvoucher → timezonedefinitionbase
+        - task_key: cdr_issuedpromobase
+          depends_on:
+            - task_key: monitoring
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_issuedpromobase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: cdridissuedpromotopbsvoucher
+          depends_on:
+            - task_key: cdr_issuedpromobase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/aux_cdrid/cdridissuedpromotopbsvoucher
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: timezonedefinitionbase
+          depends_on:
+            - task_key: cdridissuedpromotopbsvoucher
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/timezonedefinitionbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        # --- Cadena 4: cdr_playerpromotionbase → iav_sistemabase → stringmapbase
+        - task_key: cdr_playerpromotionbase
+          depends_on:
+            - task_key: monitoring
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/cdr_playerpromotionbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: iav_sistemabase
+          depends_on:
+            - task_key: cdr_playerpromotionbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/iav_sistemabase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: stringmapbase
+          depends_on:
+            - task_key: iav_sistemabase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/caba/mscrm/stringmapbase
+            base_parameters:
+              DATE_INI: ""
+              DATE_FIN: ""
+              MODE: Incremental
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 3
+          min_retry_interval_millis: 60000
+        - task_key: delete_check_dynamics
+          depends_on:
+            - task_key: timezonerulebase
+            - task_key: cdr_partnerconfigurationbase
+            - task_key: timezonedefinitionbase
+            - task_key: stringmapbase
+          run_if: ALL_DONE
+          notebook_task:
+            notebook_path: ${var.notebook_base_codere}/src/python/aadd/silver/delete_check_dynamics
+            source: WORKSPACE
+          job_cluster_key: small_caba_promo_config_cluster
+          max_retries: 1
+          min_retry_interval_millis: 60000
+      # =========================================================================
+      # CLUSTER
+      # =========================================================================
+      job_clusters:
+        - job_cluster_key: small_caba_promo_config_cluster
+          new_cluster: "${var.small_cluster_job}"
+      tags:
+        BBDD: CABA_MSCRM
+        Origen: CABA
+        deploy: bundle
+      queue:
+        enabled: true

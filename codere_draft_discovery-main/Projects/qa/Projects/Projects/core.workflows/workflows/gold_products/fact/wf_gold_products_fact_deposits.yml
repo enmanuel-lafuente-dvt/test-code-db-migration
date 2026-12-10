@@ -1,0 +1,101 @@
+resources:
+  jobs:
+    wf_gold_products_fact_deposits:
+      name: wf_gold_products_fact_deposits
+      tasks:
+        - task_key: fact_deposit_draws_mex
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/sportbook/fact_deposit_draws
+            base_parameters:
+              COUNTRY: MEX
+              DAYS_BACK: ""
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_deposits_transactions_1_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_1_siebel
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_deposits_transactions_2_1_caba
+          depends_on:
+            - task_key: fact_deposits_transactions_1_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_1_caba
+            base_parameters:
+              ACTION_CODE: U
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_deposits_transactions_2_2_codere_id
+          depends_on:
+            - task_key: fact_deposits_transactions_1_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_2_codere_id
+            base_parameters:
+              ACTION_CODE: U
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_deposits_transactions_2_3_playtech
+          depends_on:
+            - task_key: fact_deposits_transactions_1_siebel
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_3_playtech
+            base_parameters:
+              ACTION_CODE: U
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+        - task_key: fact_deposits_transactions_3_union
+          depends_on:
+            - task_key: fact_deposits_transactions_2_1_caba
+            - task_key: fact_deposits_transactions_2_2_codere_id
+            - task_key: fact_deposits_transactions_2_3_playtech
+          run_if: AT_LEAST_ONE_SUCCESS
+          notebook_task:
+            notebook_path: ${var.notebook_base_master_data}/src/python/gold_products/fact/online/fact_deposits_transactions/fact_deposits_transactions_2_3_playtech
+            source: WORKSPACE
+          job_cluster_key: large_gold_products_fact_deposits
+          max_retries: 3
+          min_retry_interval_millis: 60000
+          email_notifications:
+            on_failure:
+              - ${var.email_notifications_failure}
+      job_clusters:
+        - job_cluster_key: large_gold_products_fact_deposits
+          new_cluster: "${var.large_cluster_job}"
+      tags:
+        BBDD: sportbook-online
+        Historico: "false"
+        Origen: silver_staging
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

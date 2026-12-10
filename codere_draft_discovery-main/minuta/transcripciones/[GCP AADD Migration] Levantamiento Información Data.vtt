@@ -1,0 +1,4182 @@
+WEBVTT
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/13-0
+00:00:03.303 --> 00:00:07.464
+<v Juan Carlos Basurto Davila>Y urbano,
+pues iremos quizás incluyéndolos en las</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/13-1
+00:00:07.464 --> 00:00:12.292
+<v Juan Carlos Basurto Davila>conversaciones,
+pero en principio esta primera reunión es</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/13-2
+00:00:12.292 --> 00:00:18.784
+<v Juan Carlos Basurto Davila>la parte de levantamiento de información,
+no que está como una un primer paso</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/13-3
+00:00:18.784 --> 00:00:22.863
+<v Juan Carlos Basurto Davila>importante,
+además de la generación de usuarios.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/15-0
+00:00:23.103 --> 00:00:30.327
+<v Juan Carlos Basurto Davila>Para que puedan o podamos valorar y
+estimar también los tiempos y el alcance,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/15-1
+00:00:30.327 --> 00:00:37.737
+<v Juan Carlos Basurto Davila>alcance a nivel de pipelines, de bueno,
+alcance también a nivel de reportes que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/15-2
+00:00:37.737 --> 00:00:43.943
+<v Juan Carlos Basurto Davila>al final van a tener que consumirse
+directamente o incluso que le.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/16-0
+00:00:44.023 --> 00:00:46.783
+<v Juan Carlos Basurto Davila>Entonces se van a traducir a no a.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/18-0
+00:00:48.303 --> 00:00:52.708
+<v Juan Carlos Basurto Davila>Pues a Google, no.
+Ahora me gustaría solo comenzar</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/17-0
+00:00:50.743 --> 00:00:51.143
+<v Jose Antonio PILARTES>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/18-1
+00:00:52.708 --> 00:00:59.360
+<v Juan Carlos Basurto Davila>mencionando que aquí hay 22 partes
+importantes en apuestas deportivas que lo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/18-2
+00:00:59.360 --> 00:01:03.593
+<v Juan Carlos Basurto Davila>tienen muchísimo más claro Pablo,
+sin embargo. .</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/19-0
+00:01:07.743 --> 00:01:14.571
+<v Juan Carlos Basurto Davila>En la parte de apuestas deportivas hay
+222 puntos documentados que tenemos al</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/19-1
+00:01:14.571 --> 00:01:17.023
+<v Juan Carlos Basurto Davila>día de hoy, vale el primero.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/21-0
+00:01:18.383 --> 00:01:25.183
+<v Juan Carlos Basurto Davila>70% de lo que tiene que ver con los
+pipelines.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/22-0
+00:01:26.863 --> 00:01:30.783
+<v Juan Carlos Basurto Davila>Han sido ya Fanny o K han sido.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/24-0
+00:01:31.983 --> 00:01:36.835
+<v Juan Carlos Basurto Davila>Ya migrados a data brix,
+entonces hay bastante código que yo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/24-1
+00:01:36.835 --> 00:01:43.518
+<v Juan Carlos Basurto Davila>entiendo que ustedes a ustedes se les ha
+pasado ya. Corríjanme si estoy equivocado,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/24-2
+00:01:43.518 --> 00:01:46.223
+<v Juan Carlos Basurto Davila>pero código de un repositorio, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/23-0
+00:01:44.023 --> 00:01:44.543
+<v Miguel Traspuesto>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/26-0
+00:01:45.863 --> 00:01:51.783
+<v Miguel Traspuesto>Tenemos 1072 yo creo que era.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/27-0
+00:01:51.623 --> 00:01:55.183
+<v Jose Antonio PILARTES>Esos son sí, 1000 sí, 1078.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/28-0
+00:01:53.783 --> 00:01:57.423
+<v Miguel Traspuesto>Que nos pasó, nos pasó Albert.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/30-0
+00:01:58.343 --> 00:02:01.450
+<v Miguel Traspuesto>Alberto o Carlos, quién fue Alberto, creo.
+Bueno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/29-0
+00:02:00.263 --> 00:02:01.823
+<v Jose Antonio PILARTES>Alberto, Alberto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/30-1
+00:02:01.450 --> 00:02:04.247
+<v Miguel Traspuesto>pero si nos pasaron los Jones de Data
+Brisk,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/30-2
+00:02:04.247 --> 00:02:07.666
+<v Miguel Traspuesto>que son los que dentro de este alcance de
+la fase uno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/30-3
+00:02:07.666 --> 00:02:10.463
+<v Miguel Traspuesto>los que se van a migrar dentro de Data
+Brok.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/31-0
+00:02:11.583 --> 00:02:13.183
+<v Juan Carlos Basurto Davila>Vale, Alberto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/32-0
+00:02:14.983 --> 00:02:17.103
+<v Miguel Traspuesto>Alberto González se apellida este hombre.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/33-0
+00:02:18.103 --> 00:02:18.583
+<v Jose Antonio PILARTES>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/34-0
+00:02:19.743 --> 00:02:20.183
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/35-0
+00:02:19.743 --> 00:02:20.183
+<v Miguel Traspuesto>The IT.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/37-0
+00:02:21.263 --> 00:02:26.219
+<v Juan Carlos Basurto Davila>Muy bien,
+eso cubre diferentes orígenes que tenemos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/36-0
+00:02:22.903 --> 00:02:23.463
+<v Miguel Traspuesto>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/37-1
+00:02:26.219 --> 00:02:30.889
+<v Juan Carlos Basurto Davila>acá en el lado transaccional,
+que son el de BGT,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/37-2
+00:02:30.889 --> 00:02:33.463
+<v Juan Carlos Basurto Davila>que es SQL Server Dynamics.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/39-0
+00:02:34.783 --> 00:02:39.545
+<v Juan Carlos Basurto Davila>Este y se me escapa alguno más y a partir
+de ahí,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/39-1
+00:02:39.545 --> 00:02:46.689
+<v Juan Carlos Basurto Davila>pues tenemos que también mapear los otros
+orígenes de datos que, de hecho,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/38-0
+00:02:46.423 --> 00:02:46.903
+<v Ignacio Varcaro>Do you what?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/39-2
+00:02:46.689 --> 00:02:54.023
+<v Juan Carlos Basurto Davila>esperar a que Pablo se pueda unir para
+que pueda, pueda, digamos, mapearlos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/40-0
+00:02:54.303 --> 00:02:57.001
+<v Juan Carlos Basurto Davila>Que sé que él tiene ya un Excel preparado
+para ello.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/40-1
+00:02:57.001 --> 00:03:00.870
+<v Juan Carlos Basurto Davila>Entonces lo primero sería probablemente
+pasarles ese Excel y también darles</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/40-2
+00:03:00.870 --> 00:03:02.143
+<v Juan Carlos Basurto Davila>acceso a esos datos, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-0
+00:03:03.063 --> 00:03:07.718
+<v Miguel Traspuesto>Sí, correcto. De hecho, la semana pasada,
+a principios Urbano os mandó un correo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-1
+00:03:07.718 --> 00:03:12.372
+<v Miguel Traspuesto>con un listado de documentos que si los
+tenéis nos vendría muy bien que tengamos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-2
+00:03:12.372 --> 00:03:15.590
+<v Miguel Traspuesto>acceso a ellos.
+Concretamente este caso de un Excel con</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-3
+00:03:15.590 --> 00:03:18.636
+<v Miguel Traspuesto>todas las fuentes y tal seguramente que
+no esté ahí,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-4
+00:03:18.636 --> 00:03:21.394
+<v Miguel Traspuesto>pero si le incluyes dentro de la
+documentación,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/41-5
+00:03:21.394 --> 00:03:24.383
+<v Miguel Traspuesto>al final todo lo que consideréis que sea
+relevante.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/43-0
+00:03:25.223 --> 00:03:29.841
+<v Miguel Traspuesto>De cara a todo el proceso del flujo de
+datos es importante. Aún así,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/43-1
+00:03:29.841 --> 00:03:35.195
+<v Miguel Traspuesto>aunque no tuviésemos acceso a ese Excel,
+lo bueno es que como tenemos acceso al</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/42-0
+00:03:30.623 --> 00:03:31.103
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/43-2
+00:03:35.195 --> 00:03:38.944
+<v Miguel Traspuesto>código fuente,
+sí que podemos listar cada una de las de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/43-3
+00:03:38.944 --> 00:03:43.896
+<v Miguel Traspuesto>las fuentes, valga la redundancia,
+de datos que interviene este proyecto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/43-4
+00:03:43.896 --> 00:03:45.503
+<v Miguel Traspuesto>Me suena así de memoria.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/45-0
+00:03:46.103 --> 00:03:51.730
+<v Miguel Traspuesto>¿Que había un SQL Server, un Oracle,
+unas APIs externas estaba Dynamics?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/44-0
+00:03:48.663 --> 00:03:49.023
+<v Juan Carlos Basurto Davila>Ahora.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/45-1
+00:03:51.730 --> 00:03:56.663
+<v Miguel Traspuesto>¿Dynamics te refieres a que a Business
+Central? ¿Puede ser, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/46-0
+00:03:57.183 --> 00:04:01.263
+<v Juan Carlos Basurto Davila>No recuerdan que está esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/48-0
+00:04:01.623 --> 00:04:03.063
+<v Miguel Traspuesto>Vale, nada, no te preocupes.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/47-0
+00:04:02.783 --> 00:04:03.183
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/52-0
+00:04:04.743 --> 00:04:10.728
+<v Miguel Traspuesto>pero sí sale lo podríamos sacar y si nos
+pasas ese Excel Pues mira maravilloso eso</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/52-1
+00:04:10.728 --> 00:04:16.425
+<v Miguel Traspuesto>que tiempo que ganamos al final lo que sí
+ya que estamos hablando de este tema</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/52-2
+00:04:16.425 --> 00:04:20.103
+<v Miguel Traspuesto>concreto me ha pedido me ha pedido Juan
+Carlos que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/49-0
+00:04:19.023 --> 00:04:19.463
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/57-0
+00:04:21.223 --> 00:04:25.247
+<v Miguel Traspuesto>¿Que os hago una pregunta concreta de
+estas fuentes,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/57-1
+00:04:25.247 --> 00:04:29.423
+<v Miguel Traspuesto>son alguna de ellas o todas o varias
+están on premise?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/58-0
+00:04:30.703 --> 00:04:33.583
+<v Juan Carlos Basurto Davila>Hay algunas que están en un premis, sí,
+es correcto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/59-0
+00:04:33.543 --> 00:04:35.063
+<v Miguel Traspuesto>Vale, y otra SoundCloud.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/62-0
+00:04:35.663 --> 00:04:36.623
+<v Juan Carlos Basurto Davila>Y otras son cloud.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/63-0
+00:04:37.183 --> 00:04:39.463
+<v Miguel Traspuesto>¿Tenéis identificadas cuáles con cuáles?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/66-0
+00:04:40.063 --> 00:04:45.439
+<v Juan Carlos Basurto Davila>Sí, o sea, eso debería pasar,
+nos Pablo en ese Excel,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/64-0
+00:04:40.903 --> 00:04:42.343
+<v Miguel Traspuesto>En ese.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/66-1
+00:04:45.439 --> 00:04:49.023
+<v Juan Carlos Basurto Davila>porque eso sí está identificado, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/65-0
+00:04:46.903 --> 00:04:47.863
+<v Miguel Traspuesto>Vale, genial.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/67-0
+00:04:49.823 --> 00:04:51.143
+<v Miguel Traspuesto>Genial, vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/71-0
+00:04:50.943 --> 00:04:55.663
+<v Juan Carlos Basurto Davila>¿Hay alguna distinción ahí porque es la?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/69-0
+00:04:51.263 --> 00:04:51.703
+<v Jose Antonio PILARTES>Bueno.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/72-0
+00:04:57.383 --> 00:05:00.583
+<v Juan Carlos Basurto Davila>La importancia de identificarlas así.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/74-0
+00:05:00.183 --> 00:05:06.246
+<v Miguel Traspuesto>vale Yo no tengo todo el contexto porque
+yo de infraestructura de redes no piloto</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/73-0
+00:05:05.183 --> 00:05:06.383
+<v Juan Carlos Basurto Davila>Mhm. Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/74-1
+00:05:06.246 --> 00:05:12.310
+<v Miguel Traspuesto>tanto vale Yo soy Data pero se supone que
+tiene la configuración dentro de ccp de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/74-2
+00:05:12.310 --> 00:05:18.003
+<v Miguel Traspuesto>las redes para ir a un sitio o a otro
+suele ser un desafío en los clientes y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/74-3
+00:05:18.003 --> 00:05:18.743
+<v Miguel Traspuesto>depende de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-0
+00:05:18.823 --> 00:05:23.621
+<v Miguel Traspuesto>¿Cómo estén hechos impacta? O sea,
+es una forma de arquitectura de la red,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-1
+00:05:23.621 --> 00:05:28.163
+<v Miguel Traspuesto>de ir primero por un sitio y luego por
+otro para llegar al final o no.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-2
+00:05:28.163 --> 00:05:31.554
+<v Miguel Traspuesto>Ya te digo,
+no sé exactamente la implicación técnica</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/75-0
+00:05:28.703 --> 00:05:29.263
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-3
+00:05:31.554 --> 00:05:35.328
+<v Miguel Traspuesto>que tiene por detrás.
+Es una pregunta que me ha hecho Juan</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-4
+00:05:35.328 --> 00:05:38.655
+<v Miguel Traspuesto>Carlos hoy,
+porque suele ser eso un tema sensible y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/76-5
+00:05:38.655 --> 00:05:39.103
+<v Miguel Traspuesto>que es.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/80-0
+00:05:39.223 --> 00:05:45.589
+<v Miguel Traspuesto>Cuanto antes ellos lo conozcan y antes
+ellos puedan empezar a trabajar en esa</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/80-1
+00:05:45.589 --> 00:05:51.465
+<v Miguel Traspuesto>arquitectura final de las VPNs,
+antes pueden ir pidiendo a vosotros que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/80-2
+00:05:51.465 --> 00:05:55.382
+<v Miguel Traspuesto>habilitéis conectividad entre origen y
+destino,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/80-3
+00:05:55.382 --> 00:05:59.463
+<v Miguel Traspuesto>y así el problema se solventa cuanto
+antes mejor.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/79-0
+00:06:00.263 --> 00:06:00.823
+<v Juan Carlos Basurto Davila>Muy bien.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/81-0
+00:06:00.423 --> 00:06:03.935
+<v Miguel Traspuesto>Simplemente es por no creo que sea un
+problema,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/81-1
+00:06:03.935 --> 00:06:07.594
+<v Miguel Traspuesto>igual estoy diciendo de más y no es
+cierto, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/81-2
+00:06:07.594 --> 00:06:13.521
+<v Miguel Traspuesto>pero no creo que sea un problema técnico,
+sino más bien un problema de que es un</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/81-3
+00:06:13.521 --> 00:06:18.863
+<v Miguel Traspuesto>punto sensible en cuanto a tiempo de que
+se gestione todo correctamente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/82-0
+00:06:19.543 --> 00:06:23.768
+<v Miguel Traspuesto>Pero que técnicamente no creo que sea un
+problema,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/82-1
+00:06:23.768 --> 00:06:26.503
+<v Miguel Traspuesto>es más eso en la parte operativa.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/84-0
+00:06:27.583 --> 00:06:31.171
+<v Juan Carlos Basurto Davila>Vale,
+yo no creo tampoco que lo catalogaría</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/84-1
+00:06:31.171 --> 00:06:35.983
+<v Juan Carlos Basurto Davila>como un problema,
+pero sí es cierto que es más complejo la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/84-2
+00:06:35.983 --> 00:06:40.060
+<v Juan Carlos Basurto Davila>conexión,
+por lo que yo sé que para un caso sí ha</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/83-0
+00:06:36.183 --> 00:06:36.463
+<v Miguel Traspuesto>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/84-3
+00:06:40.060 --> 00:06:46.503
+<v Juan Carlos Basurto Davila>tocado crear endpoints y gateways y demás
+para poder conectar de para empezar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/87-0
+00:06:46.703 --> 00:06:50.904
+<v Juan Carlos Basurto Davila>De donde entiendo que va a estar Google
+por un lado y del otro lado donde va a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/87-1
+00:06:50.904 --> 00:06:53.244
+<v Juan Carlos Basurto Davila>estar este PS o bien on premise o el o
+sea,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/87-2
+00:06:53.244 --> 00:06:56.860
+<v Juan Carlos Basurto Davila>va a tener que dar más saltos
+técnicamente sí que es más complejo y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/87-3
+00:06:56.860 --> 00:07:01.274
+<v Juan Carlos Basurto Davila>como aquí está la gente de ciberseguridad,
+voy a tener quien estoy grabando lo que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/85-0
+00:06:58.503 --> 00:06:58.823
+<v Miguel Traspuesto>Hey.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/87-4
+00:07:01.274 --> 00:07:05.263
+<v Juan Carlos Basurto Davila>estoy diciendo con mayor razón voy a
+decir que todo va a estar muy seguro.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/89-0
+00:07:05.743 --> 00:07:06.023
+<v Juan Carlos Basurto Davila>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/88-0
+00:07:06.743 --> 00:07:07.223
+<v Miguel Traspuesto>Exacto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/86-0
+00:07:06.823 --> 00:07:07.183
+<v Enrique Guijarro Estival>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/91-0
+00:07:07.743 --> 00:07:11.612
+<v Juan Carlos Basurto Davila>Vale, eso sí que no va,
+no va a haber ningún problema. Vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/91-1
+00:07:11.612 --> 00:07:16.623
+<v Juan Carlos Basurto Davila>entonces estos son los 2 archivos que ha
+pasado a Urbano, ¿verdad? Uno que es.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/90-0
+00:07:16.823 --> 00:07:17.383
+<v Miguel Traspuesto>Correct.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/92-0
+00:07:17.903 --> 00:07:19.023
+<v Juan Carlos Basurto Davila>Estoy aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/95-0
+00:07:20.383 --> 00:07:21.823
+<v Juan Carlos Basurto Davila>Estas son las documentaciones, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/98-0
+00:07:22.823 --> 00:07:27.023
+<v Miguel Traspuesto>Correcto, esto es un conjunto de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/107-0
+00:07:27.783 --> 00:07:33.072
+<v Miguel Traspuesto>Recursos o información que nos viene bien
+tener si ya lo tenéis documentado y si no</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/107-1
+00:07:33.072 --> 00:07:36.472
+<v Miguel Traspuesto>durante varias sesiones lo podemos ir
+descubriendo, ,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/107-2
+00:07:36.472 --> 00:07:41.257
+<v Miguel Traspuesto>pero si ya lo tenéis documentado y tenéis
+por ahí un PDF de que habla de la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/101-0
+00:07:36.783 --> 00:07:37.343
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/107-3
+00:07:41.257 --> 00:07:46.231
+<v Miguel Traspuesto>normativa cuenta datos que tenéis o los
+detalles de conexión con las fuentes o</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/107-4
+00:07:46.231 --> 00:07:51.583
+<v Miguel Traspuesto>reglas de negocio KPIs etcétera que medís,
+que tenéis ya varios documentos con ello.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/111-0
+00:07:52.503 --> 00:07:57.479
+<v Miguel Traspuesto>a mí por personalmente luego ya estoy a
+su opinión personal me gusta más siempre</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/111-1
+00:07:57.479 --> 00:08:01.779
+<v Miguel Traspuesto>tener documentación que me leo
+tranquilamente que una sesión de media</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/111-2
+00:08:01.779 --> 00:08:06.632
+<v Miguel Traspuesto>hora una hora en la que puede que escapen
+cosas Entonces si tenéis información</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/108-0
+00:08:04.383 --> 00:08:05.183
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/111-3
+00:08:06.632 --> 00:08:10.503
+<v Miguel Traspuesto>asociada a estos temas y nos la podéis
+compartir dentro de ese</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/113-0
+00:08:11.063 --> 00:08:15.604
+<v Miguel Traspuesto>De ese bloque de documentos que nos
+pasaréis cuando cuando ya tengamos el</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/112-0
+00:08:14.143 --> 00:08:14.623
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/113-1
+00:08:15.604 --> 00:08:20.514
+<v Miguel Traspuesto>usuario, pues mira, mejor que mejor.
+¿Que no tenéis alguna parte? No pasa nada.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/113-2
+00:08:20.514 --> 00:08:25.546
+<v Miguel Traspuesto>Yo he estado con clientes que el estado
+ese eternamente estuvo en pending, o sea,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/113-3
+00:08:25.546 --> 00:08:28.063
+<v Miguel Traspuesto>que se puede hacer perfectamente también.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-0
+00:08:28.543 --> 00:08:30.944
+<v Juan Carlos Basurto Davila>Bueno,
+las malas noticias que aquí también la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/114-0
+00:08:29.543 --> 00:08:29.983
+<v Miguel Traspuesto>Please.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-1
+00:08:30.944 --> 00:08:34.337
+<v Juan Carlos Basurto Davila>mayor parte va a estar pendiente y hay
+que levantarla. De hecho,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-2
+00:08:34.337 --> 00:08:37.156
+<v Juan Carlos Basurto Davila>como alguien le comenté,
+creo que fue Carlos, Carlos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-3
+00:08:37.156 --> 00:08:39.870
+<v Juan Carlos Basurto Davila>como que comenté después de la reunión,
+el kickoff.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-4
+00:08:39.870 --> 00:08:44.099
+<v Juan Carlos Basurto Davila>Hay mucho que lamentablemente no está
+documentado, pero este es un buen momento.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-5
+00:08:44.099 --> 00:08:47.440
+<v Juan Carlos Basurto Davila>De hecho, ya por fin,
+porque queríamos hacer este levantamiento</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/115-6
+00:08:47.440 --> 00:08:48.223
+<v Juan Carlos Basurto Davila>de todos modos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/117-0
+00:08:48.703 --> 00:08:54.075
+<v Juan Carlos Basurto Davila>Para obtener esta información,
+te voy a compartir. Bueno, de hecho, Ana,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/117-1
+00:08:54.075 --> 00:08:59.888
+<v Juan Carlos Basurto Davila>igual y voy a crear ahora un grupo de
+teams como habíamos planificado para que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/117-2
+00:08:59.888 --> 00:09:05.701
+<v Juan Carlos Basurto Davila>todos estemos en ese grupo y compartir
+esta esta información porque sí que hay</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/117-3
+00:09:05.701 --> 00:09:06.143
+<v Juan Carlos Basurto Davila>cosas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/120-0
+00:09:06.983 --> 00:09:11.215
+<v Juan Carlos Basurto Davila>Que probablemente caiga un poco más del
+lado de la plataforma y otras que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/120-1
+00:09:11.215 --> 00:09:13.503
+<v Juan Carlos Basurto Davila>evidentemente de seguridad, por ejemplo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/121-0
+00:09:15.503 --> 00:09:17.783
+<v Juan Carlos Basurto Davila>Y hay cosas que están dentro de infra.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/124-0
+00:09:20.463 --> 00:09:23.524
+<v Juan Carlos Basurto Davila>¿Hay cosas que están dentro del tema de
+repo, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/124-1
+00:09:23.524 --> 00:09:27.503
+<v Juan Carlos Basurto Davila>¿Y obviamente lo de apuestas deportivas
+que hay que obtener, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/125-0
+00:09:29.023 --> 00:09:29.463
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/134-0
+00:09:32.303 --> 00:09:36.170
+<v Juan Carlos Basurto Davila>Bien, o k,
+entonces esto le vamos a dar una vuelta y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/134-1
+00:09:36.170 --> 00:09:40.695
+<v Juan Carlos Basurto Davila>enviar correo, bueno,
+un correo o compartirlo en el cualquier</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/134-2
+00:09:40.695 --> 00:09:45.292
+<v Juan Carlos Basurto Davila>duda por el propio Tims.
+Yo creo que sirve mucho tener el Tims</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/134-3
+00:09:45.292 --> 00:09:47.263
+<v Juan Carlos Basurto Davila>para compartir estas dudas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/137-0
+00:09:49.103 --> 00:09:52.143
+<v Juan Carlos Basurto Davila>Hay otro documento,
+también veo que es tabla de mapeo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/140-0
+00:09:56.943 --> 00:10:01.823
+<v Juan Carlos Basurto Davila>¿Esto acá me lo leí rápido y me pareció
+más funcional, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/144-0
+00:10:03.903 --> 00:10:05.623
+<v Juan Carlos Basurto Davila>Este otro archivo que estoy mostrando.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/141-0
+00:10:04.863 --> 00:10:05.263
+<v Jose Antonio PILARTES>Ed.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/151-0
+00:10:07.503 --> 00:10:09.940
+<v Juan Carlos Basurto Davila>No, sí tiene,
+sí que tiene cuestiones técnicas,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/151-1
+00:10:09.940 --> 00:10:13.290
+<v Juan Carlos Basurto Davila>pero aquí, por ejemplo,
+dice cuál es el sector de actividad de la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/148-0
+00:10:10.703 --> 00:10:11.783
+<v Miguel Traspuesto>Y un poco de todo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/151-2
+00:10:13.290 --> 00:10:15.423
+<v Juan Carlos Basurto Davila>organización empresarial del cliente, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/153-0
+00:10:17.423 --> 00:10:22.087
+<v Miguel Traspuesto>Hay un poco de todo,
+está esto es lo que nosotros usamos como</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/153-1
+00:10:22.087 --> 00:10:22.463
+<v Miguel Traspuesto>guía.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/157-0
+00:10:23.543 --> 00:10:28.585
+<v Miguel Traspuesto>que siempre nos gusta compartirlo con el
+cliente para que el trabajo sea</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/157-1
+00:10:28.585 --> 00:10:34.112
+<v Miguel Traspuesto>colaborativo de cumplimentar todo esto y
+que intentamos cubrir todas las áreas,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/156-0
+00:10:33.383 --> 00:10:33.743
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/157-2
+00:10:34.112 --> 00:10:39.914
+<v Miguel Traspuesto>desde una parte funcional a una parte de
+infraestructura, parte de datos, etcétera,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/157-3
+00:10:39.914 --> 00:10:42.263
+<v Miguel Traspuesto>etcétera. De hecho, idealmente hoy</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/168-0
+00:10:42.943 --> 00:10:48.958
+<v Miguel Traspuesto>Debiéramos de salir de esta reunión que
+Jose es lo que tenía preparado con el</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/168-1
+00:10:48.958 --> 00:10:55.050
+<v Miguel Traspuesto>primer bloque de preguntas con lo más
+respondido posible o al menos que sepáis</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/162-0
+00:10:52.143 --> 00:10:53.423
+<v Jose Antonio PILARTES>Con la parte funcional.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/163-0
+00:10:54.783 --> 00:10:55.583
+<v Jose Antonio PILARTES>Y de negocio.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/168-2
+00:10:55.050 --> 00:11:01.143
+<v Miguel Traspuesto>lo que vamos a necesitar. Por ejemplo,
+hay una sección que es de casos de uso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/173-0
+00:11:01.303 --> 00:11:06.351
+<v Miguel Traspuesto>O sea, una parte que este caso es de uso,
+pues igual no nos tenéis que contar ahora</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/169-0
+00:11:05.503 --> 00:11:06.103
+<v Juan Carlos Basurto Davila>Para no.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/173-1
+00:11:06.351 --> 00:11:10.858
+<v Miguel Traspuesto>el detalle de todos los cambios de uso,
+pero si tenéis algunos objetivos a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/172-0
+00:11:09.183 --> 00:11:09.503
+<v Juan Carlos Basurto Davila>It's.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/173-2
+00:11:10.858 --> 00:11:13.503
+<v Miguel Traspuesto>cumplir con estas, o sea,
+con este proceso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/177-0
+00:11:14.703 --> 00:11:19.965
+<v Miguel Traspuesto>compartirnos esos documentos o
+contárnoslo ahora porque lo que toque.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/177-1
+00:11:19.965 --> 00:11:25.452
+<v Miguel Traspuesto>Pero el objetivo es que durante esta
+sesión y unas futuras que tendremos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/177-2
+00:11:25.452 --> 00:11:27.783
+<v Miguel Traspuesto>podamos cumplimentar todo esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/176-0
+00:11:28.303 --> 00:11:28.783
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/180-0
+00:11:31.663 --> 00:11:32.303
+<v Juan Carlos Basurto Davila>Bien.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/185-0
+00:11:33.743 --> 00:11:36.845
+<v Juan Carlos Basurto Davila>Y es aquí está la respuesta,
+no la respuesta del cliente. Vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/185-1
+00:11:36.845 --> 00:11:40.626
+<v Juan Carlos Basurto Davila>entonces me dices que lo primero la
+objetivo de esta primera reunión o lo que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/185-2
+00:11:40.626 --> 00:11:44.310
+<v Juan Carlos Basurto Davila>esperaba en esta primera reunión es
+completar esta parte de introducción en</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/185-3
+00:11:44.310 --> 00:11:45.183
+<v Juan Carlos Basurto Davila>contexto, ¿verdad?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/188-0
+00:11:46.223 --> 00:11:49.263
+<v Miguel Traspuesto>Todo lo que tiene un uno, un poco más.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/191-0
+00:11:50.143 --> 00:11:53.503
+<v Juan Carlos Basurto Davila>Vale, oh, OK, todo lo uno, vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/192-0
+00:11:55.423 --> 00:11:58.081
+<v Juan Carlos Basurto Davila>Vale,
+estoy tratando de que Pablo se una a la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/192-1
+00:11:58.081 --> 00:11:58.543
+<v Juan Carlos Basurto Davila>llamada.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/194-0
+00:11:59.863 --> 00:12:03.383
+<v Miguel Traspuesto>Jose, de verdad,
+ya me te prometo que ya me callo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/193-0
+00:12:00.143 --> 00:12:00.463
+<v Juan Carlos Basurto Davila>And.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/196-0
+00:12:04.223 --> 00:12:05.343
+<v Miguel Traspuesto>No, no, no.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/195-0
+00:12:04.303 --> 00:12:05.303
+<v Juan Carlos Basurto Davila>No te preocupes.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/197-0
+00:12:06.783 --> 00:12:07.583
+<v Juan Carlos Basurto Davila>No problem.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/205-0
+00:12:07.423 --> 00:12:11.653
+<v Jose Antonio PILARTES>Bueno, vale, a ver, mientras tanto,
+si esperamos a Pablo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/205-1
+00:12:11.653 --> 00:12:16.976
+<v Jose Antonio PILARTES>no lo que podríamos ir haciendo es ya
+marcar nuestras futuras secciones.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/205-2
+00:12:16.976 --> 00:12:20.623
+<v Jose Antonio PILARTES>Ese caso serían otras 2.
+Yo creo que viene de mí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/208-0
+00:12:22.143 --> 00:12:27.343
+<v Jose Antonio PILARTES>¿Que podíamos ver según la según los que
+estamos aquí, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/206-0
+00:12:23.663 --> 00:12:24.023
+<v Juan Carlos Basurto Davila>That.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/207-0
+00:12:26.183 --> 00:12:26.223
+<v Juan Carlos Basurto Davila>A.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/214-0
+00:12:28.383 --> 00:12:34.921
+<v Jose Antonio PILARTES>Prácticamente creo que sería la misma,
+la misma gente que aquí está para que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/210-0
+00:12:33.343 --> 00:12:33.903
+<v Juan Carlos Basurto Davila>Mm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/214-1
+00:12:34.921 --> 00:12:41.120
+<v Jose Antonio PILARTES>podemos abordar temas, por ejemplo,
+de la parte de gobierno y seguridad.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/214-2
+00:12:41.120 --> 00:12:46.724
+<v Jose Antonio PILARTES>Creo que con lo que estamos aquí,
+creo que a lo mejor con uno, 2,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/214-3
+00:12:46.724 --> 00:12:48.423
+<v Jose Antonio PILARTES>otro de la parte de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/220-0
+00:12:48.583 --> 00:12:54.705
+<v Jose Antonio PILARTES>¿Ciberseguridad que lo tenga viene bien,
+no? Y además del equipo de data como tal,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/220-1
+00:12:54.705 --> 00:13:00.459
+<v Jose Antonio PILARTES>sería una sesión para esta y la otra
+sesión que tendríamos sería por parte de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/219-0
+00:13:00.183 --> 00:13:00.463
+<v Juan Carlos Basurto Davila>What?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/220-2
+00:13:00.459 --> 00:13:02.303
+<v Jose Antonio PILARTES>la arquitectura como tal.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/227-0
+00:13:03.183 --> 00:13:08.986
+<v Jose Antonio PILARTES>Esa también viene siendo la gente que
+está aquí, viene siendo igual.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/223-0
+00:13:04.943 --> 00:13:05.343
+<v Juan Carlos Basurto Davila>Algo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/224-0
+00:13:07.343 --> 00:13:07.743
+<v Juan Carlos Basurto Davila>Okay.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/227-1
+00:13:08.986 --> 00:13:15.715
+<v Jose Antonio PILARTES>Entonces yo les voy a pedir que digamos
+más o menos qué día y qué rango de hora</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/227-2
+00:13:15.715 --> 00:13:18.743
+<v Jose Antonio PILARTES>podemos marcar las otras 2 sesiones.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/229-0
+00:13:19.903 --> 00:13:24.783
+<v Jose Antonio PILARTES>¿Para que se para que tengamos en cuenta
+en la futura convocatoria, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/228-0
+00:13:22.383 --> 00:13:22.703
+<v Juan Carlos Basurto Davila>Hola.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/230-0
+00:13:25.263 --> 00:13:25.583
+<v Juan Carlos Basurto Davila>Oh.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/231-0
+00:13:27.263 --> 00:13:27.743
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/232-0
+00:13:32.223 --> 00:13:33.343
+<v Juan Carlos Basurto Davila>Son dipton.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/233-0
+00:13:34.063 --> 00:13:34.703
+<v Jose Antonio PILARTES>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/234-0
+00:13:44.863 --> 00:13:48.484
+<v Juan Carlos Basurto Davila>Estoy hecho creando porque tengo estos
+este documento aquí,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/234-1
+00:13:48.484 --> 00:13:52.287
+<v Juan Carlos Basurto Davila>pero creo que es también importante que
+todos podamos acceder.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/234-2
+00:13:52.287 --> 00:13:54.943
+<v Juan Carlos Basurto Davila>Entonces de una vez estoy creando el
+grupo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/242-0
+00:14:23.823 --> 00:14:25.743
+<v Juan Carlos Basurto Davila>Vale menos las personas que estamos aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/243-0
+00:14:28.063 --> 00:14:32.063
+<v Juan Carlos Basurto Davila>Igual y les voy a agregar también a
+ustedes. a.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/244-0
+00:14:34.063 --> 00:14:34.863
+<v Juan Carlos Basurto Davila>Aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/245-0
+00:14:36.623 --> 00:14:38.223
+<v Juan Carlos Basurto Davila>Segundo B.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/246-0
+00:14:40.703 --> 00:14:41.143
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/251-0
+00:14:52.383 --> 00:14:55.593
+<v Juan Carlos Basurto Davila>Ya ustedes también están agregados al
+grupo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/251-1
+00:14:55.593 --> 00:15:01.371
+<v Juan Carlos Basurto Davila>por si acaso José Antonio Miguel Ángel,
+de modo que cuando tengan acceso a Teams</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/250-0
+00:14:59.663 --> 00:15:00.583
+<v Jose Antonio PILARTES>Vale, perfecto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/251-2
+00:15:01.371 --> 00:15:03.583
+<v Juan Carlos Basurto Davila>van a van a poder ver el grupo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/252-0
+00:15:04.943 --> 00:15:07.503
+<v Juan Carlos Basurto Davila>Y hay un canal que se llama documentación.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/253-0
+00:15:09.103 --> 00:15:12.063
+<v Juan Carlos Basurto Davila>Yo creo que debería ser de otro tipo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/254-0
+00:15:17.543 --> 00:15:18.223
+<v Juan Carlos Basurto Davila>Take iPhone.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/263-0
+00:15:52.783 --> 00:15:55.343
+<v Juan Carlos Basurto Davila>Vale, entonces, por si acaso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/264-0
+00:15:59.903 --> 00:16:03.023
+<v Juan Carlos Basurto Davila>Aquí está.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/269-0
+00:16:04.783 --> 00:16:09.559
+<v Juan Carlos Basurto Davila>Esto es lo que he creado,
+este es el grupo y aquí está</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/269-1
+00:16:09.559 --> 00:16:14.943
+<v Juan Carlos Basurto Davila>documentación que yo creo que aquí
+podemos. Hay un solo chat.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/270-0
+00:16:16.223 --> 00:16:18.263
+<v Juan Carlos Basurto Davila>Aquí GCPAD.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/271-0
+00:16:19.903 --> 00:16:23.343
+<v Juan Carlos Basurto Davila>Muchas siglas y luego aquí en compartida.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/274-0
+00:16:24.463 --> 00:16:28.543
+<v Juan Carlos Basurto Davila>Hay una carpeta,
+hecho la carpeta principal, documentos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/277-0
+00:16:29.743 --> 00:16:34.440
+<v Juan Carlos Basurto Davila>¿La documentación y aquí está el
+levantamiento de información que están</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/277-1
+00:16:34.440 --> 00:16:36.463
+<v Juan Carlos Basurto Davila>estos 2 estos 2 archivos, vale?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/280-0
+00:16:38.303 --> 00:16:40.303
+<v Juan Carlos Basurto Davila>¿Entendería entonces que?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/281-0
+00:16:41.823 --> 00:16:42.703
+<v Juan Carlos Basurto Davila>Por un lado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/282-0
+00:16:47.263 --> 00:16:49.983
+<v Juan Carlos Basurto Davila>El archivo que estábamos revisando hace
+un momento.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/285-0
+00:16:53.023 --> 00:16:54.663
+<v Juan Carlos Basurto Davila>Ah, don't.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/293-0
+00:16:57.663 --> 00:17:03.676
+<v Juan Carlos Basurto Davila>¿Podemos empezar a adherirnos entonces ya
+estas tareas, Sergio Enrique,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/293-1
+00:17:03.676 --> 00:17:05.263
+<v Juan Carlos Basurto Davila>si les parece bien?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/296-0
+00:17:06.143 --> 00:17:10.032
+<v Juan Carlos Basurto Davila>¿Podrían ir ya trabajando en la parte de
+seguridad de compliance,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/294-0
+00:17:09.343 --> 00:17:10.303
+<v Enrique Guijarro Estival>Sí, es un problema.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/296-1
+00:17:10.032 --> 00:17:12.743
+<v Juan Carlos Basurto Davila>que imagino que cae en ustedes? Sí,
+perfecto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/295-0
+00:17:12.623 --> 00:17:14.023
+<v Enrique Guijarro Estival>Sí, lo vemos nosotros.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/301-0
+00:17:14.863 --> 00:17:19.884
+<v Juan Carlos Basurto Davila>Perfecto, que tampoco veo que es mucho.
+Acá está bueno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/301-1
+00:17:19.884 --> 00:17:23.023
+<v Juan Carlos Basurto Davila>donde caiga ahí la parte funcional.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/302-0
+00:17:23.983 --> 00:17:30.223
+<v Juan Carlos Basurto Davila>Todo lo que es funcional lo puedo ir
+trabajando junto con Ignacio.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/303-0
+00:17:31.183 --> 00:17:31.703
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/306-0
+00:17:36.223 --> 00:17:39.823
+<v Juan Carlos Basurto Davila>¿Yo diría, qué cuál es la diferencia,
+por ejemplo, entre ingeniería?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/307-0
+00:17:40.943 --> 00:17:41.863
+<v Juan Carlos Basurto Davila>IT.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/308-0
+00:17:43.023 --> 00:17:45.183
+<v Juan Carlos Basurto Davila>Y arquitectura, por ejemplo. o.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/312-0
+00:17:47.823 --> 00:17:50.556
+<v Juan Carlos Basurto Davila>Pueden ir,
+lo pueden ir definiendo ustedes,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/312-1
+00:17:50.556 --> 00:17:53.663
+<v Juan Carlos Basurto Davila>pero un poco saber. BI Analytics,
+obviamente, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/311-0
+00:17:51.583 --> 00:17:53.023
+<v Miguel Traspuesto>Is that it?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/319-0
+00:17:54.543 --> 00:17:59.891
+<v Miguel Traspuesto>Sí, ingeniería más ingeniería de datos,
+vale, por ejemplo, hay una,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/319-1
+00:17:59.891 --> 00:18:05.948
+<v Miguel Traspuesto>hay preguntas relativas a formas de
+conexión con las fuentes y CDCs y batch,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/316-0
+00:18:05.303 --> 00:18:05.583
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/319-2
+00:18:05.948 --> 00:18:12.633
+<v Miguel Traspuesto>etcétera, a historificación, si si tenéis,
+queréis tener alguna cuenta historificada</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/319-3
+00:18:12.633 --> 00:18:13.263
+<v Miguel Traspuesto>según el</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/324-0
+00:18:13.303 --> 00:18:20.987
+<v Miguel Traspuesto>tipo de historificación que haya por el
+típico este Slow Chain SCD hecho Slow</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/320-0
+00:18:16.783 --> 00:18:17.183
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/324-1
+00:18:20.987 --> 00:18:26.898
+<v Miguel Traspuesto>Chain Changing dimension y luego
+arquitectura es más redes,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/323-0
+00:18:23.583 --> 00:18:25.103
+<v Juan Carlos Basurto Davila>Mhm, ese sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/324-2
+00:18:26.898 --> 00:18:30.543
+<v Miguel Traspuesto>infraestructura, etcétera más máquina</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/325-0
+00:18:30.303 --> 00:18:33.423
+<v Jose Antonio PILARTES>Es mapa parte de Infra como tal.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/326-0
+00:18:34.063 --> 00:18:39.103
+<v Miguel Traspuesto>Pero que son cierta información que a
+nosotros de lata nos es importante.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/332-0
+00:18:39.263 --> 00:18:42.592
+<v Juan Carlos Basurto Davila>Vale,
+pero esto es el Asys no que hay hoy día,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/329-0
+00:18:42.463 --> 00:18:43.263
+<v Miguel Traspuesto>Correcto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/332-1
+00:18:42.592 --> 00:18:46.841
+<v Juan Carlos Basurto Davila>por ejemplo, en vale,
+y hay casos en los que evidentemente,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/332-2
+00:18:46.841 --> 00:18:51.162
+<v Juan Carlos Basurto Davila>como te comentaba,
+está por ejemplo en el SQL Server y luego</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/332-3
+00:18:51.162 --> 00:18:56.615
+<v Juan Carlos Basurto Davila>Data Warehouse está dentro de estos
+sistemas SQL Server y luego hay paquetes</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/332-4
+00:18:56.615 --> 00:18:58.103
+<v Juan Carlos Basurto Davila>SYS que aplican esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/333-0
+00:18:58.223 --> 00:19:01.913
+<v Juan Carlos Basurto Davila>Que ya han sido migrados,
+pero está en fase de validación en</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/333-1
+00:19:01.913 --> 00:19:04.999
+<v Juan Carlos Basurto Davila>Databricks.
+Entonces el mapeo que voy a hacer va a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/333-2
+00:19:04.999 --> 00:19:09.113
+<v Juan Carlos Basurto Davila>ser en torno a Databricks,
+porque es lo que más claro lo tenemos si</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/333-3
+00:19:09.113 --> 00:19:10.263
+<v Juan Carlos Basurto Davila>te parece adecuado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/335-0
+00:19:11.303 --> 00:19:13.883
+<v Juan Carlos Basurto Davila>Bueno,
+sobre todo porque ustedes tienen el</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/334-0
+00:19:11.983 --> 00:19:12.383
+<v Miguel Traspuesto>Good.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/335-1
+00:19:13.883 --> 00:19:18.383
+<v Juan Carlos Basurto Davila>código, no creo que es el último,
+pero finalmente el código que va a tener</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/335-2
+00:19:18.383 --> 00:19:20.063
+<v Juan Carlos Basurto Davila>que pasarse a Dataproc, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/336-0
+00:19:21.183 --> 00:19:21.503
+<v Miguel Traspuesto>Back.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/337-0
+00:19:21.903 --> 00:19:25.882
+<v Juan Carlos Basurto Davila>Vale.
+Esa información deberías haber sido</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/337-1
+00:19:25.882 --> 00:19:32.135
+<v Juan Carlos Basurto Davila>elaborada por el equipo de proyecto.
+Correcto. Entonces, y si no,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/337-2
+00:19:32.135 --> 00:19:38.484
+<v Juan Carlos Basurto Davila>se le puede solicitar. De hecho,
+voy a hablar con Gonzalo Perales,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/337-3
+00:19:38.484 --> 00:19:40.663
+<v Juan Carlos Basurto Davila>que es quien ha tenido.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/338-0
+00:19:40.783 --> 00:19:43.988
+<v Juan Carlos Basurto Davila>Todo bastante claro para,
+pero esa es una parte.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/338-1
+00:19:43.988 --> 00:19:48.894
+<v Juan Carlos Basurto Davila>El otro 30% hay que hay que investigar
+sin cuál es qué otras cosas. Bueno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/338-2
+00:19:48.894 --> 00:19:51.903
+<v Juan Carlos Basurto Davila>yo después me reúno con Pablo y lo veo,
+vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/339-0
+00:19:53.183 --> 00:19:57.527
+<v Juan Carlos Basurto Davila>DevOps, perdón, vamos en orden.
+BI Analytics también que cae sobre</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/339-1
+00:19:57.527 --> 00:20:00.380
+<v Juan Carlos Basurto Davila>nosotros.
+Aquí veo cuáles son casos de usos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/339-2
+00:20:00.380 --> 00:20:01.223
+<v Juan Carlos Basurto Davila>prioritarios.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/340-0
+00:20:02.223 --> 00:20:03.103
+<v Juan Carlos Basurto Davila>Bueno.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/343-0
+00:20:03.983 --> 00:20:10.663
+<v Juan Carlos Basurto Davila>¿Que será prioritario? Bueno,
+también Pablo, que aquí Pablo es.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/348-0
+00:20:10.223 --> 00:20:15.280
+<v Miguel Traspuesto>Esa aquí una cosa importante,
+piensa que este esta pregunta,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/348-1
+00:20:15.280 --> 00:20:19.176
+<v Miguel Traspuesto>por ejemplo,
+está relacionada con el tu vi que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/348-2
+00:20:19.176 --> 00:20:24.316
+<v Miguel Traspuesto>esperáis, es decir,
+una vez se termine no solamente esta fase</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/348-3
+00:20:24.316 --> 00:20:28.710
+<v Miguel Traspuesto>del proyecto,
+sino las creo que eran cuatro fases no</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/348-4
+00:20:28.710 --> 00:20:31.943
+<v Miguel Traspuesto>que teníais definidas ya a largo plazo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/351-0
+00:20:32.703 --> 00:20:38.690
+<v Miguel Traspuesto>qué es lo que esperáis obtener de aquí a
+x tiempo no no con la migración de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/351-1
+00:20:38.690 --> 00:20:44.677
+<v Miguel Traspuesto>dataproc sino en general sabes de vuestra
+plataforma de datos que es lo que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/351-2
+00:20:44.677 --> 00:20:50.585
+<v Miguel Traspuesto>esperáis obtener que si tener un agente
+de ia que haga yo que sé un modelo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/351-3
+00:20:50.585 --> 00:20:53.343
+<v Miguel Traspuesto>predictivo de apuestas de no sé qué</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/353-0
+00:20:53.903 --> 00:21:00.261
+<v Miguel Traspuesto>¿Un pequeño dashboard que te diga la
+apuesta media en España en los partidos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/353-1
+00:21:00.261 --> 00:21:04.143
+<v Miguel Traspuesto>del Madrid, creo que por decirte cosas,
+sabes?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/352-0
+00:21:03.263 --> 00:21:04.743
+<v Juan Carlos Basurto Davila>Estamos hablando de los casos de uso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/354-0
+00:21:05.503 --> 00:21:06.383
+<v Miguel Traspuesto>Sí, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/356-0
+00:21:06.623 --> 00:21:10.427
+<v Juan Carlos Basurto Davila>Que bueno,
+aquí tendría que tendría que plantearlo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/356-1
+00:21:10.427 --> 00:21:14.454
+<v Juan Carlos Basurto Davila>de una manera menos más general, perdón,
+más general,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/356-2
+00:21:14.454 --> 00:21:20.272
+<v Juan Carlos Basurto Davila>que es que la intención en términos
+generales es migrar absolutamente toda la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/355-0
+00:21:14.623 --> 00:21:15.063
+<v Miguel Traspuesto>Gigi.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/356-3
+00:21:20.272 --> 00:21:24.225
+<v Juan Carlos Basurto Davila>arquitectura que se tiene hoy día con
+Microsoft. No,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/356-4
+00:21:24.225 --> 00:21:29.223
+<v Juan Carlos Basurto Davila>pero estoy hablando de paquetes, sí,
+estoy hablando de SQL Server.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/357-0
+00:21:30.063 --> 00:21:34.296
+<v Juan Carlos Basurto Davila>No como orígenes, obviamente,
+sino como la parte de todas las</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/357-1
+00:21:34.296 --> 00:21:37.301
+<v Juan Carlos Basurto Davila>transformaciones.
+Me voy a saltar Databrix,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/357-2
+00:21:37.301 --> 00:21:42.559
+<v Juan Carlos Basurto Davila>voy a ignorar Databrix y voy a decir que
+lo que necesitamos es tener dentro,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/357-3
+00:21:42.559 --> 00:21:46.383
+<v Juan Carlos Basurto Davila>y aquí estoy hablando por Ana Belén,
+este tener en GCP.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-0
+00:21:47.543 --> 00:21:50.805
+<v Juan Carlos Basurto Davila>Todo lo necesario para poder cubrir lo
+que has mencionado,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-1
+00:21:50.805 --> 00:21:53.626
+<v Juan Carlos Basurto Davila>pues agentes no es un no es que es un
+agente para,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-2
+00:21:53.626 --> 00:21:57.939
+<v Juan Carlos Basurto Davila>sino que tema de agentes que no sea
+sencillo conectar aún con Power BI porque</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/358-0
+00:21:55.023 --> 00:21:55.583
+<v Miguel Traspuesto>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-3
+00:21:57.939 --> 00:22:01.700
+<v Juan Carlos Basurto Davila>va a seguir siendo entiendo el la
+herramienta para dashboards, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-4
+00:22:01.700 --> 00:22:05.571
+<v Juan Carlos Basurto Davila>Y para analítica en general,
+que entiendo que para ellos es BigQuery,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/359-5
+00:22:05.571 --> 00:22:09.663
+<v Juan Carlos Basurto Davila>pero no sé si eso es lo que estás
+buscando en un en un tipo de respuesta.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/361-0
+00:22:11.023 --> 00:22:16.440
+<v Miguel Traspuesto>Y básicamente si el hecho de tener
+dashboard de visualización en Power B,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/361-1
+00:22:16.440 --> 00:22:21.783
+<v Miguel Traspuesto>no tienes por qué decirme concretamente
+quiero el dashboard A, B, C y D,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/361-2
+00:22:21.783 --> 00:22:27.713
+<v Miguel Traspuesto>pero saber que ese va a ser un tipo de
+caso de uso. Lo mismo para nuestra gente,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/360-0
+00:22:25.663 --> 00:22:26.103
+<v Juan Carlos Basurto Davila>Bye.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/361-3
+00:22:27.713 --> 00:22:29.543
+<v Miguel Traspuesto>para modelos predictivos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/362-0
+00:22:30.383 --> 00:22:34.183
+<v Miguel Traspuesto>Pa o cualquier otra cosa, al final.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/363-0
+00:22:35.583 --> 00:22:37.343
+<v Miguel Traspuesto>El resumen es.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/365-0
+00:22:38.463 --> 00:22:42.303
+<v Miguel Traspuesto>¿Una vez tengas montado todo en BigQuery,
+qué es lo que quieres con ello?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/364-0
+00:22:38.543 --> 00:22:39.863
+<v Juan Carlos Basurto Davila>Por supuesto, no tú quieres.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/366-0
+00:22:44.063 --> 00:22:45.503
+<v Juan Carlos Basurto Davila>1 segundo, voy.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/367-0
+00:22:47.903 --> 00:22:48.263
+<v Miguel Traspuesto>Es.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/368-0
+00:22:59.823 --> 00:23:02.933
+<v Juan Carlos Basurto Davila>A ver,
+desde el punto de vista de casos de uso,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/368-1
+00:23:02.933 --> 00:23:06.756
+<v Juan Carlos Basurto Davila>si bien aquí se pretende migrar solamente
+a un aplicativo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/368-2
+00:23:06.756 --> 00:23:11.681
+<v Juan Carlos Basurto Davila>pero interesa saber toda la capacidad y
+toda la potencia que puede tener la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/368-3
+00:23:11.681 --> 00:23:15.958
+<v Juan Carlos Basurto Davila>plataforma Google. Entonces,
+ahí intentar el planteamiento es ser</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/368-4
+00:23:15.958 --> 00:23:19.263
+<v Juan Carlos Basurto Davila>ambicioso. En este sentido,
+tener la arquitectura.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/369-0
+00:23:19.463 --> 00:23:24.140
+<v Juan Carlos Basurto Davila>De datos global con el flujo de entrada,
+teniendo en cuenta todas las posibles</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/369-1
+00:23:24.140 --> 00:23:27.693
+<v Juan Carlos Basurto Davila>sabores de datos que se pueden tener en
+cualquier compañía,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/369-2
+00:23:27.693 --> 00:23:31.956
+<v Juan Carlos Basurto Davila>datos que residen en otros sistemas de
+terceros y se consumen vía APIs,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/369-3
+00:23:31.956 --> 00:23:35.805
+<v Juan Carlos Basurto Davila>dado datos que residen internamente y se
+consumen vía servicios,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/369-4
+00:23:35.805 --> 00:23:38.943
+<v Juan Carlos Basurto Davila>datos que están en Onprem,
+datos que están en cloud.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-0
+00:23:39.343 --> 00:23:43.443
+<v Juan Carlos Basurto Davila>Datos que están transformados,
+datos que no están transformados,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-1
+00:23:43.443 --> 00:23:47.606
+<v Juan Carlos Basurto Davila>pero también todas las posibles casos de
+uso a nivel de consumo y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-2
+00:23:47.606 --> 00:23:51.327
+<v Juan Carlos Basurto Davila>disponibilización de los datos. Entonces,
+en este sentido,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-3
+00:23:51.327 --> 00:23:55.427
+<v Juan Carlos Basurto Davila>el entorno puede ser fuente de datos de
+otros aplicativos, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-4
+00:23:55.427 --> 00:24:00.095
+<v Juan Carlos Basurto Davila>o puede ser el repositorio de base para
+el consumo final por parte de los</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/370-5
+00:24:00.095 --> 00:24:02.303
+<v Juan Carlos Basurto Davila>analistas de negocio. Entonces ahí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/371-0
+00:24:02.583 --> 00:24:06.600
+<v Juan Carlos Basurto Davila>Tenemos que plantear distintas tipologías
+de servicios de datos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/371-1
+00:24:06.600 --> 00:24:11.420
+<v Juan Carlos Basurto Davila>Tenemos que plantear la posibilidad de
+que el dato sea consumido mediante una</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/371-2
+00:24:11.420 --> 00:24:14.386
+<v Juan Carlos Basurto Davila>herramienta analítica,
+como puede ser Power BI,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/371-3
+00:24:14.386 --> 00:24:18.588
+<v Juan Carlos Basurto Davila>y ver los distintos sabores de consumo en
+función de la volumetría,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/371-4
+00:24:18.588 --> 00:24:23.223
+<v Juan Carlos Basurto Davila>direct query o carga periódica en lo que
+es la capa semántica de Power BI.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/372-0
+00:24:23.583 --> 00:24:28.354
+<v Juan Carlos Basurto Davila>Pero también tiene que haber otros casos
+de uso de consumo de los datos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/372-1
+00:24:28.354 --> 00:24:32.669
+<v Juan Carlos Basurto Davila>porque tenemos un equipo de analítica
+avanzada muy experimentado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/372-2
+00:24:32.669 --> 00:24:36.787
+<v Juan Carlos Basurto Davila>Tenemos ya muchos modelos de analítica
+avanzada implementados.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/372-3
+00:24:36.787 --> 00:24:41.362
+<v Juan Carlos Basurto Davila>El negocio de poder es complejo,
+todo lo que es el negocio de juegos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/372-4
+00:24:41.362 --> 00:24:42.343
+<v Juan Carlos Basurto Davila>apuestas y tal.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/373-0
+00:24:42.783 --> 00:24:47.569
+<v Juan Carlos Basurto Davila>Consume mucho de machine learning y
+consume mucho de modelos de simulación y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/373-1
+00:24:47.569 --> 00:24:50.926
+<v Juan Carlos Basurto Davila>modelos predictivos,
+de forma que probablemente el la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/373-2
+00:24:50.926 --> 00:24:54.034
+<v Juan Carlos Basurto Davila>información que se cargue de apuestas
+deportivas,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/373-3
+00:24:54.034 --> 00:24:56.769
+<v Juan Carlos Basurto Davila>más allá del consumo por parte de Power
+BI,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/373-4
+00:24:56.769 --> 00:25:01.183
+<v Juan Carlos Basurto Davila>sea actualmente consumida también por el
+equipo de analítica avanzada.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/374-0
+00:25:01.583 --> 00:25:07.107
+<v Juan Carlos Basurto Davila>Y luego también la posibilidad de
+proporcionar datos a otros aplicativos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/374-1
+00:25:07.107 --> 00:25:12.025
+<v Juan Carlos Basurto Davila>transaccionales vía push o pool,
+en el sentido de que también la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/374-2
+00:25:12.025 --> 00:25:18.003
+<v Juan Carlos Basurto Davila>posibilidad de que se implementen APIs de
+datos que proporcionen bajo petición</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/374-3
+00:25:18.003 --> 00:25:21.863
+<v Juan Carlos Basurto Davila>datos concretos o grupos de información
+concretos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/375-0
+00:25:22.143 --> 00:25:27.266
+<v Juan Carlos Basurto Davila>Donde también se tiene que tener en
+cuenta la posibilidad de que el volumen</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/375-1
+00:25:27.266 --> 00:25:31.042
+<v Juan Carlos Basurto Davila>de datos sea grandes y sea necesario
+paginar, es decir,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/375-2
+00:25:31.042 --> 00:25:36.233
+<v Juan Carlos Basurto Davila>hacer peticiones por lotes de información.
+Entonces hay posibilidades todas,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/375-3
+00:25:36.233 --> 00:25:40.143
+<v Juan Carlos Basurto Davila>consumo por parte de terceros,
+consumo por parte interno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/375-4
+00:25:40.143 --> 00:25:42.503
+<v Juan Carlos Basurto Davila>pero por otros aplicativos propios.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/376-0
+00:25:43.743 --> 00:25:47.915
+<v Juan Carlos Basurto Davila>Via push o vía pool,
+consumo por parte del equipo de analítica</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/376-1
+00:25:47.915 --> 00:25:51.623
+<v Juan Carlos Basurto Davila>avanzada y consumo por parte de los
+analistas de datos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/377-0
+00:25:54.223 --> 00:26:00.103
+<v Juan Carlos Basurto Davila>Son los principales casos de uso que hay,
+de forma que, bueno, en resumidas cuentas,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/377-1
+00:26:00.103 --> 00:26:05.153
+<v Juan Carlos Basurto Davila>los consumos típicos que una nueva,
+una plataforma de datos transformada</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/377-2
+00:26:05.153 --> 00:26:10.272
+<v Juan Carlos Basurto Davila>puede proporcionar, vale, y posibilidad,
+obviamente, de ese autoservicio,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/377-3
+00:26:10.272 --> 00:26:14.838
+<v Juan Carlos Basurto Davila>de forma que se se puedan generar
+informes los usuarios de manera</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/377-4
+00:26:14.838 --> 00:26:16.983
+<v Juan Carlos Basurto Davila>interactiva utilizando agentes.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/378-0
+00:26:18.623 --> 00:26:25.113
+<v Juan Carlos Basurto Davila>Quiero solo mencionar de que es poco
+complejo incluir todo esto en una celda</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/378-1
+00:26:25.113 --> 00:26:28.063
+<v Juan Carlos Basurto Davila>de Excel, entonces como me explicó.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/379-0
+00:26:29.303 --> 00:26:33.576
+<v Juan Carlos Basurto Davila>O sea, lo tenéis ya grabado,
+pero si os surge cualquier duda,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/379-1
+00:26:33.576 --> 00:26:38.951
+<v Juan Carlos Basurto Davila>pues os os lo escribimos en cualquier
+momento o por el Teams preguntáis dudas</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/379-2
+00:26:38.951 --> 00:26:44.120
+<v Juan Carlos Basurto Davila>concretas y ya os que tanto que tanto
+debemos debemos debemos este digamos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/379-3
+00:26:44.120 --> 00:26:49.289
+<v Juan Carlos Basurto Davila>explayarlo ahí en la en mi pregunta es
+que porque casos de uso, claro, uf,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/379-4
+00:26:49.289 --> 00:26:50.943
+<v Juan Carlos Basurto Davila>me puedo, me puedo aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/382-0
+00:26:51.583 --> 00:26:55.659
+<v Juan Carlos Basurto Davila>¿Me puedo ir de largo,
+no con casos de uso,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/382-1
+00:26:55.659 --> 00:27:00.383
+<v Juan Carlos Basurto Davila>cierran los ojos y me imagino maravillas,
+no vale?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/389-0
+00:27:02.143 --> 00:27:07.657
+<v Miguel Traspuesto>A ver, al final es el objetivo de este,
+eso es lo más prioritario y explayarte lo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/389-1
+00:27:07.657 --> 00:27:12.163
+<v Miguel Traspuesto>que consideres necesario para que
+nosotros lo llevemos a entender.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/389-2
+00:27:12.163 --> 00:27:16.870
+<v Miguel Traspuesto>Sí que es verdad que, bueno,
+esa pregunta en concreto en una celda de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/386-0
+00:27:15.023 --> 00:27:15.423
+<v Juan Carlos Basurto Davila>Hi.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/389-3
+00:27:16.870 --> 00:27:21.040
+<v Miguel Traspuesto>Excel va a ser dura,
+pero piensa que al final esto lo que nos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/389-4
+00:27:21.040 --> 00:27:22.183
+<v Miguel Traspuesto>sirve a nosotros.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/391-0
+00:27:22.623 --> 00:27:27.645
+<v Miguel Traspuesto>Es para escribir un documento que va a
+ser denso, ya os os pongo en preaviso,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/391-1
+00:27:27.645 --> 00:27:32.796
+<v Miguel Traspuesto>es un documento denso en el que ahí ya va
+se va a explayar más esa información,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/391-2
+00:27:32.796 --> 00:27:33.183
+<v Miguel Traspuesto>¿vale?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/393-0
+00:27:34.143 --> 00:27:38.522
+<v Juan Carlos Basurto Davila>Bueno, lo más prioritario,
+consumo mediante la herramienta de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/392-0
+00:27:35.583 --> 00:27:35.983
+<v Miguel Traspuesto>Okay.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/393-1
+00:27:38.522 --> 00:27:43.255
+<v Juan Carlos Basurto Davila>reporting actualmente que tenemos en la
+compañía, que es Power Bi,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/393-2
+00:27:43.255 --> 00:27:47.352
+<v Juan Carlos Basurto Davila>consumo por parte de nuestros científicos
+de datos, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/393-3
+00:27:47.352 --> 00:27:50.743
+<v Juan Carlos Basurto Davila>y consumo de terceros de aplicaciones
+terceras.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/396-0
+00:27:50.863 --> 00:27:55.294
+<v Juan Carlos Basurto Davila>Vía push o pool, es decir,
+te puedo dejar una tabla o un fichero o</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/396-1
+00:27:55.294 --> 00:28:00.651
+<v Juan Carlos Basurto Davila>una vista para que tú lo consumas cuando
+consideres o cuando quieres consumirlo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/395-0
+00:28:00.503 --> 00:28:00.743
+<v Ignacio Varcaro>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/396-2
+00:28:00.651 --> 00:28:06.207
+<v Juan Carlos Basurto Davila>me llamas a través de un API que de datos
+que haya construida sobre la plataforma y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/396-3
+00:28:06.207 --> 00:28:09.183
+<v Juan Carlos Basurto Davila>a esa petición,
+pues la plataforma responde.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/397-0
+00:28:10.783 --> 00:28:11.103
+<v Juan Carlos Basurto Davila>Oh.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/399-0
+00:28:12.063 --> 00:28:16.597
+<v Juan Carlos Basurto Davila>Muy importante la gobernanza de los datos.
+En este sentido,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/399-1
+00:28:16.597 --> 00:28:21.812
+<v Juan Carlos Basurto Davila>actualmente tenemos como herramienta de
+gobierno del dato purview, ,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/399-2
+00:28:21.812 --> 00:28:27.103
+<v Juan Carlos Basurto Davila>pero hay que evaluar opciones dentro de
+lo que es la suite de Google.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/398-0
+00:28:22.623 --> 00:28:23.103
+<v Miguel Traspuesto>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/400-0
+00:28:27.823 --> 00:28:33.767
+<v Miguel Traspuesto>Dentro de TCP tienes Nobles Catalog que
+está creciendo bastante en el último año</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/400-1
+00:28:33.767 --> 00:28:39.564
+<v Miguel Traspuesto>ha cambiado un huevo aparte de que ha
+cambiado de nombre porque antes se llama</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/400-2
+00:28:39.564 --> 00:28:45.140
+<v Miguel Traspuesto>Dataplex ahora se llama Nobles Catalog
+también el cómo funciona ha cambiado</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/400-3
+00:28:45.140 --> 00:28:48.663
+<v Miguel Traspuesto>bastante antes estaba centrada en zonas y
+lagos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/401-0
+00:28:48.863 --> 00:28:55.751
+<v Miguel Traspuesto>Ahora está centrada en productos de datos.
+Tienes para definir metadatos a niveles</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/401-1
+00:28:55.751 --> 00:29:02.224
+<v Miguel Traspuesto>de columna, tabla, dataset, etcétera.
+Tiene integrados flujos de solicitud de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/401-2
+00:29:02.224 --> 00:29:06.540
+<v Miguel Traspuesto>permisos,
+sirviéndote de la parte de acceso de GDP,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/401-3
+00:29:06.540 --> 00:29:09.943
+<v Miguel Traspuesto>el I a M, que si no os lo han contado ya.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/407-0
+00:29:10.103 --> 00:29:14.380
+<v Miguel Traspuesto>Os lo contarán cómo va en la parte de
+foundations,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/402-0
+00:29:14.063 --> 00:29:14.343
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/407-1
+00:29:14.380 --> 00:29:21.174
+<v Miguel Traspuesto>pero básicamente ya el recurso, o sea,
+el acceso de GCP son 3 cosas: ¿quién hace</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/407-2
+00:29:21.174 --> 00:29:26.877
+<v Miguel Traspuesto>qué y en dónde? Básicamente,
+pero ya os darán más detalles y eso la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/403-0
+00:29:21.743 --> 00:29:22.023
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/404-0
+00:29:23.503 --> 00:29:23.943
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/408-0
+00:29:25.663 --> 00:29:30.014
+<v Juan Carlos Basurto Davila>Vale, perfecto, pues sí,
+una sesión monográfica de Noblex catálogo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/407-3
+00:29:26.877 --> 00:29:28.303
+<v Miguel Traspuesto>que es propia de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/408-1
+00:29:30.014 --> 00:29:31.183
+<v Juan Carlos Basurto Davila>sería interesante.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/409-0
+00:29:31.903 --> 00:29:32.503
+<v Miguel Traspuesto>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/412-0
+00:29:34.143 --> 00:29:37.573
+<v Juan Carlos Basurto Davila>Que ahí como veáis,
+si veis de organizarla a vosotros y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/412-1
+00:29:37.573 --> 00:29:41.616
+<v Juan Carlos Basurto Davila>presentarla a vosotros,
+si veis que eso es de lo que es el ámbito</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/412-2
+00:29:41.616 --> 00:29:44.863
+<v Juan Carlos Basurto Davila>del proyecto,
+hablamos directamente con el equipo de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/412-3
+00:29:44.863 --> 00:29:46.823
+<v Juan Carlos Basurto Davila>Google y que lo organicen ellos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/413-0
+00:29:46.463 --> 00:29:53.051
+<v Miguel Traspuesto>Sí, eso, a ver, por nuestro lado,
+no habrá problema en enseñároslo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/413-1
+00:29:53.051 --> 00:29:55.183
+<v Miguel Traspuesto>pero yo personalmente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/415-0
+00:29:56.103 --> 00:29:59.617
+<v Miguel Traspuesto>Me da rabia que esté grabado, pero bueno,
+personalmente ya que el producto de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/415-1
+00:29:59.617 --> 00:30:03.266
+<v Miguel Traspuesto>Google seguramente que los de Google te
+lo vayan a contar muchísimo mejor que lo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/414-0
+00:30:02.463 --> 00:30:03.103
+<v Juan Carlos Basurto Davila>En Cristo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/415-2
+00:30:03.266 --> 00:30:04.303
+<v Miguel Traspuesto>que te pueda contar yo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/420-0
+00:30:05.183 --> 00:30:09.102
+<v Juan Carlos Basurto Davila>Vale, hombre,
+obviamente estaréis invitados y podréis</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/416-0
+00:30:05.663 --> 00:30:05.823
+<v Miguel Traspuesto>O.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/420-1
+00:30:09.102 --> 00:30:13.456
+<v Juan Carlos Basurto Davila>no solamente participar,
+sino hacer todas las preguntas que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/420-2
+00:30:13.456 --> 00:30:17.955
+<v Juan Carlos Basurto Davila>queráis al respecto,
+pero no queremos generaros trabajo más a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/417-0
+00:30:16.463 --> 00:30:17.023
+<v Miguel Traspuesto>Alright.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/420-3
+00:30:17.955 --> 00:30:20.423
+<v Juan Carlos Basurto Davila>más del que ya tenéis planificado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/424-0
+00:30:22.783 --> 00:30:28.391
+<v Juan Carlos Basurto Davila>Y sé que toda toda demo o toda reunión de
+este tipo exige un trabajo previo de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/424-1
+00:30:28.391 --> 00:30:31.941
+<v Juan Carlos Basurto Davila>preparación que no es baladín.
+Un tema relevante,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/421-0
+00:30:31.583 --> 00:30:32.063
+<v Miguel Traspuesto>Perfect.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/424-2
+00:30:31.941 --> 00:30:36.911
+<v Juan Carlos Basurto Davila>la seguridad de la información.
+Es importante que la arquitectura del</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/424-3
+00:30:36.911 --> 00:30:42.023
+<v Juan Carlos Basurto Davila>dato, más allá de la landing,
+son que la arquitectura del dato refleje.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-0
+00:30:42.143 --> 00:30:46.348
+<v Juan Carlos Basurto Davila>Los mecanismos de seguridad de la
+información en todos los niveles.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-1
+00:30:46.348 --> 00:30:50.924
+<v Juan Carlos Basurto Davila>¿Y cuál es la recomendación? Es decir,
+puede haber seguridad a nivel capa</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-2
+00:30:50.924 --> 00:30:53.955
+<v Juan Carlos Basurto Davila>frontal,
+puede haber seguridad a nivel modelo de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-3
+00:30:53.955 --> 00:30:56.799
+<v Juan Carlos Basurto Davila>datos.
+Luego está la seguridad también de los</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-4
+00:30:56.799 --> 00:31:00.819
+<v Juan Carlos Basurto Davila>equipos de desarrollo,
+diferencial entre el entorno de QA y pro.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/428-5
+00:31:00.819 --> 00:31:00.943
+<v Juan Carlos Basurto Davila>y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/432-0
+00:31:02.223 --> 00:31:08.229
+<v Juan Carlos Basurto Davila>Seguro que hay distintas opciones.
+Es importante que nos trasladéis cuál es</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/432-1
+00:31:08.229 --> 00:31:14.473
+<v Juan Carlos Basurto Davila>la recomendada porque sea lo más robusta,
+pero también porque sea aquí pues de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/432-2
+00:31:14.473 --> 00:31:19.295
+<v Juan Carlos Basurto Davila>beneficio. Vale, o sea,
+tenemos que encontrar el equilibrio.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/431-0
+00:31:17.983 --> 00:31:18.703
+<v Miguel Traspuesto>Please me.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/432-3
+00:31:19.295 --> 00:31:21.903
+<v Juan Carlos Basurto Davila>El business case, ¿cuánto cuesta?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/439-0
+00:31:22.183 --> 00:31:27.133
+<v Juan Carlos Basurto Davila>¿Cuánto le cuesta a Codere,
+bien sea por tema de licencias o por tema</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/439-1
+00:31:27.133 --> 00:31:32.012
+<v Juan Carlos Basurto Davila>de consumo de la plataforma,
+y también responder a los requisitos de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/439-2
+00:31:32.012 --> 00:31:37.741
+<v Juan Carlos Basurto Davila>seguridad de la información que tiene el
+equipo de ciberseguridad y el equipo de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/439-3
+00:31:37.741 --> 00:31:38.943
+<v Juan Carlos Basurto Davila>compliance, vale?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/446-0
+00:31:40.063 --> 00:31:42.754
+<v Miguel Traspuesto>Sí,
+ahí dentro de dentro de alguna de las</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/446-1
+00:31:42.754 --> 00:31:47.881
+<v Miguel Traspuesto>preguntas se se enfoca en esta parte y
+pero ahí, claro, os tendríais que decir.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/446-2
+00:31:47.881 --> 00:31:53.072
+<v Miguel Traspuesto>Lógicamente nos tenéis que decir vosotros
+dentro de vuestra estructura de datos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/446-3
+00:31:53.072 --> 00:31:56.084
+<v Miguel Traspuesto>quién tiene acceso a qué,
+quién puede ver qué,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/446-4
+00:31:56.084 --> 00:31:58.263
+<v Miguel Traspuesto>qué usuarios tienen permisos para.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/451-0
+00:31:58.383 --> 00:32:03.179
+<v Miguel Traspuesto>Ver determinadas columnas y qué usuarios
+no por temas de información personal,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/451-1
+00:32:03.179 --> 00:32:06.882
+<v Miguel Traspuesto>de no de seguridad,
+de nombres o datos personales, etcétera.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/451-2
+00:32:06.882 --> 00:32:11.192
+<v Miguel Traspuesto>Eso al final es una cosa que nos
+tendríais que trasladar vosotros y ya</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/447-0
+00:32:07.503 --> 00:32:07.983
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/451-3
+00:32:11.192 --> 00:32:14.774
+<v Miguel Traspuesto>nosotros en función de vuestra necesidad,
+lo que tú dices,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/448-0
+00:32:11.903 --> 00:32:12.303
+<v Juan Carlos Basurto Davila>One.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/451-4
+00:32:14.774 --> 00:32:17.263
+<v Miguel Traspuesto>en función de del uso que se le va a dar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/453-0
+00:32:17.743 --> 00:32:25.680
+<v Miguel Traspuesto>os haremos una recomendación de Pues si
+juntas el IAM de GCP con grupos de Google</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/453-1
+00:32:25.680 --> 00:32:33.521
+<v Miguel Traspuesto>con RLS en BigQuery lo tienes todo y a
+coste de licencia de GCP o Pues esta otra</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/453-2
+00:32:33.521 --> 00:32:37.103
+<v Miguel Traspuesto>cosa que será depende del caso de uso</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/452-0
+00:32:38.943 --> 00:32:39.663
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/454-0
+00:32:39.183 --> 00:32:42.103
+<v Miguel Traspuesto>Pero es al final,
+ahí dependemos mayormente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/455-0
+00:32:42.943 --> 00:32:46.476
+<v Miguel Traspuesto>Como es lógico,
+al final sois vosotros los que controláis</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/455-1
+00:32:46.476 --> 00:32:49.157
+<v Miguel Traspuesto>de esto,
+dependemos de que vosotros nos nos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/455-2
+00:32:49.157 --> 00:32:50.863
+<v Miguel Traspuesto>traspaséis ese conocimiento.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/456-0
+00:32:51.503 --> 00:32:51.903
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/462-0
+00:32:53.663 --> 00:32:58.252
+<v Juan Carlos Basurto Davila>Pablo, hola, ¿cómo estás?
+Ya se ha unido la a la llamada,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/457-0
+00:32:56.063 --> 00:32:56.423
+<v Miguel Traspuesto>Okay.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/458-0
+00:32:57.903 --> 00:32:58.663
+<v Pablo Martinez Arag&#243;n>Mass.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/462-1
+00:32:58.252 --> 00:33:02.287
+<v Juan Carlos Basurto Davila>¿cómo estás?
+Justo estábamos conversando acerca de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/459-0
+00:32:59.743 --> 00:33:00.023
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/462-2
+00:33:02.287 --> 00:33:07.984
+<v Juan Carlos Basurto Davila>toda la información que tenemos que
+levantar y pasar a Debotin para que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/462-3
+00:33:07.984 --> 00:33:11.703
+<v Juan Carlos Basurto Davila>puedan primero establecer este alcance.
+no de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/465-0
+00:33:13.343 --> 00:33:19.555
+<v Juan Carlos Basurto Davila>Y además, ya partirse de una base,
+primero de corrígeme si estoy equivocado,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/465-1
+00:33:19.555 --> 00:33:23.589
+<v Juan Carlos Basurto Davila>Miguel,
+pero también el la parte crítica que debe</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/465-2
+00:33:23.589 --> 00:33:29.318
+<v Juan Carlos Basurto Davila>ser identificada y después priorizar,
+pues y después armar también ese</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/465-3
+00:33:29.318 --> 00:33:32.303
+<v Juan Carlos Basurto Davila>cronograma de y los sprints, ¿verdad?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/466-0
+00:33:33.103 --> 00:33:38.426
+<v Juan Carlos Basurto Davila>Pero también va atado a una serie de otro
+tipo de preguntas funcionales y otras de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/466-1
+00:33:38.426 --> 00:33:40.863
+<v Juan Carlos Basurto Davila>acerca de objetivos, como por ejemplo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/467-0
+00:33:41.823 --> 00:33:44.983
+<v Juan Carlos Basurto Davila>Bueno, estábamos hablando de los casos,
+está grabada la sesión de todos modos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/467-1
+00:33:44.983 --> 00:33:46.383
+<v Juan Carlos Basurto Davila>pero hablábamos de los casos ahora.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/468-0
+00:33:48.223 --> 00:33:51.049
+<v Juan Carlos Basurto Davila>Que sí,
+que tienen que ver un poco más como un</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/468-1
+00:33:51.049 --> 00:33:55.378
+<v Juan Carlos Basurto Davila>término un poco paraguas de la estrategia
+que tenemos a nivel de datos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/468-2
+00:33:55.378 --> 00:33:59.827
+<v Juan Carlos Basurto Davila>Pero hay otras preguntas aquí más
+específicas acerca de identificación de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/468-3
+00:33:59.827 --> 00:34:03.855
+<v Juan Carlos Basurto Davila>orígenes y, por ejemplo,
+aquí la siguiente que decía qué lógica de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/468-4
+00:34:03.855 --> 00:34:07.463
+<v Juan Carlos Basurto Davila>negocio y cálculos KPI críticos se
+requieren. Es que bueno.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-0
+00:34:07.543 --> 00:34:11.986
+<v Juan Carlos Basurto Davila>Es que el asunto es que al final,
+al comienzo, no son tantos orígenes,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-1
+00:34:11.986 --> 00:34:14.739
+<v Juan Carlos Basurto Davila>pero el asunto es que son muchos
+pipelines,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-2
+00:34:14.739 --> 00:34:19.683
+<v Juan Carlos Basurto Davila>no son muchos pipelines y son muchos
+productos que finalmente se entregan como</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-3
+00:34:19.683 --> 00:34:22.749
+<v Juan Carlos Basurto Davila>o bien como reportes o bien como
+dashboards, no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-4
+00:34:22.749 --> 00:34:25.565
+<v Juan Carlos Basurto Davila>Y ahí sí que pintarlos todos.
+Por eso Pablo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/471-5
+00:34:25.565 --> 00:34:27.943
+<v Juan Carlos Basurto Davila>es que es tan importante que estés en.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/472-0
+00:34:28.703 --> 00:34:29.903
+<v Juan Carlos Basurto Davila>En esta conversación.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/473-0
+00:34:30.943 --> 00:34:34.689
+<v Juan Carlos Basurto Davila>Así que, por ejemplo,
+¿qué lógica de negocio y cálculos KPI</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/473-1
+00:34:34.689 --> 00:34:36.063
+<v Juan Carlos Basurto Davila>críticos se requieren?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/474-0
+00:34:37.423 --> 00:34:39.823
+<v Juan Carlos Basurto Davila>Bueno, es que hay áreas, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/476-0
+00:34:39.663 --> 00:34:46.383
+<v Pablo Martinez Arag&#243;n>Esta pregunta es muy amplia,
+yo KPIs críticos, vamos a ver.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/475-0
+00:34:42.303 --> 00:34:42.783
+<v Juan Carlos Basurto Davila>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/478-0
+00:34:48.143 --> 00:34:53.053
+<v Pablo Martinez Arag&#243;n>Eso es para que para el final de gol.
+No sé, el consumo a día de hoy esto,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/478-1
+00:34:53.053 --> 00:34:57.897
+<v Pablo Martinez Arag&#243;n>Miguel, lo hacemos con Carlos,
+esto con Power Bay. Vale, bueno, es decir,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/478-2
+00:34:57.897 --> 00:35:00.778
+<v Pablo Martinez Arag&#243;n>tenemos un modelo analítico, un cubo,
+vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/478-3
+00:35:00.778 --> 00:35:06.015
+<v Pablo Martinez Arag&#243;n>como puede ser un modo semántico Power
+Bay y consumimos la información en Power</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/478-4
+00:35:06.015 --> 00:35:07.063
+<v Pablo Martinez Arag&#243;n>Bay. Dicho esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/479-0
+00:35:07.183 --> 00:35:09.903
+<v Pablo Martinez Arag&#243;n>Estamos auditados y esto se salió
+enérgico.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/482-0
+00:35:11.823 --> 00:35:17.387
+<v Pablo Martinez Arag&#243;n>Apuestas auditado a nivel normativo,
+con lo cual la parte de integración de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/482-1
+00:35:17.387 --> 00:35:20.463
+<v Pablo Martinez Arag&#243;n>los indicadores tiene que ser por sí o sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/483-0
+00:35:21.383 --> 00:35:23.903
+<v Pablo Martinez Arag&#243;n>Los modos analíticos se tienen que montar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/484-0
+00:35:25.663 --> 00:35:28.820
+<v Pablo Martinez Arag&#243;n>¿Por qué?
+Porque al final hay mucha parte de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/484-1
+00:35:28.820 --> 00:35:34.294
+<v Pablo Martinez Arag&#243;n>negocio que utiliza Power Bay y hay una
+parte de de financiera que tiene unos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/484-2
+00:35:34.294 --> 00:35:37.943
+<v Pablo Martinez Arag&#243;n>pocos de información,
+que es lo que auditoría está.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/485-0
+00:35:38.903 --> 00:35:42.767
+<v Pablo Martinez Arag&#243;n>Nos está controlando,
+vale que es la liquidación de flujo de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/485-1
+00:35:42.767 --> 00:35:46.757
+<v Pablo Martinez Arag&#243;n>ingresos y esto al final,
+en este ámbito tenemos que seguir la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/485-2
+00:35:46.757 --> 00:35:51.762
+<v Pablo Martinez Arag&#243;n>misma regla, no nos podemos saltar, vale,
+entonces yo aquí como recomendación,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/485-3
+00:35:51.762 --> 00:35:56.639
+<v Pablo Martinez Arag&#243;n>esto ya si queréis lo podemos ver y
+buscar soluciones si creéis que hay otro</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/485-4
+00:35:56.639 --> 00:35:58.983
+<v Pablo Martinez Arag&#243;n>tipo de situaciones dentro de Google.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/486-0
+00:35:59.103 --> 00:36:03.882
+<v Pablo Martinez Arag&#243;n>Que se pueda mejorar, pero dicho esto,
+siempre es fácil mantener el ecosistema</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/486-1
+00:36:03.882 --> 00:36:07.874
+<v Pablo Martinez Arag&#243;n>porque luego la que hace una autoría de
+cambio de sistema. O sea,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/486-2
+00:36:07.874 --> 00:36:12.169
+<v Pablo Martinez Arag&#243;n>esto no se queda solamente en muevo mi
+ecosistema de Microsoft a Uber,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/486-3
+00:36:12.169 --> 00:36:16.585
+<v Pablo Martinez Arag&#243;n>sino que hay más. Vale, entonces,
+y esto es algo que salió todo tiático,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/486-4
+00:36:16.585 --> 00:36:18.823
+<v Pablo Martinez Arag&#243;n>es algo importantísimo y muy crítico.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/487-0
+00:36:19.663 --> 00:36:21.947
+<v Pablo Martinez Arag&#243;n>Entonces,
+indicadores se tienen que mantener cómo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/487-1
+00:36:21.947 --> 00:36:24.323
+<v Pablo Martinez Arag&#243;n>están. Vale,
+a nivel de capa analítica se tiene que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/487-2
+00:36:24.323 --> 00:36:27.658
+<v Pablo Martinez Arag&#243;n>mantener exactamente igual. Vale,
+yo no los cambiaría. Si los cambiamos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/487-3
+00:36:27.658 --> 00:36:28.983
+<v Pablo Martinez Arag&#243;n>habría que hacer una base de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/488-0
+00:36:30.143 --> 00:36:33.383
+<v Pablo Martinez Arag&#243;n>De luego una teoría de indicar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/490-0
+00:36:35.063 --> 00:36:38.938
+<v Pablo Martinez Arag&#243;n>¿Cómo se ha cambiado el pipeline que es
+de resultado final,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/489-0
+00:36:38.703 --> 00:36:38.863
+<v Miguel Traspuesto>O.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/490-1
+00:36:38.938 --> 00:36:42.943
+<v Pablo Martinez Arag&#243;n>mismo que hay que esperar que es negocio?
+Vale, y esto no sé.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/491-0
+00:36:44.383 --> 00:36:44.703
+<v Pablo Martinez Arag&#243;n>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/492-0
+00:37:04.063 --> 00:37:04.463
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/493-0
+00:37:04.543 --> 00:37:10.863
+<v Miguel Traspuesto>El hecho de saber si tenemos,
+si podríamos tener acceso a un listado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/499-0
+00:37:11.823 --> 00:37:17.166
+<v Miguel Traspuesto>de lo que todo lo que vosotros calculáis
+o por ejemplo lo que acabas de decir lo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/499-1
+00:37:17.166 --> 00:37:22.575
+<v Miguel Traspuesto>que tiene lo que os sale ahora es lo que
+tiene que salir por ahí una pregunta que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/495-0
+00:37:22.543 --> 00:37:22.943
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/499-2
+00:37:22.575 --> 00:37:27.589
+<v Miguel Traspuesto>es la 11 sí nivel de desviación que
+consideráis relevante umbral o sea pues</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/499-3
+00:37:27.589 --> 00:37:30.755
+<v Miguel Traspuesto>un 0,
+001% y es relevante vosotros porque tiene</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/499-4
+00:37:30.755 --> 00:37:31.943
+<v Miguel Traspuesto>que quedar clavado</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/503-0
+00:37:32.863 --> 00:37:36.470
+<v Miguel Traspuesto>Pero es lo que te digo,
+lo que tenéis es lo que tenéis.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/498-0
+00:37:33.583 --> 00:37:33.823
+<v Pablo Martinez Arag&#243;n>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/503-1
+00:37:36.470 --> 00:37:40.271
+<v Miguel Traspuesto>No os vamos a decir de calcular otro KPI
+a menos a priori,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/503-2
+00:37:40.271 --> 00:37:45.103
+<v Miguel Traspuesto>a no es que hagamos algo super obvio de
+mira, podéis empezar a medir esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/502-0
+00:37:45.983 --> 00:37:46.383
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/506-0
+00:37:47.343 --> 00:37:50.983
+<v Miguel Traspuesto>Vale,
+pero es eso el hecho de lo que ya tenéis.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/507-0
+00:37:52.383 --> 00:37:54.263
+<v Miguel Traspuesto>Es, básicamente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/508-0
+00:37:55.463 --> 00:38:01.470
+<v Miguel Traspuesto>porque imagino que tengáis no serán dos o
+tres kpis tenéis un listado con su</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/508-1
+00:38:01.470 --> 00:38:07.789
+<v Miguel Traspuesto>definición con Qué significa a nivel de
+negocio y Qué significa a nivel de datos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/508-2
+00:38:07.789 --> 00:38:14.108
+<v Miguel Traspuesto>de cualquier kpi porque significa no sé
+qué historias para los clientes pero que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/508-3
+00:38:14.108 --> 00:38:15.903
+<v Miguel Traspuesto>al final no deja de ser</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/510-0
+00:38:16.183 --> 00:38:19.870
+<v Miguel Traspuesto>la media de la columna cuatro dividido,
+o sea,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/510-1
+00:38:19.870 --> 00:38:25.363
+<v Miguel Traspuesto>filtrado porque la columna 7 sea igual a
+fin. Pues esas definiciones,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/509-0
+00:38:23.703 --> 00:38:23.983
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/510-2
+00:38:25.363 --> 00:38:30.463
+<v Miguel Traspuesto>esos qué significan los KPIs es lo que
+necesitamos en este caso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/511-0
+00:38:31.743 --> 00:38:32.063
+<v Pablo Martinez Arag&#243;n>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/512-0
+00:38:33.103 --> 00:38:37.023
+<v Miguel Traspuesto>Imagino que tengáis algo asociadas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/516-0
+00:38:34.463 --> 00:38:37.989
+<v Pablo Martinez Arag&#243;n>Bueno, lo que intentamos o os lo pasamos,
+vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/516-1
+00:38:37.989 --> 00:38:41.956
+<v Pablo Martinez Arag&#243;n>porque aquí hay deportes de la parte
+analítica, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/514-0
+00:38:39.183 --> 00:38:39.823
+<v Miguel Traspuesto>sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/516-2
+00:38:41.956 --> 00:38:46.364
+<v Pablo Martinez Arag&#243;n>que es la capa de consumo final y la
+parte por abajo, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/516-3
+00:38:46.364 --> 00:38:52.241
+<v Pablo Martinez Arag&#243;n>que es la es decir dónde almacenas tu
+información a grabador que se sustenta la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/516-4
+00:38:52.241 --> 00:38:53.343
+<v Pablo Martinez Arag&#243;n>capa analítica.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/517-0
+00:38:53.383 --> 00:38:58.614
+<v Pablo Martinez Arag&#243;n>Vale, entonces son 2 partes que a día,
+están separadas. Vale, van conectados,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/515-0
+00:38:53.903 --> 00:38:54.143
+<v Juan Carlos Basurto Davila>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/517-1
+00:38:58.614 --> 00:39:02.773
+<v Pablo Martinez Arag&#243;n>finalmente el dato,
+pero están separadas y ahí y las fórmulas</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/517-2
+00:39:02.773 --> 00:39:07.803
+<v Pablo Martinez Arag&#243;n>o la definición de los indicadores están
+en analítico en algún caso. Vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/517-3
+00:39:07.803 --> 00:39:12.432
+<v Pablo Martinez Arag&#243;n>pues yo te puedo sacar la las
+formulaciones que hay en el analítico,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/517-4
+00:39:12.432 --> 00:39:15.383
+<v Pablo Martinez Arag&#243;n>vale que sustentan por debajo hay mapeo
+de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/518-0
+00:39:15.503 --> 00:39:19.823
+<v Pablo Martinez Arag&#243;n>Con unas tablas dentro de la warehouse y
+de ahí si queréis tirar hacia abajo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/519-0
+00:39:22.783 --> 00:39:23.303
+<v Pablo Martinez Arag&#243;n>Okay.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/520-0
+00:39:24.303 --> 00:39:24.623
+<v Pablo Martinez Arag&#243;n>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/521-0
+00:39:25.023 --> 00:39:25.343
+<v Juan Carlos Basurto Davila>Oh.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/523-0
+00:39:28.423 --> 00:39:30.885
+<v Juan Carlos Basurto Davila>Perdón,
+que estoy tratando de pintar algo para</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/523-1
+00:39:30.885 --> 00:39:32.143
+<v Juan Carlos Basurto Davila>presentarlo y mostrarlo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/524-0
+00:39:37.103 --> 00:39:41.670
+<v Juan Carlos Basurto Davila>A ver,
+yo creo que de en términos simples y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/524-1
+00:39:41.670 --> 00:39:45.303
+<v Juan Carlos Basurto Davila>generales, necesitamos identificar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/525-0
+00:39:46.943 --> 00:39:48.263
+<v Juan Carlos Basurto Davila>Quizás 3.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/530-0
+00:39:49.423 --> 00:39:54.806
+<v Juan Carlos Basurto Davila>tres partes principales viendo desde top
+down no que al final del día Todo igual</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/530-1
+00:39:54.806 --> 00:40:00.389
+<v Juan Carlos Basurto Davila>lo vamos a ir respondiendo con con tiempo
+pero básicamente entendería que necesitan</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/530-2
+00:40:00.389 --> 00:40:05.772
+<v Juan Carlos Basurto Davila>entender Cuáles son los orígenes verdad
+mapear todos los orígenes mapear toda la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/530-3
+00:40:05.772 --> 00:40:10.690
+<v Juan Carlos Basurto Davila>parte de las transformaciones y
+finalmente productos o ya no la capa Gold</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/530-4
+00:40:10.690 --> 00:40:10.823
+<v Juan Carlos Basurto Davila>no</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/535-0
+00:40:14.703 --> 00:40:18.994
+<v Juan Carlos Basurto Davila>Y por acá también,
+probablemente los extras que voy a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/535-1
+00:40:18.994 --> 00:40:24.317
+<v Juan Carlos Basurto Davila>ponerlo de manera más horizontal,
+que es la parte de, por ejemplo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/535-2
+00:40:24.317 --> 00:40:26.463
+<v Juan Carlos Basurto Davila>el gobernanza que no se ve.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/536-0
+00:40:29.823 --> 00:40:30.223
+<v Juan Carlos Basurto Davila>Ah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/539-0
+00:40:33.063 --> 00:40:34.143
+<v Juan Carlos Basurto Davila>So, will you work you?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/540-0
+00:40:43.823 --> 00:40:46.783
+<v Juan Carlos Basurto Davila>Quizá no sé si es también infraestructura.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/541-0
+00:40:53.103 --> 00:40:56.412
+<v Juan Carlos Basurto Davila>Pero bueno,
+de momento de lo que entra dentro de data</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/541-1
+00:40:56.412 --> 00:40:56.903
+<v Juan Carlos Basurto Davila>es esto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/542-0
+00:40:57.983 --> 00:40:59.303
+<v Juan Carlos Basurto Davila>Estoy en lo correcto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/543-0
+00:41:02.543 --> 00:41:03.903
+<v Juan Carlos Basurto Davila>Miguel Jose.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/544-0
+00:41:05.743 --> 00:41:06.543
+<v Juan Carlos Basurto Davila>Mapear.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/547-0
+00:41:06.183 --> 00:41:08.783
+<v Miguel Traspuesto>Sí, con a ver todo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/548-0
+00:41:07.503 --> 00:41:09.183
+<v Juan Carlos Basurto Davila>Orígenes, transformaciones.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/549-0
+00:41:09.823 --> 00:41:12.863
+<v Miguel Traspuesto>Esto es a priori, orígenes.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/551-0
+00:41:13.903 --> 00:41:19.272
+<v Miguel Traspuesto>Así dicho de forma burda, vale.
+Orígenes va a ser el excel este que nos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/551-1
+00:41:19.272 --> 00:41:25.014
+<v Miguel Traspuesto>compartiréis con todas las fuentes.
+Transformaciones serán los los 1000 jobs</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/550-0
+00:41:21.183 --> 00:41:21.503
+<v Juan Carlos Basurto Davila>Hey.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/551-2
+00:41:25.014 --> 00:41:30.383
+<v Miguel Traspuesto>que estamos migrando y productos,
+pues será el listado de casos de uso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/552-0
+00:41:31.343 --> 00:41:35.823
+<v Miguel Traspuesto>Te podré construir o la parte de los que
+comentábamos ahora.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/553-0
+00:41:36.823 --> 00:41:37.103
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/554-0
+00:41:37.103 --> 00:41:37.783
+<v Miguel Traspuesto>Correcto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/555-0
+00:41:39.343 --> 00:41:39.943
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/558-0
+00:41:49.983 --> 00:41:50.623
+<v Juan Carlos Basurto Davila>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/561-0
+00:41:52.223 --> 00:41:56.685
+<v Juan Carlos Basurto Davila>Para ello nada,
+les contaba en la reunión Pablo que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/561-1
+00:41:56.685 --> 00:42:01.491
+<v Juan Carlos Basurto Davila>tienen ya un que tenemos ya identificados
+los orígenes,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/561-2
+00:42:01.491 --> 00:42:06.383
+<v Juan Carlos Basurto Davila>pero el otro día me mostrabas este Excel
+que tenías con.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/564-0
+00:42:10.063 --> 00:42:15.494
+<v Juan Carlos Basurto Davila>Con todos los orígenes, pues está BGT,
+que está Dynamics, que está no, y bueno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/564-1
+00:42:15.494 --> 00:42:19.703
+<v Juan Carlos Basurto Davila>en específico, cuáles son los servidores,
+las bases de datos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/565-0
+00:42:20.543 --> 00:42:22.823
+<v Juan Carlos Basurto Davila>Para que, porfa, nos compartas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/566-0
+00:42:23.663 --> 00:42:28.064
+<v Juan Carlos Basurto Davila>¿En o lo vamos armando el Excel este no?
+Y luego con eso mapeamos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/566-1
+00:42:28.064 --> 00:42:32.859
+<v Juan Carlos Basurto Davila>como les contaba los orígenes.
+Luego las transformaciones en unas partes</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/566-2
+00:42:32.859 --> 00:42:37.063
+<v Juan Carlos Basurto Davila>están los pipelines de Data Brix y lo
+otro están los pipelines.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/569-0
+00:42:37.903 --> 00:42:41.527
+<v Juan Carlos Basurto Davila>Que están con los paquetes CIS que,
+si no me equivoco,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/569-1
+00:42:41.527 --> 00:42:46.470
+<v Juan Carlos Basurto Davila>está en este servidor de apuestas
+deportivas que vimos el otro día. Pablo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/569-2
+00:42:46.470 --> 00:42:51.743
+<v Juan Carlos Basurto Davila>¿están ahí o necesitarían tener acceso al
+repueste donde están estos pipelines?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/570-0
+00:42:52.183 --> 00:42:53.823
+<v Pablo Martinez Arag&#243;n>A ver.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/571-0
+00:42:56.063 --> 00:42:59.263
+<v Pablo Martinez Arag&#243;n>Es que no sé, porque no sé de partir,
+aquí hay 2 cosas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/572-0
+00:43:00.543 --> 00:43:04.760
+<v Pablo Martinez Arag&#243;n>Los pipelines que se están utilizando
+para la parte de acción de la tabris</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/572-1
+00:43:04.760 --> 00:43:06.503
+<v Pablo Martinez Arag&#243;n>están disponibles en el de box.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/575-0
+00:43:07.263 --> 00:43:07.823
+<v Juan Carlos Basurto Davila>sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/579-0
+00:43:07.463 --> 00:43:13.674
+<v Pablo Martinez Arag&#243;n>De Core, vale, a esos se se pueden.
+¿Tú has pedido a alta de Miguel de Jose y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/579-1
+00:43:13.674 --> 00:43:16.063
+<v Pablo Martinez Arag&#243;n>más gente del equipo de Botín?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/576-0
+00:43:16.543 --> 00:43:18.503
+<v Juan Carlos Basurto Davila>Sí, ya está.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/582-0
+00:43:19.103 --> 00:43:22.328
+<v Pablo Martinez Arag&#243;n>Vale, entonces vale,
+se le puede meter el grupo de seguridad</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/582-1
+00:43:22.328 --> 00:43:26.347
+<v Pablo Martinez Arag&#243;n>de desarrolladores y ya te vendría acceso
+directamente a los propios, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/582-2
+00:43:26.347 --> 00:43:26.823
+<v Pablo Martinez Arag&#243;n>entonces.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/585-0
+00:43:28.143 --> 00:43:32.435
+<v Pablo Martinez Arag&#243;n>Lo digo porque en las fases de migración,
+el que estamos vuestras,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/585-1
+00:43:32.435 --> 00:43:37.432
+<v Pablo Martinez Arag&#243;n>vale que estamos esto nota brix, vale,
+en este caso vuestros copes nota brix,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/585-2
+00:43:37.432 --> 00:43:40.571
+<v Pablo Martinez Arag&#243;n>entiendo.
+Entonces aquí entiendo que queréis los</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/585-3
+00:43:40.571 --> 00:43:43.903
+<v Pablo Martinez Arag&#243;n>pailines data brix,
+es también no la parte de Asis.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/587-0
+00:43:46.703 --> 00:43:48.183
+<v Miguel Traspuesto>No exactamente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/586-0
+00:43:47.103 --> 00:43:47.423
+<v Juan Carlos Basurto Davila>And.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/588-0
+00:43:48.783 --> 00:43:49.343
+<v Juan Carlos Basurto Davila>Mm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/589-0
+00:43:49.343 --> 00:43:53.103
+<v Miguel Traspuesto>Una cosa es, o sea, en esta fase de ahora.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/590-0
+00:43:54.063 --> 00:44:00.933
+<v Miguel Traspuesto>Nosotros estamos interesados en saber el
+estado actual de vuestra plataforma de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/590-1
+00:44:00.933 --> 00:44:02.823
+<v Miguel Traspuesto>datos actual completo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/593-0
+00:44:03.783 --> 00:44:09.595
+<v Miguel Traspuesto>independientemente de si luego dentro de
+lo que es dentro de cuatro semanas o</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/591-0
+00:44:05.503 --> 00:44:06.063
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/593-1
+00:44:09.595 --> 00:44:15.630
+<v Miguel Traspuesto>cinco ya empezamos a mirarlo de lata brix
+eso es la parte de implementación pero</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/593-2
+00:44:15.630 --> 00:44:21.367
+<v Miguel Traspuesto>nosotros ahora Estamos interesados en
+todo lo que tenéis dentro de un par de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/592-0
+00:44:20.063 --> 00:44:20.583
+<v Pablo Martinez Arag&#243;n>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/593-3
+00:44:21.367 --> 00:44:22.783
+<v Miguel Traspuesto>semanas diseñaremos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/594-0
+00:44:23.423 --> 00:44:27.263
+<v Miguel Traspuesto>Desde nuestro punto de vista,
+todo lo que necesitáis tener.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/598-0
+00:44:28.383 --> 00:44:34.263
+<v Miguel Traspuesto>Y después de eso, en una primera fase,
+nos centraremos en migrar esa parte de</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/598-1
+00:44:34.263 --> 00:44:40.370
+<v Miguel Traspuesto>DataBrix, pero es necesario o nos vamos,
+nos vendrá muy bien el hecho de que nos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/598-2
+00:44:40.370 --> 00:44:44.743
+<v Miguel Traspuesto>contéis lo máximo posible de vuestra
+plataforma de datos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/597-0
+00:44:45.663 --> 00:44:46.063
+<v Pablo Martinez Arag&#243;n>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/600-0
+00:44:45.983 --> 00:44:48.836
+<v Miguel Traspuesto>Vale,
+porque así en fases venideras y en</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/600-1
+00:44:48.836 --> 00:44:54.055
+<v Miguel Traspuesto>proyectos venideros la información ya la
+tenemos. El diseño ya está hecho,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/600-2
+00:44:54.055 --> 00:44:58.299
+<v Miguel Traspuesto>ya está pensado cómo se van a hacer las
+cosas. Por lo tanto,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/599-0
+00:44:57.423 --> 00:44:57.743
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/600-3
+00:44:58.299 --> 00:45:02.822
+<v Miguel Traspuesto>van a ser más sencillas,
+aunque sí que estás en lo cierto de que</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/600-4
+00:45:02.822 --> 00:45:04.423
+<v Miguel Traspuesto>ahora cuando llegue la.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/601-0
+00:45:05.263 --> 00:45:08.807
+<v Miguel Traspuesto>La parte de implementación,
+la parte de data se va a centrar</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/601-1
+00:45:08.807 --> 00:45:10.143
+<v Miguel Traspuesto>solamente en DataBrics.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/604-0
+00:45:12.303 --> 00:45:17.296
+<v Miguel Traspuesto>Y traducido a tu pregunta concreta,
+si estamos interesados también en esa,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/602-0
+00:45:14.943 --> 00:45:15.383
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/604-1
+00:45:17.296 --> 00:45:21.623
+<v Miguel Traspuesto>en ese otro código correcto,
+porque estamos interesados en todo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/603-0
+00:45:19.983 --> 00:45:20.663
+<v Pablo Martinez Arag&#243;n>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/605-0
+00:45:23.023 --> 00:45:25.623
+<v Miguel Traspuesto>En todo lo que no quieres hacer eso,
+claro, allá.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/607-0
+00:45:28.303 --> 00:45:34.983
+<v Pablo Martinez Arag&#243;n>Vale, pues en principio, a ver,
+los proyectos de la parte de apuestas</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/607-1
+00:45:34.983 --> 00:45:42.427
+<v Pablo Martinez Arag&#243;n>siendo sí se pueden exportar y darlos el
+acceso directamente al código. Vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/606-0
+00:45:35.503 --> 00:45:35.943
+<v Miguel Traspuesto>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/607-2
+00:45:42.427 --> 00:45:47.103
+<v Pablo Martinez Arag&#243;n>los paquetes, eso no es problema, vale,
+y luego.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/608-0
+00:45:47.263 --> 00:45:51.663
+<v Pablo Martinez Arag&#243;n>De la parte de analítica se puede hacer
+una.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-0
+00:45:54.703 --> 00:45:58.764
+<v Pablo Martinez Arag&#243;n>Varias formas o daros un acceso a un
+entorno de desarrollo para que me deis un</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-1
+00:45:58.764 --> 00:46:02.106
+<v Pablo Martinez Arag&#243;n>poco la analítica sin datos,
+obviamente vacío, cascón, cascarón,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-2
+00:46:02.106 --> 00:46:04.934
+<v Pablo Martinez Arag&#243;n>básicamente.
+Os exporto básicamente lo que es el Jason</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-3
+00:46:04.934 --> 00:46:08.224
+<v Pablo Martinez Arag&#243;n>de definición. Bueno,
+ahí que se llama la definición del propio</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-4
+00:46:08.224 --> 00:46:10.641
+<v Pablo Martinez Arag&#243;n>cubo analítico.
+Ahí tenéis toda la definición,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/609-5
+00:46:10.641 --> 00:46:13.623
+<v Pablo Martinez Arag&#243;n>si se puede coger y exportar a otros
+sitios, básicamente.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/610-0
+00:46:14.383 --> 00:46:18.423
+<v Pablo Martinez Arag&#243;n>Si tenéis algún tipo, sabéis estos,
+entonces como queráis, eso me decís.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/611-0
+00:46:18.703 --> 00:46:22.306
+<v Miguel Traspuesto>Personalmente,
+si nos das acceso a las 2:00 cosas, mejor.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/611-1
+00:46:22.306 --> 00:46:25.039
+<v Miguel Traspuesto>Siempre prefiero, si se puede,
+lógicamente,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/611-2
+00:46:25.039 --> 00:46:29.263
+<v Miguel Traspuesto>si se siempre prefiero tener información
+por exceso que por deceso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/612-0
+00:46:30.703 --> 00:46:34.887
+<v Pablo Martinez Arag&#243;n>Vale, bueno,
+pues entonces aparte de los proyectos se</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/612-1
+00:46:34.887 --> 00:46:41.318
+<v Pablo Martinez Arag&#243;n>puede, a ver, la puedo pasar. Vale, Juan,
+¿tú te acuerdas si Miguel iba a hacer un</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/612-2
+00:46:41.318 --> 00:46:43.023
+<v Pablo Martinez Arag&#243;n>área para el proyecto?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/613-0
+00:46:44.543 --> 00:46:48.183
+<v Pablo Martinez Arag&#243;n>Y luego lo hago Bernal, esto Juan, vamos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/617-0
+00:46:48.943 --> 00:46:51.823
+<v Juan Carlos Basurto Davila>Sí, Miguel Angel iba a ser, sí va a ser.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/614-0
+00:46:49.823 --> 00:46:50.223
+<v Miguel Traspuesto>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/616-0
+00:46:50.863 --> 00:46:52.103
+<v Pablo Martinez Arag&#243;n>Sí, de la calle, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/615-0
+00:46:51.423 --> 00:46:51.743
+<v Miguel Traspuesto>Hello.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/618-0
+00:46:53.423 --> 00:46:58.183
+<v Juan Carlos Basurto Davila>Para no,
+yo creo que quedamos en que para empezar.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/621-0
+00:46:59.263 --> 00:47:03.971
+<v Juan Carlos Basurto Davila>Para y van a tener o van a tener o tienen
+ya usuarios de Codere,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/621-1
+00:47:03.971 --> 00:47:09.621
+<v Juan Carlos Basurto Davila>entonces en principio con usuarios de
+Codere ya pueden acceder directamente a</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/621-2
+00:47:09.621 --> 00:47:09.983
+<v Juan Carlos Basurto Davila>todo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/629-0
+00:47:10.303 --> 00:47:13.533
+<v Pablo Martinez Arag&#243;n>Sí,
+pero al final hablamos de la parte de box</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/629-1
+00:47:13.533 --> 00:47:18.026
+<v Pablo Martinez Arag&#243;n>es la de la de BI ahí se le puede acceso
+al código. Pero vamos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/629-2
+00:47:18.026 --> 00:47:23.152
+<v Pablo Martinez Arag&#243;n>que eso es bajarse de la solución.
+Lo digo por eso hoy también de propio</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/628-0
+00:47:22.543 --> 00:47:23.023
+<v Juan Carlos Basurto Davila>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/629-3
+00:47:23.152 --> 00:47:27.576
+<v Pablo Martinez Arag&#243;n>dentro del proyecto,
+vale que iba a quedar un team sexto de la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/629-4
+00:47:27.576 --> 00:47:29.823
+<v Pablo Martinez Arag&#243;n>Ángel, meter ahí básicamente la.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/630-0
+00:47:29.903 --> 00:47:30.823
+<v Pablo Martinez Arag&#243;n>No aprietas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/633-0
+00:47:31.903 --> 00:47:33.423
+<v Juan Carlos Basurto Davila>De hecho, ya he creado el Teams.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/634-0
+00:47:34.703 --> 00:47:35.783
+<v Pablo Martinez Arag&#243;n>Sí, lo tienes.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/640-0
+00:47:35.663 --> 00:47:39.149
+<v Juan Carlos Basurto Davila>Sí, ya creo,
+espérate que te tengo que agregar también</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/640-1
+00:47:39.149 --> 00:47:43.143
+<v Juan Carlos Basurto Davila>a ti. Aquí está apuestas deportivas,
+justo lo creí y acabo de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/639-0
+00:47:43.343 --> 00:47:44.023
+<v Pablo Martinez Arag&#243;n>But...</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/645-0
+00:47:52.863 --> 00:47:54.263
+<v Juan Carlos Basurto Davila>Ya estamos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/646-0
+00:47:54.543 --> 00:47:55.183
+<v Pablo Martinez Arag&#243;n>Mario.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/647-0
+00:47:55.223 --> 00:47:56.143
+<v Juan Carlos Basurto Davila>Se supone.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/650-0
+00:47:57.903 --> 00:47:58.903
+<v Juan Carlos Basurto Davila>Thus.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/652-0
+00:48:00.663 --> 00:48:06.543
+<v Juan Carlos Basurto Davila>Al menos los que estamos aquí debería
+también este agregar a Miguel Angel.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/658-0
+00:48:11.183 --> 00:48:16.418
+<v Juan Carlos Basurto Davila>Todavía están, o sea,
+ya los usuarios de José Antonio,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/655-0
+00:48:12.863 --> 00:48:13.423
+<v Pablo Martinez Arag&#243;n>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/658-1
+00:48:16.418 --> 00:48:24.223
+<v Juan Carlos Basurto Davila>de Miguel y de Ángel que están aquí en la
+llamada, ya están creados y aquí están.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/661-0
+00:48:26.703 --> 00:48:30.679
+<v Juan Carlos Basurto Davila>Están incluidos entonces aquí en
+principio de la documentación ya está</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/661-1
+00:48:30.679 --> 00:48:32.023
+<v Juan Carlos Basurto Davila>esta carpeta compartida.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/664-0
+00:48:33.503 --> 00:48:34.863
+<v Juan Carlos Basurto Davila>De documentación.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/665-0
+00:48:36.543 --> 00:48:37.583
+<v Juan Carlos Basurto Davila>Y aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/666-0
+00:48:38.823 --> 00:48:39.783
+<v Juan Carlos Basurto Davila>¿Y qué pasa?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/667-0
+00:48:46.463 --> 00:48:48.503
+<v Juan Carlos Basurto Davila>Ah, que esto es jolín, que menso.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/672-0
+00:48:49.983 --> 00:48:54.893
+<v Juan Carlos Basurto Davila>Levantamiento de información y aquí están
+estos 2 archivos que tenemos que ir</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/672-1
+00:48:54.893 --> 00:48:59.111
+<v Juan Carlos Basurto Davila>llenándolos. Aquí Pablo,
+lamentablemente aquí quien más contexto y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/672-2
+00:48:59.111 --> 00:49:03.392
+<v Juan Carlos Basurto Davila>conocimiento tienes es tú,
+eres tú y la otra persona que también lo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/672-3
+00:49:03.392 --> 00:49:07.673
+<v Juan Carlos Basurto Davila>tiene es Juan Carlos Tejada,
+pero yo imagino que Juan Carlos Tejada</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/672-4
+00:49:07.673 --> 00:49:08.743
+<v Juan Carlos Basurto Davila>está a tope, ¿no?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/673-0
+00:49:09.183 --> 00:49:10.423
+<v Juan Carlos Basurto Davila>Con cuestiones.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/679-0
+00:49:12.983 --> 00:49:16.829
+<v Juan Carlos Basurto Davila>Como para ir viéndolo,
+ir llenándolo de a poco. Ahora estábamos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/674-0
+00:49:13.103 --> 00:49:13.663
+<v Pablo Martinez Arag&#243;n>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/679-1
+00:49:16.829 --> 00:49:19.965
+<v Juan Carlos Basurto Davila>por ejemplo,
+viendo que hay cosas que están del lado</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/679-2
+00:49:19.965 --> 00:49:23.633
+<v Juan Carlos Basurto Davila>de ciberseguridad,
+otras que puedo yo contestar, por ejemplo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/679-3
+00:49:23.633 --> 00:49:27.243
+<v Juan Carlos Basurto Davila>del área funcional,
+pero hay otros que son más específicos y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/679-4
+00:49:27.243 --> 00:49:31.503
+<v Juan Carlos Basurto Davila>técnicos que el conocimiento de los
+tienes o tubos o tejadas, entonces.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/686-0
+00:49:33.823 --> 00:49:36.844
+<v Pablo Martinez Arag&#243;n>Una pregunta,
+en esta este podemos saber quiénes tienen</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/686-1
+00:49:36.844 --> 00:49:39.866
+<v Pablo Martinez Arag&#243;n>contesta, qué trabajo, qué cosas,
+porque es muy amplio.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/686-2
+00:49:39.866 --> 00:49:44.020
+<v Pablo Martinez Arag&#243;n>Le puedo poner quién quién tiene que
+quién tiene que ver aquí, porque a ver,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/682-0
+00:49:40.783 --> 00:49:43.543
+<v Miguel Traspuesto>Sí, o sea, en este espera.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/686-3
+00:49:44.020 --> 00:49:45.423
+<v Pablo Martinez Arag&#243;n>a ver aquí a la izquierda.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/695-0
+00:49:44.383 --> 00:49:49.167
+<v Miguel Traspuesto>En espero, en el otro,
+en el otro es el si se le enseña Juan</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/683-0
+00:49:44.463 --> 00:49:44.863
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/695-1
+00:49:49.167 --> 00:49:54.186
+<v Miguel Traspuesto>Pablo, porfa, hay 2 pestañas,
+una de ellas es descripción de la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/695-2
+00:49:54.186 --> 00:50:00.303
+<v Miguel Traspuesto>documentación que nos va a venir bien y
+el otro es box es en la otra pestaña.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/692-0
+00:49:56.263 --> 00:49:56.743
+<v Juan Carlos Basurto Davila>I still.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/697-0
+00:50:02.703 --> 00:50:08.028
+<v Miguel Traspuesto>¿Tienes ahí cada una de las áreas de las
+preguntas que hay en el de el otro Excel</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/697-1
+00:50:08.028 --> 00:50:13.158
+<v Miguel Traspuesto>y qué persona queréis asignar a ese área,
+entonces estrictamente estrictamente</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/696-0
+00:50:10.943 --> 00:50:11.423
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/697-2
+00:50:13.158 --> 00:50:13.743
+<v Miguel Traspuesto>hablando?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/698-0
+00:50:15.023 --> 00:50:15.103
+<v Miguel Traspuesto>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/701-0
+00:50:16.863 --> 00:50:20.736
+<v Miguel Traspuesto>Cada bloque de preguntas de cada área,
+lo que debería de responder o debería ser</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/701-1
+00:50:20.736 --> 00:50:22.983
+<v Miguel Traspuesto>responsable la persona que está aquí
+descrita.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/702-0
+00:50:23.983 --> 00:50:26.914
+<v Miguel Traspuesto>Entiendo que no será el mismo la persona
+de negocio,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/702-1
+00:50:26.914 --> 00:50:30.951
+<v Miguel Traspuesto>que entiendo que en este caso va a caer
+más Juan Pablo que sobre la DBI,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/702-2
+00:50:30.951 --> 00:50:33.883
+<v Miguel Traspuesto>por ejemplo,
+o sobre la infraestructura no tiene por</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/702-3
+00:50:33.883 --> 00:50:34.823
+<v Miguel Traspuesto>qué ser el mismo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/703-0
+00:50:37.223 --> 00:50:40.623
+<v Miguel Traspuesto>Que a veces lo ha pasado,
+no puede serlo también.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/704-0
+00:50:41.623 --> 00:50:44.823
+<v Juan Carlos Basurto Davila>Juan Carlos, por si acaso, no Juan Pablo,
+mi nombre es monárquico.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/705-0
+00:50:46.703 --> 00:50:46.863
+<v Juan Carlos Basurto Davila>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/707-0
+00:50:47.583 --> 00:50:51.063
+<v Pablo Martinez Arag&#243;n>Bueno, y Paula también es esto, papista.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/706-0
+00:50:48.303 --> 00:50:50.383
+<v Miguel Traspuesto>Ay, hostia, perdón, perdón.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/710-0
+00:50:50.783 --> 00:50:56.863
+<v Juan Carlos Basurto Davila>Bueno, Juan Pablo es más santo de yo.
+Juan Pablo tercero tendría que ser.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/708-0
+00:50:53.983 --> 00:50:55.023
+<v Miguel Traspuesto>Perdón, perdón.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/709-0
+00:50:54.543 --> 00:50:56.623
+<v Pablo Martinez Arag&#243;n>Pa pizza.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/711-0
+00:50:59.423 --> 00:51:02.088
+<v Juan Carlos Basurto Davila>Vale,
+a ver entonces aquí cómo nos dividimos,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/711-1
+00:51:02.088 --> 00:51:04.463
+<v Juan Carlos Basurto Davila>seguridad, cumplimiento, ya sabemos aquí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/713-0
+00:51:05.423 --> 00:51:06.783
+<v Juan Carlos Basurto Davila>¿Quién le va a caer esto?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/712-0
+00:51:06.063 --> 00:51:06.303
+<v Pablo Martinez Arag&#243;n>Hmm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/714-0
+00:51:08.063 --> 00:51:12.183
+<v Juan Carlos Basurto Davila>Esto en principio no lo miren,
+pero Sergio, te voy a poner a ti.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/715-0
+00:51:14.383 --> 00:51:14.743
+<v Sergio A. Rodriguez Martin>Sing up.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/716-0
+00:51:16.703 --> 00:51:20.063
+<v Juan Carlos Basurto Davila>Y si no les molesta,
+voy a ponerle también Enrique.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/717-0
+00:51:21.423 --> 00:51:21.943
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/718-0
+00:51:22.823 --> 00:51:27.103
+<v Juan Carlos Basurto Davila>La parte arquitectura, Pablo, Pablo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/722-0
+00:51:29.463 --> 00:51:34.730
+<v Juan Carlos Basurto Davila>En la situación, claro, la si,
+veía análisis que aquí. Bueno,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/722-1
+00:51:34.730 --> 00:51:41.103
+<v Juan Carlos Basurto Davila>voy a voy a hacer esto más fácil. Pablo,
+Pablo, Pablo, Pablo, no es broma.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/721-0
+00:51:40.783 --> 00:51:42.223
+<v Pablo Martinez Arag&#243;n>Pablo Pablo Pablo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/724-0
+00:51:42.783 --> 00:51:48.264
+<v Juan Carlos Basurto Davila>Pablo siempre está ahí presente.
+Yo me puedo encargar de responder esto,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/723-0
+00:51:44.463 --> 00:51:44.503
+<v Pablo Martinez Arag&#243;n>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/724-1
+00:51:48.264 --> 00:51:54.046
+<v Juan Carlos Basurto Davila>esta parte funcional que igual adivinen
+con quién voy a tener que hablar con</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/724-2
+00:51:54.046 --> 00:51:59.753
+<v Juan Carlos Basurto Davila>Pablo, la parte de Vox infraestructura.
+De hecho, esto cae más sobre Infra,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/724-3
+00:51:59.753 --> 00:52:03.583
+<v Juan Carlos Basurto Davila>obviamente,
+pero voy a pedirle a Ignacio entonces.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/725-0
+00:52:03.983 --> 00:52:05.823
+<v Juan Carlos Basurto Davila>Que persiga su.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/726-0
+00:52:05.343 --> 00:52:07.103
+<v Ignacio Varcaro>Vale, perfecto.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/727-0
+00:52:08.623 --> 00:52:11.263
+<v Juan Carlos Basurto Davila>¿Y otros, otros qué es?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/734-0
+00:52:14.703 --> 00:52:19.949
+<v Miguel Traspuesto>Si hay alguna otra persona,
+si el equipo es muy grande,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/728-0
+00:52:18.463 --> 00:52:18.863
+<v Juan Carlos Basurto Davila>Good.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/734-1
+00:52:19.949 --> 00:52:25.758
+<v Miguel Traspuesto>como es vuestro caso,
+pues otras personas que se puedan meter</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/734-2
+00:52:25.758 --> 00:52:28.663
+<v Miguel Traspuesto>de diferentes áreas o parte de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/733-0
+00:52:26.583 --> 00:52:27.103
+<v Juan Carlos Basurto Davila>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/735-0
+00:52:30.143 --> 00:52:31.383
+<v Miguel Traspuesto>Por ejemplo, de.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/740-0
+00:52:34.063 --> 00:52:39.897
+<v Miguel Traspuesto>de financiero, por ejemplo,
+o alguien que sea específico de gobierno</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/740-1
+00:52:39.897 --> 00:52:40.743
+<v Miguel Traspuesto>del dato o</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/744-0
+00:52:41.823 --> 00:52:45.359
+<v Miguel Traspuesto>O alguien que sea, no seguridad,
+ya hay un bloque,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/744-1
+00:52:45.359 --> 00:52:48.479
+<v Miguel Traspuesto>pero algún otro bloque no identificado
+aquí,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/744-2
+00:52:48.479 --> 00:52:53.609
+<v Miguel Traspuesto>que vosotros sí tengáis identificado y
+tal vez tiene sentido que nosotros</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/744-3
+00:52:53.609 --> 00:52:56.383
+<v Miguel Traspuesto>redirijamos las preguntas a ese alguien.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/741-0
+00:52:54.223 --> 00:52:54.703
+<v Juan Carlos Basurto Davila>Bueno.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/747-0
+00:52:57.183 --> 00:53:01.443
+<v Juan Carlos Basurto Davila>Bueno,
+entonces de momento a quien le cae este</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/747-1
+00:53:01.443 --> 00:53:08.514
+<v Juan Carlos Basurto Davila>guante, como decimos nosotros, es a mí,
+y voy pensando a que otros más, vale,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/745-0
+00:53:05.103 --> 00:53:05.463
+<v Miguel Traspuesto>Un.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/746-0
+00:53:07.183 --> 00:53:07.503
+<v Miguel Traspuesto>Bye.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/749-0
+00:53:07.823 --> 00:53:10.960
+<v Ignacio Varcaro>Juan Carlos,
+sin querés ponerme a mí en lo funcional y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/747-2
+00:53:08.514 --> 00:53:09.783
+<v Juan Carlos Basurto Davila>y digo que sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/749-1
+00:53:10.960 --> 00:53:13.983
+<v Ignacio Varcaro>en otros también ni te hago de backup,
+así te ayudo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/748-0
+00:53:13.343 --> 00:53:14.223
+<v Juan Carlos Basurto Davila>Vale, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/750-0
+00:53:17.623 --> 00:53:18.063
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/751-0
+00:53:19.103 --> 00:53:20.023
+<v Juan Carlos Basurto Davila>Sí, gracias.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/752-0
+00:53:20.063 --> 00:53:21.783
+<v Ignacio Varcaro>Estamos juntos y ya está.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/753-0
+00:53:22.223 --> 00:53:22.863
+<v Juan Carlos Basurto Davila>Muy bien.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/756-0
+00:53:24.223 --> 00:53:29.451
+<v Miguel Traspuesto>Y si os es más cómodo una cosa si os es
+más cómodo eh en vez de hacerlo en</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/756-1
+00:53:29.451 --> 00:53:35.097
+<v Miguel Traspuesto>offline responder las preguntas etcétera
+etcétera si os es más cómodo prepararos</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/756-2
+00:53:35.097 --> 00:53:40.464
+<v Miguel Traspuesto>un poco así la la idea de por dónde van a
+ir los tiros y hacemos una reunión</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/756-3
+00:53:40.464 --> 00:53:43.183
+<v Miguel Traspuesto>hablamos y nos vais contando y luego ya</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/757-0
+00:53:43.263 --> 00:53:45.063
+<v Miguel Traspuesto>A modo conversación.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/761-0
+00:53:45.903 --> 00:53:48.943
+<v Miguel Traspuesto>Que vayan saliendo los temas también vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/760-0
+00:53:48.383 --> 00:53:48.863
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/764-0
+00:53:50.143 --> 00:53:53.699
+<v Juan Carlos Basurto Davila>Muy bien, ¿cuándo podríamos reunirnos?
+Ya estamos sobre el tiempo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/764-1
+00:53:53.699 --> 00:53:57.733
+<v Juan Carlos Basurto Davila>pero cuándo podríamos reunirnos la
+próxima vez para continuar viendo esto y</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/764-2
+00:53:57.733 --> 00:54:01.183
+<v Juan Carlos Basurto Davila>esperando que ya podamos ir avanzando.
+¿Sabía bien el miércoles?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/770-0
+00:54:02.223 --> 00:54:05.239
+<v Juan Carlos Basurto Davila>Jueves, miércoles, miércoles,
+1 hora también,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/765-0
+00:54:03.703 --> 00:54:04.463
+<v Miguel Traspuesto>Miércoles.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/770-1
+00:54:05.239 --> 00:54:10.223
+<v Juan Carlos Basurto Davila>porque me imagino que pueden haber muchas
+preguntas de diferente índole. y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/766-0
+00:54:05.663 --> 00:54:05.983
+<v Miguel Traspuesto>And.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/769-0
+00:54:09.743 --> 00:54:10.823
+<v Miguel Traspuesto>Correcto, sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/773-0
+00:54:12.463 --> 00:54:18.063
+<v Miguel Traspuesto>Miércoles por mi parte,
+alrededor de las 12:00 es bien 11:30,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/773-1
+00:54:18.063 --> 00:54:23.303
+<v Miguel Traspuesto>de 12:30 a 12:30 o de 12 a una, de 2 a 3,
+de 2:30 a 3:30.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/771-0
+00:54:20.623 --> 00:54:21.103
+<v Juan Carlos Basurto Davila>Right.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/772-0
+00:54:20.783 --> 00:54:21.103
+<v Ignacio Varcaro>Yeah.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/774-0
+00:54:25.343 --> 00:54:26.303
+<v Miguel Traspuesto>Por mí es bien.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/777-0
+00:54:25.343 --> 00:54:30.507
+<v Juan Carlos Basurto Davila>Te voy a Te voy a lo único que te voy a
+decir, este Miguel, es lo siento mucho,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/777-1
+00:54:30.507 --> 00:54:35.800
+<v Juan Carlos Basurto Davila>pero va a depender un poquito también de
+nosotros de cómo estamos nosotros con el</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/775-0
+00:54:35.023 --> 00:54:36.223
+<v Miguel Traspuesto>sí, 2.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/777-2
+00:54:35.800 --> 00:54:40.383
+<v Juan Carlos Basurto Davila>tiempo que estamos más ocupados que Papá
+Noel en la vida. Entonces sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/779-0
+00:54:38.703 --> 00:54:42.981
+<v Miguel Traspuesto>Correcto,
+lo que te quiero decir es que yo tengo,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/776-0
+00:54:39.903 --> 00:54:40.143
+<v Ignacio Varcaro>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/779-1
+00:54:42.981 --> 00:54:47.943
+<v Miguel Traspuesto>voy sobrado despacio al final lo que
+vosotros necesitéis.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/778-0
+00:54:46.383 --> 00:54:49.583
+<v Juan Carlos Basurto Davila>Que envidia que te tengo,
+que envidia que te tengo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/781-0
+00:54:51.183 --> 00:54:54.014
+<v Miguel Traspuesto>Hay días que no, hoy, por ejemplo,
+no iba tan sobrado,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/780-0
+00:54:51.263 --> 00:54:52.223
+<v Juan Carlos Basurto Davila>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/781-1
+00:54:54.014 --> 00:54:56.743
+<v Miguel Traspuesto>pero el miércoles de momento no se me ha
+complicado.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/782-0
+00:54:57.103 --> 00:54:57.743
+<v Juan Carlos Basurto Davila>Mad.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/783-0
+00:55:00.063 --> 00:55:07.863
+<v Juan Carlos Basurto Davila>Les cae bien de 3 a cuatro, no,
+pero igual Sergio Enrique el miércoles.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/785-0
+00:55:09.903 --> 00:55:11.983
+<v Enrique Guijarro Estival>Diría que el miércoles 3 a cuatro no
+tenemos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/784-0
+00:55:10.183 --> 00:55:11.583
+<v Sergio A. Rodriguez Martin>Miércoles de 3 a cuatro.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/786-0
+00:55:13.903 --> 00:55:14.303
+<v Sergio A. Rodriguez Martin>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/787-0
+00:55:15.263 --> 00:55:16.023
+<v Sergio A. Rodriguez Martin>Justo.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/789-0
+00:55:17.183 --> 00:55:21.911
+<v Juan Carlos Basurto Davila>Pero yo creo que, o sea,
+no es por decir que lo que ustedes es</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/789-1
+00:55:21.911 --> 00:55:27.090
+<v Juan Carlos Basurto Davila>fácil, pero creo que es más llevadero,
+no de las preguntas. Y si no,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/788-0
+00:55:26.783 --> 00:55:27.023
+<v Ignacio Varcaro>No.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/789-2
+00:55:27.090 --> 00:55:31.142
+<v Juan Carlos Basurto Davila>pues me dicen,
+me dicen si es que hay algo y yo actúo</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/789-3
+00:55:31.142 --> 00:55:31.743
+<v Juan Carlos Basurto Davila>como su.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/790-0
+00:55:33.503 --> 00:55:35.823
+<v Juan Carlos Basurto Davila>¿Como su mensaje, vale?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/792-0
+00:55:35.823 --> 00:55:39.595
+<v Enrique Guijarro Estival>Sobre nuestro lado de disponibilidad
+miércoles y jueves más complicado esta</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/791-0
+00:55:39.583 --> 00:55:40.063
+<v Juan Carlos Basurto Davila>Vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/792-1
+00:55:39.595 --> 00:55:39.943
+<v Enrique Guijarro Estival>semana.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/799-0
+00:55:40.903 --> 00:55:44.094
+<v Juan Carlos Basurto Davila>Bueno,
+pero no se preocupen que nosotros igual</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/793-0
+00:55:43.263 --> 00:55:43.663
+<v Enrique Guijarro Estival>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/799-1
+00:55:44.094 --> 00:55:47.692
+<v Juan Carlos Basurto Davila>me coordino con ustedes para extender las
+preguntas.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/799-2
+00:55:47.692 --> 00:55:51.563
+<v Juan Carlos Basurto Davila>Si pueden aquí dentro del Excel,
+tienen alguna pregunta,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/794-0
+00:55:48.623 --> 00:55:49.023
+<v Enrique Guijarro Estival>Bueno.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/799-3
+00:55:51.563 --> 00:55:55.093
+<v Juan Carlos Basurto Davila>también podrían ponerlo como nota, porfa,
+una nota,</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/799-4
+00:55:55.093 --> 00:55:59.303
+<v Juan Carlos Basurto Davila>ahí si es que tienen alguna pregunta y
+ahí la le vamos, vale.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/795-0
+00:55:55.743 --> 00:55:56.103
+<v Enrique Guijarro Estival>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/796-0
+00:55:57.423 --> 00:55:57.703
+<v Enrique Guijarro Estival>Sí.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/798-0
+00:55:58.703 --> 00:56:01.143
+<v Enrique Guijarro Estival>Sí,
+le echamos un vistazo a todo y lo vemos.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/804-0
+00:56:01.183 --> 00:56:03.757
+<v Juan Carlos Basurto Davila>Vale,
+ya me está llamando hasta así en la</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/804-1
+00:56:03.757 --> 00:56:07.740
+<v Juan Carlos Basurto Davila>próxima reunión. Bueno,
+los tengo que dejar porque ya tengo otra</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/800-0
+00:56:04.143 --> 00:56:04.303
+<v Enrique Guijarro Estival>Y.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/801-0
+00:56:06.943 --> 00:56:07.423
+<v Ignacio Varcaro>What?</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/802-0
+00:56:07.543 --> 00:56:07.903
+<v Enrique Guijarro Estival>Mhm.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/804-2
+00:56:07.740 --> 00:56:10.743
+<v Juan Carlos Basurto Davila>reunión ahorita. Entonces, vale,
+muchas gracias.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/803-0
+00:56:08.223 --> 00:56:09.263
+<v Miguel Traspuesto>Either problem.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/805-0
+00:56:11.343 --> 00:56:12.983
+<v Miguel Traspuesto>A vosotros, a vosotros.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/816-0
+00:56:11.583 --> 00:56:16.623
+<v Jose Antonio PILARTES>Bueno, a vosotros, bueno, luego.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/817-0
+00:56:12.783 --> 00:56:16.303
+<v Miguel Traspuesto>Buen día, venga, chao, chao, chao.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/812-0
+00:56:13.343 --> 00:56:15.383
+<v Sergio A. Rodriguez Martin>Hasta luego, buen día, chao.</v>
+
+bd21905a-0b51-4e18-b670-0797c2acf58a/811-0
+00:56:14.023 --> 00:56:14.623
+<v Pablo Martinez Arag&#243;n>Hasta luego.</v>

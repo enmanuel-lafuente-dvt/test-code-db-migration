@@ -1,0 +1,121 @@
+
+trigger: none
+
+pr:
+  branches:
+    include:
+      - development
+      - production
+      - sandbox
+
+jobs:
+  - job: print_pr_description
+    displayName: 'Obtener descripción del PR'
+    pool:
+      vmImage: 'ubuntu-latest'
+
+    steps:
+      - checkout: self
+        persistCredentials: true
+
+      - script: |
+          echo "Verificando acceso al PR..."
+          ORG="codereAA"
+          REPO=$BUILD_REPOSITORY_ID
+          PROJECT="Data%20Core"
+          BASE_URL="https://dev.azure.com/$ORG/$PROJECT/_apis/git/repositories/$REPO"
+          echo "BASE_URL: $BASE_URL" 
+                    
+          # Llamada a la API para obtener la descripción del PR
+          API_URL="${SYSTEM_COLLECTIONURI}${PROJECT}/_apis/git/pullrequests/${SYSTEM_PULLREQUEST_PULLREQUESTID}?api-version=7.1-preview.1"
+          echo "API_URL: $API_URL"
+          RESPONSE=$(curl -s -H "Authorization: Bearer $SYSTEM_ACCESSTOKEN" \
+                          -H "Content-Type: application/json" \
+                          "$API_URL")
+ 
+          # Extraer y normalizar la descripción
+          DESCRIPTION=$(echo "$RESPONSE" | jq -r '.description' | tr -d '\r')
+          echo "Descripción normalizada del PR:"
+          echo "$DESCRIPTION"
+          # Buscar líneas con checkboxes marcados y equipo válido
+          EQUIPO_LINES=$(echo "$DESCRIPTION" | grep -Ei '^\s*-\s*\[\s*[xX]\s*\]\s*(PRODUCTO_RETAIL_EMEA|PRODUCTO_RETAIL_LATAM|CLIENTE_RETAIL_EMEA|CLIENTE_RETAIL_LATAM|PRODUCTO_ONLINE|CORPORATIVO|OTRO)')
+
+          echo "Líneas encontradas con checkboxes marcados:"
+          echo "$EQUIPO_LINES"
+
+          NUM_SELECCIONADOS=$(echo "$EQUIPO_LINES" | grep -c '.')
+
+          echo "Selecciones detectadas: $NUM_SELECCIONADOS"
+
+          if [ "$NUM_SELECCIONADOS" -eq 0 ]; then
+            echo "Error: No has seleccionado ningún equipo responsable."
+            exit 1
+          elif [ "$NUM_SELECCIONADOS" -gt 1 ]; then
+            echo "Error: Has seleccionado más de un equipo responsable. Solo se permite uno."
+            exit 1
+          else
+            echo "Validación correcta: se ha marcado un único equipo."
+          fi
+          echo "-------------------"
+          echo "Validando campo JIRA ID..."
+          
+          # Buscar sección JIRA ID y comprobar que tenga una URL de Jira
+          JIRA_URL=$(echo "$DESCRIPTION" | grep -Eo 'https://[a-zA-Z0-9._-]+\.atlassian\.net/browse/[A-Za-z0-9]+-[0-9]+')
+          
+          if [ -z "$JIRA_URL" ]; then
+            echo "Error: No se ha encontrado una URL de Jira en el campo '## JIRA ID (Obligatorio)'."
+            exit 1
+          else
+            echo "Validación correcta: Jira URL detectada -> $JIRA_URL"
+          fi
+          echo "-------------------"
+          echo "Validaciones adicionales solo en PRODUCTION..."
+
+          if [ "$BUILD_SOURCEBRANCHNAME" = "production" ]; then
+            echo "Estamos en branch production, validando Business Unit y Division..."
+
+            # ---- Validar Requesting Business Unit ----
+            echo "Validando Business Unit..."
+            BU_LINES=$(echo "$DESCRIPTION" | grep -Ei '^\s*-\s*\[\s*[xX]\s*\]\s*(ARGENTINA|COLOMBIA|CORPORATIVO|ESPAÑA|ITALIA|MÉXICO|PANAMÁ|URUGUAY|ONLINE|CROSS)')
+            echo "Selecciones Business Unit encontradas:"
+            echo "$BU_LINES"
+            NUM_BU=$(echo "$BU_LINES" | grep -c '.')
+            if [ "$NUM_BU" -eq 0 ]; then
+              echo "Error: No se ha seleccionado ninguna Business Unit."
+              exit 1
+            elif [ "$NUM_BU" -gt 1 ]; then
+              echo "Error: Se ha seleccionado más de una Business Unit. Solo se permite una."
+              exit 1
+            else
+              echo "Business Unit validada correctamente."
+            fi
+
+            # ---- Validar Requesting Division ----
+            echo "Validando Division..."
+            DIV_LINES=$(echo "$DESCRIPTION" | grep -Ei '^\s*-\s*\[\s*[xX]\s*\]\s*(ADMINISTRACION_VENTAS|AUDITORIA_Y_CONTROL|CONTROL_DE_GESTION|CUSTOMER_INTELLIGENCE|ECONOMICO_FINANCIERO|MARKETING|ONLINE|ONLINE_COMPLIANCE_AND_REGULATION|OPERACIONES|OPERACIONES_SAT|OPERACIONES_TRADING|PRODUCTO|TECNOLOGÍA_Y_SISTEMAS)')
+            echo "Selecciones Division encontradas:"
+            echo "$DIV_LINES"
+            NUM_DIV=$(echo "$DIV_LINES" | grep -c '.')
+            if [ "$NUM_DIV" -eq 0 ]; then
+              echo "Error: No se ha seleccionado ninguna Division."
+              exit 1
+            elif [ "$NUM_DIV" -gt 1 ]; then
+              echo "Error: Se ha seleccionado más de una Division. Solo se permite una."
+              exit 1
+            else
+              echo "Division validada correctamente."
+            fi
+          else
+            echo "No estamos en production → se saltan validaciones de Business Unit y Division."
+          fi
+        displayName: 'Validar equipo responsable y JIRA ID en descripción del PR'        
+
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+          SYSTEM_PULLREQUEST_PULLREQUESTID: $(System.PullRequest.PullRequestId)
+          BUILD_REPOSITORY_ID: $(Build.Repository.ID)
+          SYSTEM_COLLECTIONURI: $(System.CollectionUri)
+          SYSTEM_TEAMPROJECT: $(System.TeamProject)
+          BUILD_REPOSITORY_NAME: $(Build.Repository.Name)
+          
+

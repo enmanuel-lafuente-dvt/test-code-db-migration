@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "config": {
+    "bundle": {
+      "name": "dbx_staging_products",
+      "target": "qa",
+      "git": {
+        "origin_url": "https://dev.azure.com/codereAA/Data%20Core/_git/dbx_staging_products",
+        "commit": "4111cc1b2827231a00f4782139261833e7fbfcd0",
+        "bundle_root_path": "notebooks-bundle"
+      }
+    },
+    "workspace": {
+      "file_path": "/Workspace/qa/Projects/dbx_staging_products/files"
+    },
+    "resources": {},
+    "presets": {
+      "source_linked_deployment": false
+    }
+  },
+  "extra": {}
+}

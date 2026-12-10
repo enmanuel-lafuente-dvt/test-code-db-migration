@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    wf_main_bgt_valencia_bettingservice_betresultproperties:
+      name: wf_main_bgt_valencia_bettingservice_betresultproperties
+      email_notifications:
+        on_failure:
+          - ${var.email_notifications_failure}
+      tasks:
+        - task_key: wf_bronze_bgt_valencia_bettingservice_betresultproperties
+          run_job_task:
+            job_id: ${resources.jobs.wf_bronze_bgt_valencia_bettingservice_betresultproperties.id}
+        - task_key: wf_silver_bgt_valencia_bettingservice_betresultproperties
+          depends_on:
+            - task_key: wf_bronze_bgt_valencia_bettingservice_betresultproperties
+          run_job_task:
+            job_id: ${resources.jobs.wf_silver_bgt_valencia_bettingservice_betresultproperties.id}
+      tags:
+        BBDD: valencia_bettingservice
+        Historico: "false"
+        Origen: bgt
+      queue:
+        enabled: true
+      parameters:
+        - name: DATE_FIN
+          default: ""
+        - name: DATE_INI
+          default: ""
+        - name: MODE
+          default: Incremental

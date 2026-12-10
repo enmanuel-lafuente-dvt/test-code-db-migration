@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    wf_main_playtechcodereonlinemx_stg_der_gamelist:
+      name: wf_main_playtechcodereonlinemx_stg_der_gamelist
+      email_notifications:
+        on_failure:
+        - ${var.email_notifications_failure}
+      tasks:
+      - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_gamelist
+        run_job_task:
+          job_id: ${resources.jobs.wf_bronze_playtechcodereonlinemx_stg_der_stg_gamelist.id}
+      - task_key: wf_silver_playtech_der_gamelist
+        depends_on:
+        - task_key: wf_bronze_playtechcodereonlinemx_stg_der_stg_gamelist
+        run_job_task:
+          job_id: ${resources.jobs.wf_silver_playtech_der_gamelist.id}
+      tags:
+        BBDD: PLAYTECH
+        Carga: FULL LOAD
+        Historico: ''
+      queue:
+        enabled: true
+      parameters:
+      - name: DATE_FIN
+        default: ''
+      - name: DATE_INI
+        default: ''
+      - name: MODE
+        default: Incremental

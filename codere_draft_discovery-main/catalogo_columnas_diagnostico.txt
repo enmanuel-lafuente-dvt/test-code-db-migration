@@ -1,0 +1,153 @@
+INFORME - catalogo de columnas (traders)
+========================================================
+Tablas en linaje_traders.csv         : 195
+Filas escritas en catalogo_columnas.csv: 1088
+Tablas con columnas determinadas      : 69
+Tablas SIN columnas determinables     : 126
+Tablas con alguna PK identificada     : 25
+Tablas con alguna FK identificada     : 13
+Tablas con job de Databricks asociado : 177
+Tablas con cron (frecuencia) asociado : 98
+Tablas con descripcion (maestros_css) : 8
+Tablas con cobertura PARCIAL (solo audit) : 3
+
+== Campos que NUNCA se rellenan desde el repositorio ==
+   (exigen consultar Unity Catalog o el historial de ejecuciones de los jobs;
+    se dejan en blanco para no inventar un dato)
+  num_filas, tamano_gb, fecha_volumetria, frecuencia_observada, tipo_carga_observado
+
+== Tablas sin ninguna columna determinable desde el codigo estatico ==
+  bronze_bgt_madrid.madrid_generalservice.dictionaryentries
+  bronze_bgt_madrid.madrid_paymentservice.accounts
+  bronze_bgt_madrid.madrid_paymentservice.journalentries
+  bronze_bgt_madrid.madrid_paymentservice.transactions
+  bronze_bgt_madrid.madrid_userservice.dictionaryentries
+  bronze_bgt_madrid.madrid_userservice.umnodes
+  bronze_bgt_madrid.madrid_userservice.umparameterdefinitions
+  bronze_bgt_madrid.madrid_userservice.umparametervalues
+  bronze_bgt_valencia.valencia_paymentservice.accounts
+  bronze_bgt_valencia.valencia_paymentservice.journalentries
+  bronze_bgt_valencia.valencia_paymentservice.transactions
+  bronze_bgt_valencia.valencia_userservice.dictionaryentries
+  bronze_bgt_valencia.valencia_userservice.umnodes
+  bronze_bgt_valencia.valencia_userservice.umparameterdefinitions
+  bronze_bgt_valencia.valencia_userservice.umparametervalues
+  bronze_bgt_victoria.victoria_paymentservice.accounts
+  bronze_bgt_victoria.victoria_paymentservice.journalentries
+  bronze_bgt_victoria.victoria_paymentservice.transactions
+  bronze_bgt_victoria.victoria_userservice.dictionaryentries
+  bronze_bgt_victoria.victoria_userservice.umnodes
+  bronze_bgt_victoria.victoria_userservice.umparameterdefinitions
+  bronze_bgt_victoria.victoria_userservice.umparametervalues
+  bronze_bgt_viena.codere_framework.facttradereportdata
+  bronze_playtech.coderemex.devicecontexts
+  bronze_playtech.coderemex.player_account
+  bronze_playtech.coderemex.player_personal
+  bronze_playtech.coderemex.player_signup
+  bronze_playtech.coderemex.player_tracking
+  bronze_playtech.coderemex.playerloginsessions
+  bronze_playtech.der.devicecontexts
+  bronze_playtech.der.player_account
+  bronze_playtech.der.player_personal
+  bronze_playtech.der.player_signup
+  bronze_playtech.der.player_tracking
+  bronze_playtech.der.playerloginsessions
+  bronze_playtech.genbet.customer
+  bronze_playtech.genbet_api.customer
+  silver_area.traders.annotations_genbet
+  silver_area.traders.group_league
+  silver_area.traders.group_market
+  silver_area.traders.profile_current_card
+  silver_area.traders.profile_current_online
+  silver_bgt_madrid.madrid_generalservice.dictionaryentries
+  silver_bgt_madrid.madrid_paymentservice.accounts
+  silver_bgt_madrid.madrid_paymentservice.journalentries
+  silver_bgt_madrid.madrid_paymentservice.transactions
+  silver_bgt_madrid.madrid_userservice.dictionaryentries
+  silver_bgt_madrid.madrid_userservice.umnodes
+  silver_bgt_madrid.madrid_userservice.umparameterdefinitions
+  silver_bgt_madrid.madrid_userservice.umparametervalues
+  silver_bgt_valencia.valencia_paymentservice.accounts
+  silver_bgt_valencia.valencia_paymentservice.journalentries
+  silver_bgt_valencia.valencia_paymentservice.transactions
+  silver_bgt_valencia.valencia_userservice.dictionaryentries
+  silver_bgt_valencia.valencia_userservice.umnodes
+  silver_bgt_valencia.valencia_userservice.umparameterdefinitions
+  silver_bgt_valencia.valencia_userservice.umparametervalues
+  silver_bgt_victoria.victoria_paymentservice.accounts
+  silver_bgt_victoria.victoria_paymentservice.journalentries
+  silver_bgt_victoria.victoria_paymentservice.transactions
+  silver_bgt_victoria.victoria_userservice.dictionaryentries
+  silver_bgt_victoria.victoria_userservice.umnodes
+  silver_bgt_victoria.victoria_userservice.umparameterdefinitions
+  silver_bgt_victoria.victoria_userservice.umparametervalues
+  silver_bgt_viena.codere.facttradereportdata
+  silver_bgt_viena.codere_framework.facttradereportdata
+  silver_dynamics.caba_mscrm.accountbase
+  silver_dynamics.caba_mscrm.cdr_countrybase
+  silver_dynamics.caba_mscrm.cdr_docverificationbase
+  silver_dynamics.caba_mscrm.cdr_externaltrackerbase
+  silver_dynamics.caba_mscrm.cdr_forbidactionbase
+  silver_dynamics.caba_mscrm.cdr_playermanagerbase
+  silver_dynamics.caba_mscrm.cdr_termsandconditionsbase
+  silver_dynamics.caba_mscrm.cdr_vipmanagerbase
+  silver_dynamics.caba_mscrm.cdr_voucherbase
+  silver_dynamics.caba_mscrm.cdr_zipcodebase
+  silver_dynamics.caba_mscrm.contactbase
+  silver_dynamics.caba_mscrm.customeraddressbase
+  silver_dynamics.caba_mscrm.iav_partnerbase
+  silver_dynamics.caba_mscrm.iav_sistemabase
+  silver_dynamics.caba_mscrm.stringmapbase
+  silver_dynamics.codereid_cdrid_mscrm.accountbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_coderecardassociationbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_countrybase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_externaltrackerbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_forbidactionbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_limitchangesbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_partnerconfigurationbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_playermanagerbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_termsandconditionsbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_transactionbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_vipmanagerbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_voucherbase
+  silver_dynamics.codereid_cdrid_mscrm.cdr_zipcodebase
+  silver_dynamics.codereid_cdrid_mscrm.contactbase
+  silver_dynamics.codereid_cdrid_mscrm.customeraddressbase
+  silver_dynamics.codereid_cdrid_mscrm.iav_partnerbase
+  silver_dynamics.codereid_cdrid_mscrm.iav_sistemabase
+  silver_dynamics.codereid_cdrid_mscrm.stringmapbase
+  silver_dynamics.codereid_playtechmx.contactsplaytechsiebel
+  silver_dynamics.css.account
+  silver_dynamics.css.contact
+  silver_dynamics.css.iav_categoria
+  silver_dynamics.css.iav_ciudad
+  silver_dynamics.css.iav_pais
+  silver_dynamics.css.iav_partner
+  silver_dynamics.css.iav_provincia
+  silver_dynamics.css.iav_region
+  silver_dynamics.css.iav_sistema
+  silver_dynamics.css.iav_socio
+  silver_dynamics.css.iav_tipo
+  silver_dynamics.css.msdyn_customerasset
+  silver_dynamics.css.stringmap
+  silver_playtech.coderemex.devicecontexts
+  silver_playtech.coderemex.player_account
+  silver_playtech.coderemex.player_personal
+  silver_playtech.coderemex.player_signup
+  silver_playtech.coderemex.player_tracking
+  silver_playtech.coderemex.playerloginsessions
+  silver_playtech.genbet.customer
+  silver_playtech.genbet.custratechangesegmentos
+  silver_staging.bgt.clients_cards_country_code_numbers
+  silver_staging.bgt.nodes_root_countries_calendar
+  silver_staging.config.system_root
+  silver_staging.dynamics_css.fictitious_halls
+  stnd_area.traders.group_market
+
+== Tablas con cobertura PARCIAL: solo se ven las columnas de auditoria ==
+   (hashcode/insert_date/... de core.library; las columnas de negocio llegan
+    por operaciones de DataFrame -joins, withColumn, CSV con inferSchema- que
+    no se pueden leer de forma estatica: la tabla real tiene mas columnas)
+  silver_staging.bgt.root_active_nodes_bgt
+  silver_staging.playtech.playtech_contacts_siebel_mx
+  silver_staging.trader.annotations_genbet
